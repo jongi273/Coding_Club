@@ -9004,10 +9004,11 @@ function selectedTasks() {
   });
 }
 visible = function(todo) { return selectedTasks().includes(todo); };
-document.getElementById("filter").onchange = function(event) {
+document.getElementById("filter").onclick = function(event) {
+  if (event.target.tagName !== "BUTTON") return;
   filterMode = event.target.value;
   render();
-};`,['todos.filter','!todo.done','event.target.value'],{html:'<label>Show <select id="filter"><option value="all">All</option><option value="open">Open</option><option value="done">Done</option></select></label>'},T('완료와 미완료를 각각 하나 만들고 세 필터에서 몇 줄이 보일지 맞혀 보세요.','Create one open and one done task and predict each filter’s row count.','未完了と完了を1件ずつ作り、各件数を予想します。','各建一条已完成与未完成任务，预测各筛选项数。'),T('일치하는 항목이 없을 때 빈 목록 안내를 보여 주세요.','Add an empty-state message when no tasks match.','一致なしの案内を追加します。','没有匹配项时显示空状态。'),T('필터와 함께 적용되는 글자 검색 조건을 추가하세요.','Combine the status filter with a text search.','状態と文字検索を同時に使えるようにします。','加入可与状态筛选同时使用的文字搜索。')),
+};`,['todos.filter','!todo.done','event.target.value'],{html:'<div id="filter" role="group" aria-label="Show tasks"><button value="all">All</button> <button value="open">Open</button> <button value="done">Done</button></div>'},T('완료와 미완료를 각각 하나 만들고 세 필터에서 몇 줄이 보일지 맞혀 보세요.','Create one open and one done task and predict each filter’s row count.','未完了と完了を1件ずつ作り、各件数を予想します。','各建一条已完成与未完成任务，预测各筛选项数。'),T('일치하는 항목이 없을 때 빈 목록 안내를 보여 주세요.','Add an empty-state message when no tasks match.','一致なしの案内を追加します。','没有匹配项时显示空状态。'),T('필터와 함께 적용되는 글자 검색 조건을 추가하세요.','Combine the status filter with a text search.','状態と文字検索を同時に使えるようにします。','加入可与状态筛选同时使用的文字搜索。')),
     W(T('새로 열어도 남는 목록','Restore tasks after reload','再読み込みでタスクを復元','刷新后恢复任务'),T('데이터를 문자열로 저장하고 다시 열 때 배열을 복원해요.','Save a string and restore the task array when the page opens again.','文字列で保存し、もう一度開いた時に配列を戻します。','保存字符串，并在重新打开时恢复数组。'),T('JSON은 상자에 붙이는 포장법이에요. stringify로 포장하고 parse로 다시 꺼내요.','Think of JSON as packing instructions: stringify packs the data and parse unpacks it.','JSONは荷造りの方法。stringifyで包み、parseで戻します。','JSON 像打包规则，stringify 打包，parse 拆包。'),T('처음 열 때 저장값이 없으므로 빈 배열로 시작하고 변경 직후 저장해요.','The first visit has no saved value. Start empty, then save after edits.','初回は空の配列から始め、変更後に保存します。','第一次没有保存值，从空数组开始并在修改后保存。'),T('목록은 지금 화면에서만 바뀌어요. 다시 열면 저장했던 항목을 읽지 않아요.','The list works in this preview. Reopening it does not restore saved tasks.','この画面でリストは使えますが、開き直しても保存した項目は戻りません。','清单在当前预览中可用，重新打开时不会恢复已存任务。'),'js',
 `const taskKey = "focus-desk-tasks";
 try {
@@ -9215,7 +9216,7 @@ ${p.js.trim()}
     roadmap();
     root.innerHTML=`<section class="desk-class"><div class="desk-lesson-top"><div><small>${esc(p.title)} · ${weekName(i)}</small><h2>${esc(tx(s.title))}</h2></div></div><div class="desk-steps v8-tabs" role="group" aria-label="${w('stage')}">${words.stages.map((a,j)=>`<button type="button" data-stage="${j}"><b>${j+1}</b> ${tx(a)}</button>`).join('')}</div><div id="deskLesson"></div></section>
       <div class="desk-work"><section class="desk-edit"><div class="desk-bar"><h2>${mark('code')} ${w('editor')}</h2><button id="deskFind">${w('locate')}</button></div>
-      <div class="desk-files"><button type="button" data-file="all">index.html</button>${fields.map(f=>`<button data-file="${f}">${f.toUpperCase()}</button>`).join('')}</div><div class="desk-location"><button class="desk-primary" id="deskRun">${mark('play')} ${dt('run')}</button><label id="deskFilename" for="codeEditor"></label><span id="deskLine"></span></div>
+      <div class="desk-files"><button type="button" data-file="all">index.html</button>${fields.map(f=>`<button data-file="${f}">${f.toUpperCase()}</button>`).join('')}</div><div class="desk-location"><button class="desk-primary" id="deskRun">${mark('play')} ${dt('run')}</button><label id="deskFilename" for="codeEditor"></label><button id="deskSwitchSource" type="button"></button><span id="deskLine"></span></div>
       <div class="club-editor desk-code"><pre class="club-ink" aria-hidden="true"></pre><textarea id="codeEditor" rows="15" wrap="off" spellcheck="false" autocapitalize="off" dir="ltr"></textarea></div>
       <div class="desk-actions"><button id="studioCopy">${label('copy')}</button><button id="studioDownload">${label('save')}</button><button id="studioRestore">${w('restore')}</button></div><small id="deskStatus" role="status"></small></section>
       <section class="desk-preview"><div class="desk-bar"><h2>${mark('play')} ${label('preview')}</h2><span id="deskVersion"></span></div><p id="deskObserve"></p><iframe id="studioPreview" sandbox="allow-scripts" title="${esc(p.title)}"></iframe><div id="studioError" role="alert" hidden></div></section></div>
@@ -9225,7 +9226,7 @@ ${p.js.trim()}
     function sync(){
       const ranges=slices(src());if(!ranges[tab])tab='all';range=ranges[tab];ed.value=src().slice(...range);ed.readOnly=reference;
       root.querySelectorAll('[data-file]').forEach(b=>{b.disabled=!ranges[b.dataset.file];b.setAttribute('aria-pressed',String(tab===b.dataset.file))});
-      q('#deskFilename').textContent=(reference?w('reference'):w('mine'))+' · '+(tab==='all'?'index.html':tab.toUpperCase());if(paint)paint();q('#deskLine').textContent='';
+      q('#deskFilename').textContent=(reference?w('reference'):w('mine'))+' · '+(tab==='all'?'index.html':tab.toUpperCase());if(paint)paint();q('#deskLine').textContent='';q('#deskSwitchSource').textContent=w(reference?'useMine':'show');
     }
     function find(){
       if(tab!=='all'&&tab!==s.field){tab=s.field;sync()}
@@ -9267,6 +9268,7 @@ ${p.js.trim()}
     };
     ed.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run(reference?'on':'mine')}};
     root.querySelectorAll('[data-file]').forEach(b=>b.onclick=()=>{tab=b.dataset.file;sync()});
+    q('#deskSwitchSource').onclick=()=>{reference=!reference;sync();run(reference?'on':'mine');const b=q('[data-reference]');if(b)b.textContent=w(reference?'useMine':'show')};
     q('#deskFind').onclick=find;q('#deskRun').onclick=()=>run(reference?'on':'mine');
     q('#studioRestore').onclick=()=>{if(draft!==starter&&!confirm(w('confirm')))return;reference=false;draft=starter;save(localKey+'.file',draft);sync();render(stage);run('mine');find()};
     q('#studioCopy').onclick=async()=>{try{await navigator.clipboard.writeText(src());q('#deskStatus').textContent=w('copied')}catch{tab='all';sync();ed.focus();ed.select();document.execCommand('copy')}};
@@ -9279,7 +9281,7 @@ ${p.js.trim()}
       return {answers:s.gaps,code:s.gaps.reduce((prev,g,n)=>{const pos=s.feature.indexOf(g,start);if(pos<0)return prev;code+=s.feature.slice(start,pos)+'【'+(n+1)+'】';start=pos+g.length;return code+s.feature.slice(start)},s.feature)};
     }
     function render(n){
-      stage=n;state.stage=n;reference=false;sync();
+      stage=n;state.stage=n;reference=n<3;sync();
       const data=blanks(),gapLine=g=>s.feature.slice(0,s.feature.indexOf(g)).split('\n').length;
       root.querySelectorAll('[data-stage]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.stage)===n)));
       if(n===0)panel.innerHTML=`<div class="v8-concept"><section><h3>${w('analogy')}</h3><p>${esc(tx(s.concept))}</p><h3>${w('recap')}</h3><ol><li>${esc(tx(s.goal))}</li><li>${esc(tx(s.why))}</li><li>${esc(tx(s.off))}</li></ol></section><section><h3>${w('lesson')} · ${s.field.toUpperCase()}</h3>${snippet(s.feature)}</section></div><details class="ccc-detail v8-syntax"><summary>${w('syntax')}</summary>${s.feature.split('\n').map((line,j)=>`<div><small>${j+1}</small><code>${esc(line.trim()||' ')}</code><span>${esc(syntax(line))}</span></div>`).join('')}</details>`;
