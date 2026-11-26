@@ -701,8 +701,8 @@ footer{display:flex;align-items:center;gap:10px;margin:8px auto 0;padding:20px 0
 @media(max-width:740px){.v8-concept,.v8-compare{grid-template-columns:minmax(0,1fr);gap:6px}.v8-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.v8-syntax>div{grid-template-columns:1.5em minmax(0,1fr)}.v8-syntax span{grid-column:2}}
 /* Growing project workshops */
 #nav [aria-disabled=true],#nav [aria-disabled=true]:hover {color:#766e80;background:transparent;cursor:default}
-.home-card[aria-disabled=true],.home-card[aria-disabled=true]:hover {cursor:default;transform:none;box-shadow:none;border-color:var(--border)}
-.home-card[aria-disabled=true] .art-frame {filter:saturate(.65)}
+.home-card.game-card,.home-card.game-card:hover {cursor:default;transform:none;box-shadow:none;border-color:var(--border)}
+
 .grow-class { padding: clamp(15px,2.2vw,25px) }
 .grow-target { margin:8px 0 15px;color:#574e63;font-size:.93rem;line-height:1.5 }
 .grow-target strong { color:#412866;margin-inline-end:.4em }
@@ -735,6 +735,24 @@ footer{display:flex;align-items:center;gap:10px;margin:8px auto 0;padding:20px 0
 #deskStatus {padding-top:7px;overflow-wrap:anywhere}
 @media(max-width:620px){.grow-stages{grid-template-columns:repeat(2,minmax(0,1fr))}.grow-trail{gap:6px}.grow-trail section{padding:8px}.grow-stages button{justify-content:flex-start}}
 
+
+/* Home arcade */
+.game-card .dino-launch {display:inline-flex;align-items:center;gap:7px;align-self:flex-start;margin-top:auto;padding:7px 12px;background:#f1eafc;border:1px solid #d8caeb;border-radius:7px;color:#523581;font-size:.9rem;line-height:1.3;font-weight:650}
+.game-card .dino-launch:focus-visible,.dino-close:focus-visible,.dino-controls button:focus-visible {outline:3px solid #8e6ad0;outline-offset:3px}
+#dinoGame {width:min(670px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;margin:auto;padding:0;background:#faf8fd;border:1px solid #c7bdd5;border-radius:15px;color:#30283d;box-shadow:0 22px 80px #1e1a3780}
+#dinoGame::backdrop {background:#211a35a8}
+.dino-top,.dino-controls {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px}
+.dino-top h2 {margin:0;font-size:1.45rem;font-weight:730;letter-spacing:-.035em}
+.dino-close {background:#f1edf5;border:1px solid #ddd6e5;border-radius:7px;width:36px;min-height:36px;font-size:1.45rem;line-height:1;color:#4f435b}
+.dino-board {position:relative;border-block:1px solid #413448;background:#423748}
+.dino-board canvas {display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:manipulation;cursor:pointer}
+.dino-hud {position:absolute;left:12px;top:9px;display:flex;gap:14px;align-items:baseline;background:#292138e8;border:1px solid #5b486b;border-radius:5px;padding:5px 9px;color:#f9edf7;pointer-events:none}
+.dino-hud>div {display:flex;align-items:baseline;gap:5px}.dino-hud span {font-size:.77rem;color:#e5d3e9}.dino-hud strong {font:650 .96rem/1.2 var(--mono)}
+.dino-controls {padding-bottom:0;flex-wrap:wrap}.dino-actions {display:flex;align-items:center;gap:7px}.dino-actions button {padding:9px 15px;font-weight:650;min-height:42px;border-radius:7px;touch-action:manipulation}
+.dino-action {color:white;background:#604485;border:1px solid #604485}.dino-pause {color:#55435f;background:#fff;border:1px solid #d8d0e1}
+.dino-status {color:#5c4d67;font-size:.94rem;font-weight:650}
+#dinoHelp {margin:7px 18px 16px;color:#625869;font-size:.91rem;line-height:1.5}
+@media(max-width:460px){.dino-top,.dino-controls{padding:10px 12px}.dino-controls{padding-bottom:0}.dino-hud{left:6px;top:5px;padding:2px 6px;gap:8px}.dino-hud span{font-size:.7rem}.dino-hud strong{font-size:.78rem}#dinoHelp{margin:7px 12px 12px}.dino-actions button{min-height:44px}}
 
 </style></head>
 <body>
@@ -5539,7 +5557,7 @@ const labels={
   gamesTitle:['2D 게임 트랙','2D game studio','2Dゲーム制作','2D 游戏工坊'],
   webTitle:['웹사이트 트랙','Web studio','ウェブ制作','网页工坊'],
   cccTitle:['CCC 대회 트랙','CCC practice','CCC 大会対策','CCC 竞赛练习'],
-  gameDesc:['현재 개설된 수업이 없어요.','No classes are currently offered.','現在開講している授業はありません。','目前没有开设课程。'],
+  gameDesc:['공룡과 함께 선인장을 뛰어넘고 최고 기록에 도전해요.','Jump over cacti and see how many your dinosaur can clear.','サボテンを跳び越えて自己ベストを目指そう。','和小恐龙一起越过仙人掌，挑战最高纪录。'],
   webDesc:['첫 소개 글이나 체크리스트에서 출발해, 매주 한 기능씩 나만의 작품 소개 페이지나 집중 타이머를 완성해요.','Start with a heading and grow a project portfolio or a study timer with a checklist, one feature at a time.','最初の見出しから、毎週一機能ずつ作品紹介ページか学習タイマーを作ります。','从标题起步，每周添加一个功能，做出作品展示页或带清单的学习计时器。'],
   cccIntro:['연습할 언어를 고른 다음, 궁금한 명령어나 풀어 보고 싶은 기출 문제를 선택하세요.','Choose a language, then pick a command to learn or a past problem to solve.','言語を選び、学びたい命令や解いてみたい過去問を選びましょう。','先选择语言，然后挑选想学的指令或想做的真题。'],
   enter:['트랙 열기','Open track','トラックを開く','进入路线'],
@@ -8542,13 +8560,235 @@ const state={web:{index:0,step:0}};
 let page='home',stopFirstHTML;
 function esc(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 function mark(name){return `<i class="icon" aria-hidden="true">${icon(name)}</i>`}
+// The home arcade is a standalone game; it does not enter the course router.
+const dinoCopy = {
+  en: {
+    play: "Play Dino Jump", title: "Dino Jump", close: "Close game", score: "Cacti cleared",
+    best: "Best", ready: "Ready to run?", running: "Running", paused: "Paused", over: "Game over",
+    start: "Start run", jump: "Jump", restart: "Run again", pause: "Pause", resume: "Resume",
+    help: "Jump over each cactus. Press Space or ↑, tap the scene, or use Jump."
+  },
+  ko: {
+    play: "공룡 게임 플레이", title: "공룡 점프", close: "게임 닫기", score: "넘은 선인장",
+    best: "최고 기록", ready: "달릴 준비됐나요?", running: "달리는 중", paused: "일시정지", over: "게임 종료",
+    start: "시작", jump: "점프", restart: "다시 시작", pause: "일시정지", resume: "이어서 하기",
+    help: "선인장을 뛰어넘으세요. 스페이스바 또는 ↑ 키, 화면 터치, 점프 버튼으로 뛸 수 있어요."
+  },
+  ja: {
+    play: "恐竜ジャンプで遊ぶ", title: "恐竜ジャンプ", close: "ゲームを閉じる", score: "越えたサボテン",
+    best: "自己ベスト", ready: "走る準備はいい？", running: "プレイ中", paused: "一時停止中", over: "ゲームオーバー",
+    start: "スタート", jump: "ジャンプ", restart: "もう一度", pause: "一時停止", resume: "再開",
+    help: "サボテンを飛び越えよう。スペースか ↑ キー、画面タップ、ジャンプボタンで跳べます。"
+  },
+  zh: {
+    play: "玩恐龙跳跃", title: "恐龙跳跃", close: "关闭游戏", score: "已越过的仙人掌",
+    best: "最高纪录", ready: "准备开跑了吗？", running: "奔跑中", paused: "已暂停", over: "游戏结束",
+    start: "开始", jump: "跳跃", restart: "再跑一次", pause: "暂停", resume: "继续",
+    help: "跳过每一株仙人掌。按空格键或 ↑ 键、轻触画面或按跳跃按钮都可以起跳。"
+  }
+};
+
+function openDinoGame(launch) {
+  const words = dinoCopy[lang];
+  const dialog = document.createElement("dialog");
+  dialog.id = "dinoGame";
+  dialog.setAttribute("aria-labelledby", "dinoTitle");
+  dialog.setAttribute("aria-describedby", "dinoHelp");
+  dialog.innerHTML =
+    '<div class="dino-top"><h2 id="dinoTitle"></h2><button class="dino-close" type="button">×</button></div>' +
+    '<div class="dino-board"><canvas width="480" height="174" aria-hidden="true"></canvas>' +
+    '<div class="dino-hud"><div><span data-score-label></span><strong data-score></strong></div>' +
+    '<div><span data-best-label></span><strong data-best></strong></div></div></div>' +
+    '<div class="dino-controls"><div class="dino-actions"><button class="dino-action" type="button"></button>' +
+    '<button class="dino-pause" type="button"></button></div><span class="dino-status" role="status"></span></div>' +
+    '<p id="dinoHelp"></p>';
+  const get = selector => dialog.querySelector(selector);
+  const canvas = get("canvas"), ctx = canvas.getContext("2d");
+  const actionButton = get(".dino-action"), pauseButton = get(".dino-pause");
+  const scoreReadout = get("[data-score]"), bestReadout = get("[data-best]");
+  const ground = 139, playerX = 56;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const oldBest = Number(storage.get("dino.best.v1"));
+  let best = Number.isSafeInteger(oldBest) && oldBest >= 0 ? oldBest : 0;
+  let state = "ready", score = 0, distance = 0, height = 0, velocity = 0;
+  let cactusX = 371, cactusHeight = 23, passed = false;
+  let animation = 0, lastTime = null;
+
+  get("#dinoTitle").textContent = words.title;
+  get(".dino-close").setAttribute("aria-label", words.close);
+  get("[data-score-label]").textContent = words.score;
+  get("[data-best-label]").textContent = words.best;
+  get("#dinoHelp").textContent = words.help;
+  ctx.imageSmoothingEnabled = false;
+
+  function box(x, y, w, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(Math.round(x), Math.round(y), w, h);
+  }
+  function hill(x, y, size, ink) {
+    const steps = [3,6,10,15,20,24,22,18,17,13,8,5,2];
+    steps.forEach((h, i) => box(x + i * size, y - h, size, h, ink));
+  }
+  function cloud(x, y) {
+    box(x, y + 3, 28, 3, "#c7b2da");
+    box(x + 6, y, 14, 4, "#d8c6e4");
+    box(x + 12, y - 2, 6, 3, "#d8c6e4");
+  }
+  function paintDino() {
+    // Rows are in screen order: eye at the top right, feet on the bottom.
+    const body = [
+      "            xxxxxx ", "           xxxxxxxx", "           xxoxxxxx",
+      "           xxxxxxxx", "           xxxxx   ", "          xxxxxxx  ",
+      "x        xxxxxx    ", "xx     xxxxxxx     ", "xxxx xxxxxxxxxxx   ",
+      " xxxxxxxxxxxxx x   ", "  xxxxxxxxxxx      ", "   xxxxxxxxx       ",
+      "    xxxxxx         "
+    ];
+    const stride = state === "running" && height === 0 && Math.floor(distance / 10) % 2 === 1;
+    const feet = stride ? ["     xx  xx        ","    xx    xx       ","    xxx            "] :
+      ["    xx  xx         ","    xx  xx         ","    xxx xxx        "];
+    const top = ground - height - (body.length + feet.length) * 2;
+    body.concat(feet).forEach((row, y) => {
+      for (let x=0; x<row.length; x++) {
+        const ink = row[x];
+        if (ink !== " ") box(playerX + x*2, top + y*2, 2, 2, ink === "o" ? "#241a36" : "#ffdeb3");
+      }
+    });
+    box(playerX+26, top, 9, 2, "#fff2d9");
+    box(playerX+8, top+21, 4, 2, "#d99e9e");
+  }
+  function paintCactus(x, h) {
+    const y = ground - h;
+    box(x + 6, y, 5, h, "#4d3a69");
+    box(x + 6, y + 2, 2, h - 3, "#b8d9bf");
+    box(x + 1, y + 8, 4, 9, "#a9c9b7");
+    box(x + 2, y + 15, 6, 3, "#a9c9b7");
+    box(x + 12, y + 5, 4, 8, "#8bb0ac");
+    box(x + 9, y + 11, 6, 3, "#8bb0ac");
+    box(x + 9, y + 1, 2, h - 2, "#7fa09a");
+  }
+  function draw() {
+    const sky = ctx.createLinearGradient(0, 0, 0, 153);
+    sky.addColorStop(0, "#2c2847"); sky.addColorStop(.64, "#655276"); sky.addColorStop(1, "#b58b9b");
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, 480, 174);
+    for (let i=0; i<35; i++) box((i*97+13)%480, 8+(i*31)%65, i%6===0?2:1, 1, "#d6c5dc");
+    box(389, 28, 12, 2, "#f3cfb6"); box(386, 30, 18, 3, "#f3cfb6");
+    box(384, 33, 22, 11, "#f3cfb6"); box(386, 44, 18, 3, "#f3cfb6"); box(389, 47, 12, 2, "#f3cfb6");
+    const drift = reducedMotion ? 0 : distance / 18;
+    cloud(164 - drift%690, 65); cloud(169 + 690 - drift%690, 65); cloud(353 - drift%690, 56); cloud(353 + 690 - drift%690, 56);
+    for (let i=-1; i<4; i++) hill(i*175 - drift%175, ground, 14, "#806582");
+    for (let i=-1; i<5; i++) hill(i*124 + 42 - (drift*2)%124, ground+9, 10, "#654e70");
+    box(0, ground, 480, 35, "#4f3f60"); box(0, ground, 480, 3, "#d7b4bd");
+    const scroll = reducedMotion ? 0 : distance;
+    for (let i=0; i<26; i++) box(((i*61-scroll)%480+480)%480, ground+5+(i*17)%23, 2+i%4, 1, "#967c94");
+    box(playerX+5, ground+3, 29, 2, "#42364f");
+    paintCactus(cactusX, cactusHeight);
+    paintDino();
+  }
+  function scoreText() {
+    scoreReadout.textContent = String(score).padStart(2,"0");
+    bestReadout.textContent = String(best).padStart(2,"0");
+  }
+  function setState(next) {
+    state = next; dialog.dataset.state = next;
+    actionButton.textContent = words[{ready:"start",running:"jump",paused:"resume",over:"restart"}[next]];
+    pauseButton.hidden = next !== "running";
+    pauseButton.textContent = words.pause;
+    get(".dino-status").textContent = words[next] + (next === "over" ? " · " + words.score + " " + score : "");
+  }
+  function stopClock() {
+    cancelAnimationFrame(animation);
+    animation = 0; lastTime = null;
+  }
+  function pause() {
+    if (state !== "running") return;
+    stopClock(); setState("paused"); draw();
+    if (dialog.contains(document.activeElement)) actionButton.focus({preventScroll:true});
+  }
+  function reset() {
+    stopClock(); height=0; velocity=0; score=0; distance=0;
+    cactusX=447; cactusHeight=23; passed=false; scoreText();
+  }
+  function update(dt) {
+    const speed = Math.min(211, 156 + score * 3);
+    distance += speed * dt;
+    cactusX -= speed * dt;
+    height = Math.max(0, height + velocity * dt);
+    velocity = height > 0 ? velocity - 700*dt : 0;
+    // A narrow head box and a separate body box leave room around the tail and snout.
+    const bottom = ground - height;
+    function overlap(left, right, top, foot) {
+      return right > cactusX+3 && left < cactusX+15 && foot > ground-cactusHeight+2 && top < ground;
+    }
+    if (overlap(playerX+8,playerX+26,bottom-21,bottom) ||
+        overlap(playerX+23,playerX+36,bottom-30,bottom-17)) {
+      stopClock(); setState("over"); return;
+    }
+    if (!passed && cactusX+16 < playerX) {
+      passed=true; score++;
+      if (score>best) {best=score;storage.set("dino.best.v1",String(best));}
+      scoreText();
+    }
+    if (cactusX < -17) {
+      cactusX = 476 + Math.floor(Math.random()*54);
+      cactusHeight = [21,25,28][Math.floor(Math.random()*3)];
+      passed = false;
+    }
+  }
+  function frame(now) {
+    if (state !== "running") return;
+    let elapsed = lastTime === null ? 0 : Math.min((now-lastTime)/1000,.08);
+    lastTime = now;
+    while (elapsed > 0 && state === "running") {
+      const step = Math.min(elapsed,1/120);
+      update(step); elapsed -= step;
+    }
+    draw();
+    if (state === "running") animation = requestAnimationFrame(frame);
+  }
+  function primary() {
+    if (state === "running") {
+      if (height === 0 && velocity === 0) velocity = 294;
+      return;
+    }
+    if (state !== "paused") reset();
+    setState("running"); animation=requestAnimationFrame(frame);
+  }
+  function onVisibility() { if (document.hidden) pause(); }
+  function closeOnNavigation() {if(dialog.open) dialog.close();}
+  actionButton.onclick = primary;
+  pauseButton.onclick = pause;
+  get(".dino-close").onclick = () => dialog.close();
+  canvas.onpointerdown = e => {if (e.isPrimary && e.button===0) {e.preventDefault(); primary();}};
+  dialog.addEventListener("keydown",e=>{
+    if (e.code !== "ArrowUp" && e.code !== "Space") return;
+    if (e.code === "Space" && (e.target===pauseButton || e.target===get(".dino-close"))) return;
+    e.preventDefault();
+    if (!e.repeat) primary();
+  });
+  document.addEventListener("visibilitychange",onVisibility);
+  window.addEventListener("blur",pause);
+  window.addEventListener("hashchange",closeOnNavigation);
+  dialog.addEventListener("close",()=>{
+    stopClock();
+    document.removeEventListener("visibilitychange",onVisibility);
+    window.removeEventListener("blur",pause);
+    window.removeEventListener("hashchange",closeOnNavigation);
+    dialog.remove();
+    if (launch.isConnected && !launch.closest("[hidden]")) launch.focus({preventScroll:true});
+  },{once:true});
+  document.body.append(dialog);
+  setState("ready"); scoreText(); draw(); dialog.showModal(); actionButton.focus();
+}
+
+
 function renderHome(){
   const cards=[['web','web','WEB DEV','webTitle','webDesc'],['games','game','GAME DEV','gamesTitle','gameDesc'],['ccc','ccc','ALGORITHM','cccTitle','cccIntro']];
   $('#trackCards').innerHTML=cards.map(([href,art,category,title,desc])=>`
-    ${href==="games"?'<article class="home-card game-card" aria-disabled="true">':`<a href="#${href}" class="home-card ${art}-card">`}
+    ${href==="games"?'<article class="home-card game-card">':`<a href="#${href}" class="home-card ${art}-card">`}
       <div class="art-frame"><span class="track-kicker">${category}</span><canvas data-art="${art}" aria-hidden="true"></canvas></div>
-      <div class="card-copy"><h3>${t(title)}</h3><p>${t(desc)}</p>${href==="games"?"":`<span class="card-cta">${t('enter')} ${mark('chevron')}</span>`}</div>
+      <div class="card-copy"><h3>${t(title)}</h3><p>${t(desc)}</p>${href==="games"?`<button type="button" class="dino-launch" id="openDino" aria-haspopup="dialog">${mark('play')} ${dinoCopy[lang].play}</button>`:`<span class="card-cta">${t('enter')} ${mark('chevron')}</span>`}</div>
     ${href==="games"?"</article>":"</a>"}`).join('');
+  $('#openDino').onclick=e=>openDinoGame(e.currentTarget);
   document.querySelectorAll('[data-art]').forEach(drawTrackArt);
   drawScene();
 }
