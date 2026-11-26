@@ -700,8 +700,6 @@ footer{display:flex;align-items:center;gap:10px;margin:8px auto 0;padding:20px 0
 .v8-compare section{padding:10px 14px;border:1px solid #bedcce;background:#f1faf6;border-radius:9px}.v8-compare section:nth-child(2){border-color:#e7ced4;background:#fbf2f5}.v8-gap-grid{display:grid;gap:8px}.v8-gap-grid>div{display:grid;grid-template-columns:auto minmax(60px,1fr);align-items:center;gap:2px 7px}.v8-gap-grid label{font-size:.85rem;font-weight:650}.v8-gap-grid input{width:100%;font:14px var(--mono)}.v8-gap-grid output,.v8-gap-grid details{grid-column:1/-1;font-size:.84rem}.v8-correct{color:#14654a}.v8-missions{display:grid;gap:5px;margin:12px 0}.v8-missions label{display:flex;align-items:baseline;gap:9px;padding:6px 8px;border:1px solid #e7dfef;border-radius:6px}.v8-missions span b{color:#5c4080;margin-inline-end:5px}.v8-missions input{flex:none}
 @media(max-width:740px){.v8-concept,.v8-compare{grid-template-columns:minmax(0,1fr);gap:6px}.v8-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.v8-syntax>div{grid-template-columns:1.5em minmax(0,1fr)}.v8-syntax span{grid-column:2}}
 /* Growing project workshops */
-#nav [aria-disabled=true],#nav [aria-disabled=true]:hover {color:#766e80;background:transparent;cursor:default}
-.home-card.game-card,.home-card.game-card:hover {cursor:default;transform:none;box-shadow:none;border-color:var(--border)}
 
 .grow-class { padding: clamp(15px,2.2vw,25px) }
 .grow-target { margin:8px 0 15px;color:#574e63;font-size:.93rem;line-height:1.5 }
@@ -736,30 +734,26 @@ footer{display:flex;align-items:center;gap:10px;margin:8px auto 0;padding:20px 0
 @media(max-width:620px){.grow-stages{grid-template-columns:repeat(2,minmax(0,1fr))}.grow-trail{gap:6px}.grow-trail section{padding:8px}.grow-stages button{justify-content:flex-start}}
 
 
-/* Home arcade */
-.game-card .dino-launch {display:inline-flex;align-items:center;gap:7px;align-self:flex-start;margin-top:auto;padding:7px 12px;background:#f1eafc;border:1px solid #d8caeb;border-radius:7px;color:#523581;font-size:.9rem;line-height:1.3;font-weight:650}
-.game-card .dino-launch:focus-visible,.dino-close:focus-visible,.dino-controls button:focus-visible {outline:3px solid #8e6ad0;outline-offset:3px}
-#dinoGame {width:min(670px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;margin:auto;padding:0;background:#faf8fd;border:1px solid #c7bdd5;border-radius:15px;color:#30283d;box-shadow:0 22px 80px #1e1a3780}
-#dinoGame::backdrop {background:#211a35a8}
-.dino-top,.dino-controls {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px}
-.dino-top h2 {margin:0;font-size:1.45rem;font-weight:730;letter-spacing:-.035em}
-.dino-close {background:#f1edf5;border:1px solid #ddd6e5;border-radius:7px;width:36px;min-height:36px;font-size:1.45rem;line-height:1;color:#4f435b}
-.dino-board {position:relative;border-block:1px solid #413448;background:#423748}
-.dino-board canvas {display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:manipulation;cursor:pointer}
-.dino-hud {position:absolute;left:12px;top:9px;display:flex;gap:14px;align-items:baseline;background:#292138e8;border:1px solid #5b486b;border-radius:5px;padding:5px 9px;color:#f9edf7;pointer-events:none}
-.dino-hud>div {display:flex;align-items:baseline;gap:5px}.dino-hud span {font-size:.77rem;color:#e5d3e9}.dino-hud strong {font:650 .96rem/1.2 var(--mono)}
-.dino-controls {padding-bottom:0;flex-wrap:wrap}.dino-actions {display:flex;align-items:center;gap:7px}.dino-actions button {padding:9px 15px;font-weight:650;min-height:42px;border-radius:7px;touch-action:manipulation}
-.dino-action {color:white;background:#604485;border:1px solid #604485}.dino-pause {color:#55435f;background:#fff;border:1px solid #d8d0e1}
-.dino-status {color:#5c4d67;font-size:.94rem;font-weight:650}
-#dinoHelp {margin:7px 18px 16px;color:#625869;font-size:.91rem;line-height:1.5}
-@media(max-width:460px){.dino-top,.dino-controls{padding:10px 12px}.dino-controls{padding-bottom:0}.dino-hud{left:6px;top:5px;padding:2px 6px;gap:8px}.dino-hud span{font-size:.7rem}.dino-hud strong{font-size:.78rem}#dinoHelp{margin:7px 12px 12px}.dino-actions button{min-height:44px}}
-
+.dino-reading,.dino-practice,.dino-stamp {min-width:0;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:#faf8ff;color:var(--ink)}
+.dino-reading {border-inline-start:3px solid #9170ca}
+.dino-reading strong,.dino-practice h4 {font-weight:700;color:#49346e}
+.dino-reading p,.dino-practice p,.dino-stamp p {margin:6px 0;line-height:1.65}
+.dino-reading pre,.dino-practice pre {margin:8px 0;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+.dino-practice h4 {margin:0}
+.dino-practice fieldset {min-width:0;margin:8px 0;padding:0;border:0}
+.dino-practice legend {padding:0;margin:0 0 5px}
+.dino-practice button,.dino-stamp button {border:1px solid #c8bfd7;border-radius:8px;background:white;color:#49346e;padding:6px 10px;margin:2px 6px 2px 0;max-width:100%;overflow-wrap:anywhere}
+.dino-practice button[aria-pressed=true] {color:white;background:#5f419c;border-color:#5f419c}
+.dino-practice output:not(:empty) {display:block;margin:8px 0 0;padding:8px 10px;border-radius:6px;background:#fff4df;color:#724900;line-height:1.55}
+.dino-practice output[data-correct=true] {background:#e5f5eb;color:#225437}
+.dino-stamp {background:#f6faf7}
+.dino-stamp textarea {display:block;width:100%;height:7em;margin-top:8px;font-family:var(--mono)}
 </style></head>
 <body>
 <a class="skip" href="#main" data-t="skip"></a>
 <header><div class="header-inner">
 <a href="#home" class="brand"><span class="brand-icon" data-icon="terminal"></span><strong>Block<span>Lab</span></strong></a>
-<nav id="nav"><a href="#home" data-page="home"><i data-icon="home"></i><span data-t="home"></span></a><a role="link" aria-disabled="true" data-page="games"><i data-icon="game"></i><span data-t="games"></span></a><a href="#web" data-page="web"><i data-icon="globe"></i><span data-t="web"></span></a><a href="#ccc" data-page="ccc"><i data-icon="trophy"></i><span data-t="ccc"></span></a></nav>
+<nav id="nav"><a href="#home" data-page="home"><i data-icon="home"></i><span data-t="home"></span></a><a href="#games" data-page="games"><i data-icon="game"></i><span data-t="games"></span></a><a href="#web" data-page="web"><i data-icon="globe"></i><span data-t="web"></span></a><a href="#ccc" data-page="ccc"><i data-icon="trophy"></i><span data-t="ccc"></span></a></nav>
 <div class="header-actions"><button type="button" class="share-launch" id="shareClub"><i class="icon" data-icon="globe"></i><span></span></button><label class="language"><i data-icon="globe"></i><span class="sr" data-t="language"></span><select id="language"><option value="en" lang="en" selected>English</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option><option value="zh" lang="zh-Hans">简体中文</option></select></label></div>
 </div></header>
 <main tabindex="-1" id="main">
@@ -5553,11 +5547,12 @@ const labels={
   heroCopy:['충돌 판정을 끄면 운석에 닿아도 게임이 계속될까요?\n코드를 한 줄씩 바꿔 보며 나만의 답을 찾아보세요.','What happens if a meteor hits with collision detection off?\nChange a line of code and see for yourself.','衝突判定をオフにして隕石に当たるとどうなる？\nコードを一行ずつ変えて、確かめてみよう。','关闭碰撞检测后，飞船碰到陨石会怎样？\n动手改一行代码，看看结果吧。'],
   firstLab:['첫 게임 실험 시작','Try the first game','最初のゲームを試す','开始第一个游戏实验'],
   chooseTrack:['학습 트랙 선택','Choose a track','トラックを選ぶ','选择学习路线'],
-  availability:['웹 · CCC 수업 열림','Web and CCC classes open','ウェブ・CCC 授業開講中','网页和 CCC 课程已开放'],
+  availability:['모든 수업 열림','All classes open','すべての授業を開講中','全部课程已开放'],
   gamesTitle:['2D 게임 트랙','2D game studio','2Dゲーム制作','2D 游戏工坊'],
   webTitle:['웹사이트 트랙','Web studio','ウェブ制作','网页工坊'],
   cccTitle:['CCC 대회 트랙','CCC practice','CCC 大会対策','CCC 竞赛练习'],
-  gameDesc:['공룡과 함께 선인장을 뛰어넘고 최고 기록에 도전해요.','Jump over cacti and see how many your dinosaur can clear.','サボテンを跳び越えて自己ベストを目指そう。','和小恐龙一起越过仙人掌，挑战最高纪录。'],
+  gameDesc:['빈 화면에 공룡을 놓고, 점프와 선인장 충돌을 한 주에 하나씩 직접 구현해요.','Build a dinosaur runner from a blank screen. Add a jump, moving cacti and collision detection one week at a time.','空の画面に恐竜を置き、ジャンプ、動くサボテン、当たり判定を一週ずつ作ります。','从空白画面开始，每周为小恐龙添加跳跃、移动的仙人掌和碰撞判断。'],
+  dinoClass:['공룡 게임 만들기 · 1주차','Build a Dino Runner · Week 1','恐竜ゲームを作る · 第1週','制作小恐龙游戏 · 第1周'],
   webDesc:['첫 소개 글이나 체크리스트에서 출발해, 매주 한 기능씩 나만의 작품 소개 페이지나 집중 타이머를 완성해요.','Start with a heading and grow a project portfolio or a study timer with a checklist, one feature at a time.','最初の見出しから、毎週一機能ずつ作品紹介ページか学習タイマーを作ります。','从标题起步，每周添加一个功能，做出作品展示页或带清单的学习计时器。'],
   cccIntro:['연습할 언어를 고른 다음, 궁금한 명령어나 풀어 보고 싶은 기출 문제를 선택하세요.','Choose a language, then pick a command to learn or a past problem to solve.','言語を選び、学びたい命令や解いてみたい過去問を選びましょう。','先选择语言，然后挑选想学的指令或想做的真题。'],
   enter:['트랙 열기','Open track','トラックを開く','进入路线'],
@@ -5751,7 +5746,10 @@ function clubCourses(track,locale){
   const external = (url,title,language,description) =>
     `<a class="course-link" href="${url}" target="_blank" rel="noopener noreferrer"><div><strong>${esc(title)}</strong><small>${language} ↗</small></div><span>${esc(description)}</span></a>`;
   const links = [];
-  if(track==='web'){
+  if(track==='games'){
+    links.push(external("https://www.youtube.com/watch?v=qkTtmgCjHhM&t=188s",L("코딩애플 1편 · 캐릭터 그리기","CodingApple 1 · Drawing the character","CodingApple 1 · キャラクターを描く","CodingApple 第 1 集 · 画出角色"),"한국어",L("3:08부터 캔버스 위에 도형을 그려요. 영상의 도형과 1주차에 HTML에 넣은 공룡은 각각 어디에 놓일까요?","At 3:08, watch a shape appear on a canvas. Compare its position with the dinosaur you placed in HTML in Week 1.","3:08からキャンバスに図形を描きます。第1週にHTMLに置いた恐竜と位置を比べましょう。","从 3:08 看如何在画布上绘图。把它的位置和第 1 周放在 HTML 里的小恐龙比较一下。")));
+links.push(external("https://www.youtube.com/watch?v=7TXGvVblfLs&t=285s",L("코딩애플 2편 · 점프와 충돌","CodingApple 2 · Jumping and collisions","CodingApple 2 · ジャンプと衝突","CodingApple 第 2 集 · 跳跃和碰撞"),"한국어",L("4:45부터 점프할 때 높이가 어떻게 변하는지 보세요. 12:09의 충돌 부분에서는 공룡과 선인장이 같은 가로 위치에 있어도 안전한 순간을 찾아보세요.","Start at 4:45 and follow the height during a jump. At 12:09, watch the collision check and look for a moment when sharing a horizontal position is safe.","4:45からジャンプの高さの変化を見ます。12:09の当たり判定では、横の位置が同じでもぶつからない瞬間を探しましょう。","从 4:45 观察跳跃高度的变化。12:09 开始看碰撞判断，找出横向位置相同却没有碰到的瞬间。")));
+  }else if(track==='web'){
     links.push(external('https://opentutorials.org/course/3084','생활코딩 · WEB1 HTML & Internet','한국어',L('태그가 낯설면 ‘기본 문법 - 태그’부터, 링크를 만들 때는 ‘HTML 태그의 제왕’을 보세요.','Start with the tag lesson for HTML basics, then open the lesson on links to build a clickable destination.','タグの基礎から始め、リンクの回でクリック先を作りましょう。','可以先看标签基础课，再看链接课，设置点击后的去向。')));
     links.push(external('https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website','MDN · Your first website','English',L('HTML로 제목을 놓고 CSS로 꾸민 다음 JavaScript로 반응을 붙이는 순서를 따라가요.','Build a page in order, from HTML content and CSS styling to JavaScript interactions.','HTMLで内容を置き、CSSで装飾し、JavaScriptで動きを付ける順に学びます。','依次学习 HTML 内容、CSS 样式与 JavaScript 交互。')));
     links.push(external('https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events','MDN · Introduction to events','English',L('프로필과 타이머에서 클릭이 어떻게 함수 실행으로 이어지는지 연습해요.','Explore how clicking a profile or timer button triggers a function.','プロフィールやタイマーのクリックから関数が動く仕組みを練習します。','练习如何通过点击个人卡片或计时器按钮来触发函数。')));
@@ -8299,7 +8297,391 @@ const webPredictions = {
   ]
 };
 
-  const paths=webPaths;
+// Each change is appended to the matching HTML, CSS, or JavaScript pane.
+const dinoChanges = [
+  {
+    html: `<h1>Dino jump</h1>
+<div id="track">
+  <svg id="dino" width="38" height="36" viewBox="0 0 38 36" role="img" aria-label="Dinosaur">
+    <path fill="#594064" d="M2 16l8 6h6l6-9V3h15v10H27v3h5v4h-6l-6 8v6h-4v-6h-4l-3 6H5l4-10-7-5z"/>
+    <circle cx="30" cy="6.5" r="1.4" fill="white"/>
+  </svg>
+</div>`
+  },
+  {
+    css: `#track {
+  position: relative;
+  max-width: 540px;
+  height: 144px;
+  overflow: hidden;
+  background: #eeeafa;
+  border-bottom: 4px solid #795c56;
+}
+#dino {
+  position: absolute;
+  left: 32px;
+  bottom: 0;
+}`
+  },
+  {
+    html: `<button id="jump">Jump</button>`,
+    js: `const dino = document.querySelector("#dino");
+const jumpButton = document.querySelector("#jump");
+function jump() {
+  if (dino.getAnimations().length > 0) return;
+  dino.animate([
+    { transform: "translateY(0)", easing: "ease-out" },
+    { transform: "translateY(-68px)", easing: "ease-in" },
+    { transform: "translateY(0)" }
+  ], 1000);
+}
+jumpButton.onclick = jump;`
+  },
+  {
+    js: `document.addEventListener("keydown", event => {
+  if (event.code !== "Space" && event.code !== "ArrowUp") return;
+  if (event.code === "Space" && event.target.matches("button:not(#jump)")) return;
+  event.preventDefault();
+  if (!event.repeat) jumpButton.click();
+});`
+  },
+  {
+    html: `<svg id="cactus" width="20" height="28" viewBox="0 0 20 28" role="img" aria-label="Cactus">
+  <path fill="#36715d" d="M8 28V18H3V14H1V7h4v7h3V2h5v15h3V9h4v11h-3v2h-4v6z"/>
+</svg>`,
+    css: `#cactus {
+  position: absolute;
+  left: calc(100% - 20px);
+  bottom: 0;
+}`,
+    js: `const track = document.querySelector("#track");
+const cactus = document.querySelector("#cactus");
+track.append(cactus);`
+  },
+  {
+    html: `<button id="start">Start</button>`,
+    css: `@keyframes cross {
+  from { left: 100%; }
+  to   { left: -22px; }
+}
+.running #cactus {
+  animation: cross 2.4s linear infinite;
+}`,
+    js: `const startButton = document.querySelector("#start");
+startButton.onclick = () => {
+  track.classList.add("running");
+  startButton.disabled = true;
+};`
+  },
+  {
+    html: `<button id="probe">Check hit</button>
+<output id="message">Ready</output>`,
+    js: `const message = document.querySelector("#message");
+function touching() {
+  const d = dino.getBoundingClientRect();
+  const c = cactus.getBoundingClientRect();
+  return d.right > c.left && d.left < c.right &&
+         d.bottom > c.top && d.top < c.bottom;
+}
+document.querySelector("#probe").onclick = () => {
+  message.textContent = touching() ? "Hit" : "Clear";
+};`
+  },
+  {
+    css: `#probe { display: none; }
+.over #cactus { animation-play-state: paused; }`,
+    js: `function watch() {
+  if (touching()) {
+    track.classList.add("over");
+    jumpButton.disabled = true;
+    message.textContent = "Game over";
+    return;
+  }
+  requestAnimationFrame(watch);
+}
+startButton.addEventListener("click", () => {
+  message.textContent = "Run!";
+  requestAnimationFrame(watch);
+});`
+  },
+  {
+    html: `<p>Score: <output id="points">0</output></p>`,
+    js: `const points = document.querySelector("#points");
+let score = 0;
+cactus.addEventListener("animationiteration", () => {
+  score += 1;
+  points.textContent = score;
+});`
+  },
+  {
+    html: `<button id="restart">Restart</button>`,
+    css: `#restart { display: none; }
+#track.over ~ #restart { display: inline-block; }`,
+    js: `document.querySelector("#restart").onclick = () => {
+  track.classList.remove("running", "over");
+  for (const animation of dino.getAnimations()) animation.cancel();
+  score = 0;
+  points.textContent = score;
+  message.textContent = "Ready";
+  jumpButton.disabled = false;
+  startButton.disabled = false;
+  startButton.focus();
+};`
+  }
+];
+
+const dinoPath = {
+  title: L("Build a dinosaur runner", "공룡 점프 게임 만들기", "恐竜ジャンプゲームを作る", "制作恐龙跳跃游戏"),
+  outcome: L("Build a dinosaur that jumps over cacti, earns points, and can start a new round.", "내가 그린 공룡이 선인장을 넘을 때 점수를 받고, 부딪히면 새 판을 시작하는 게임을 만들어요.", "自分で描いた恐竜がサボテンを越えると得点し、ぶつかった後はもう一度遊べるゲームを作ります。", "从自己画出的恐龙开始，做出可以跳过仙人掌得分、碰撞后重新开局的游戏。"),
+  weeks: [
+    W(
+      L("Draw the first dinosaur", "첫 화면에 공룡 그리기", "最初の画面に恐竜を描く", "在第一屏画出恐龙"),
+      L("HTML · a heading, a track and an SVG drawing", "HTML · 제목, 경기장, SVG 그림", "HTML · 見出し、走る場所、SVG の絵", "HTML · 标题、跑道和 SVG 图形"),
+      L("What should you see before anything moves? A heading names the game. A div holds the track, and the svg inside it is a tiny drawing made of shapes. Its id, dino, gives the drawing a name you can use next week.", "움직이기 전에는 뭐가 보여야 할까요? h1은 게임 이름, div는 공룡이 달릴 자리예요. 그 안에 svg로 작은 그림을 그리고 dino라는 이름표를 붙여요. 다음 주에는 이 이름으로 공룡을 찾아요.", "動き出す前に何が見えればいいでしょう？ h1 はゲーム名、div は走る場所です。中に svg で小さな絵を描き、dino という名札を付けます。来週はその名札で恐竜を探します。", "游戏还没动时，应该看到什么？h1 写游戏名，div 留出跑道的位置，里面的 svg 用形状画出恐龙。给图形取名 dino，下周就能用这个名字找到它。"),
+      L("In HTML, write your own h1 game title and a div with id=\"track\". Inside it, use this week’s SVG as your drawing block. The path makes the silhouette and the circle adds an eye; you can reuse the outline without learning its coordinates by heart.", "HTML에 내가 지은 제목을 h1으로 쓰고 id=\"track\"인 div를 열어요. 그 안에 이번 주 SVG 그림 블록을 넣으세요. path는 몸의 윤곽을, circle은 눈을 그려요. 윤곽 좌표는 예시를 가져다 써도 돼요.", "HTML に h1 で好きなゲーム名を書き、id=\"track\" の div を置きます。その中に今週の SVG を絵の部品として入れましょう。path は体の輪郭、circle は目です。輪郭の座標は見本をそのまま使えます。", "在 HTML 中用 h1 写自己取的游戏名，下面放 id=\"track\" 的 div。在里面使用本周的 SVG 图形代码。path 描出身体轮廓，circle 画眼睛；轮廓坐标可以沿用示例。"),
+      L("Run your code. Find the title, the dinosaur’s feet, and its nose pointing right. Edit just the title and run again. Your drawing should still be there.", "실행해서 제목, 공룡의 발, 오른쪽을 향한 코를 찾아보세요. 제목만 바꾸고 다시 실행해도 공룡 그림은 그대로 있어야 해요.", "実行して、タイトル、恐竜の足、右向きの鼻を見つけましょう。タイトルだけ書き直して実行しても、絵は残ります。", "运行后找到标题、恐龙的脚和朝右的鼻子。只改游戏名再运行，恐龙应该还在。"),
+      L("Only the title shows? Check that the drawing’s shapes sit between <svg> and </svg>. An empty svg takes up space but has nothing to paint.", "제목만 보이나요? 도형을 그리는 코드가 <svg>와 </svg> 사이에 있는지 확인하세요. 빈 svg는 자리는 차지해도 아무것도 그리지 않아요.", "タイトルしか見えませんか？ 図形のコードを <svg> と </svg> の間に置きます。空の svg は場所を取りますが何も描きません。", "只有标题？检查画形状的代码是否写在 <svg> 和 </svg> 之间。空的 svg 会占位置，却画不出恐龙。"),
+      dinoChanges[0]
+    ),
+    W(
+      L("Stand the dinosaur on a ground line", "공룡의 발을 땅에 놓기", "恐竜を地面に立たせる", "让恐龙站到地线上"),
+      L("CSS · a ground line and a position inside the track", "CSS · 바닥선과 경기장 안의 위치", "CSS · 地面の線とコース内の位置", "CSS · 地线与跑道内的位置"),
+      L("Where should bottom: 0 be? Make the track the dinosaur’s positioning area with position: relative. Then bottom: 0 on the dinosaur means the bottom of this track. A bottom border makes that edge visible.", "bottom: 0은 어디의 바닥일까요? #track에 position: relative를 쓰면 그 안의 공룡이 경기장을 기준으로 자리를 잡아요. 아래쪽 테두리를 그리면 어디가 바닥인지 눈으로 확인할 수 있어요.", "bottom: 0 はどこの底でしょう？ #track を position: relative にすると、恐竜はコースの中で位置を決めます。下枠を描くと底の位置が目で分かります。", "bottom: 0 指的是哪里的底部？给 #track 写 position: relative，恐龙就以跑道为基准定位。加一条下边框，底边就看得见了。"),
+      L("Keep week 1’s HTML. In CSS, give #track a height, sky colour and bottom border. Give #dino absolute positioning, then set its left and bottom distances within the track.", "1주차 HTML은 그대로 두세요. CSS에서 #track에 높이, 하늘색 배경, 아래 테두리를 넣어요. #dino에는 position: absolute를 쓰고 왼쪽과 바닥에서 얼마나 떨어질지 정해요.", "第1週の HTML を残し、CSS で #track の高さ、空の色、下枠を決めます。#dino は position: absolute にし、左端と底からの距離を指定します。", "保留第一周的 HTML。在 CSS 中给 #track 写高度、天空背景和下边框。给 #dino 写 position: absolute，再指定与左边和底部的距离。"),
+      L("Run it. Look at the feet on the ground near the left side. Narrow the preview: the track fits the new width, and the feet stay on its bottom edge.", "실행하면 왼쪽 바닥선에 공룡의 발이 닿아요. 미리보기를 좁혀도 경기장은 폭에 맞춰지고 발은 같은 바닥에 있어야 해요.", "実行して左の地面に足が着くか見ます。プレビューを狭くするとコースの幅が変わりますが、足は地面に残ります。", "运行后看左侧地线旁的恐龙脚。缩窄预览，跑道会随宽度变化，脚仍应在底部。"),
+      L("The dinosaur sits far outside the track? Check both the nesting in HTML and position: relative on #track. Absolute positioning needs the intended ancestor.", "공룡이 경기장 바깥에 붙었나요? HTML에서 공룡이 #track 안에 있는지, CSS에서 #track이 position: relative인지 함께 보세요.", "恐竜がコースの外にいますか？ HTML で #dino が #track の中にあり、CSS で #track に position: relative が付いているか確かめます。", "恐龙跑到场外了？检查 HTML 中 #dino 是否在 #track 内，并检查 #track 是否写了 position: relative。"),
+      dinoChanges[1]
+    ),
+    W(
+      L("Make one jump with a button", "버튼 한 번으로 뛰어오르기", "ボタン一つでジャンプする", "按一次按钮就跳起来"),
+      L("JavaScript · a click and three jump poses", "JavaScript · 클릭 한 번, 점프의 세 위치", "JavaScript · クリックと三つの姿勢", "JavaScript · 点击与跳跃的三个位置"),
+      L("One jump has three poses: translateY(0), translateY(-68px), then translateY(0). The minus sign sends the dinosaur up; the final zero brings it home. animate() fills the space between poses over 1000 milliseconds, or one second.", "점프는 translateY(0) → translateY(-68px) → translateY(0)으로 나눠요. 음수면 위로 떠오르고 마지막 0에서 땅으로 돌아와요. animate()가 1000밀리초, 즉 1초 동안 그 사이 모습을 그려요.", "ジャンプは translateY(0) → translateY(-68px) → translateY(0) の三場面です。負の値で上昇し、最後の0で着地します。animate() が1000ミリ秒、つまり1秒かけてその間を描きます。", "跳跃分为 translateY(0) → translateY(-68px) → translateY(0)。负值把恐龙向上移，最后的 0 让它回到地面。animate() 用 1000 毫秒，也就是 1 秒，补上中间画面。"),
+      L("Add the Jump button below the track in HTML. In JavaScript, find that button and the dinosaur. When the button is clicked, check whether the dinosaur already has an animation; if it does, return. Otherwise play your jump.", "HTML에서 경기장 아래에 Jump 버튼을 만들어요. JS에서 버튼과 공룡을 찾아요. 클릭했을 때 이미 공룡이 움직이는 중이면 return으로 끝내고, 발이 땅에 있으면 세 위치를 차례로 재생해요.", "HTML でコースの下に Jump ボタンを作ります。JS でボタンと恐竜を探し、クリックされたら動作中のアニメーションがあるか確認します。あれば return、なければジャンプを再生します。", "在 HTML 跑道下添加 Jump 按钮。在 JS 中找到按钮和恐龙，点击时先检查恐龙是否已在跳跃；是就 return，否则播放这三个位置。"),
+      L("Click once, then click several times while the feet are in the air. Watch one jump finish on the ground. Click again after landing to jump a second time.", "한 번 누르고, 발이 공중에 있을 때 연달아 눌러 보세요. 점프 한 번만 끝까지 가야 해요. 착지한 다음 누르면 다시 뛰어요.", "ボタンを押し、空中でも連打します。一度のジャンプで着地すれば成功。着地後に押すともう一度跳べます。", "点击一次，在空中连续再点。恐龙应只完成一次跳跃。落地后再点，才会跳第二次。"),
+      L("If it jumps down into the ground, check the minus sign on the middle pose. If clicking does nothing, check that the id in HTML matches the button selector in JS.", "공룡이 땅속으로 내려가면 가운데 위치의 마이너스 기호를 보세요. 버튼이 조용하면 HTML의 id와 JS에서 찾는 이름이 같은지 확인하세요.", "地面に沈んだら、真ん中の姿勢のマイナス記号を確かめます。反応しなければ HTML の id と JS のボタン名を見比べましょう。", "恐龙钻进地里？检查中间位置有没有负号。如果按了没反应，对照 HTML 的 id 和 JS 选择器。"),
+      dinoChanges[2]
+    ),
+    W(
+      L("Jump with a key or a tap", "키보드와 터치로 같은 점프 하기", "キーでもタップでも跳ぶ", "用键盘或触屏完成同一个跳跃"),
+      L("JavaScript · keydown, event.code and click()", "JavaScript · 누른 키 확인, 기존 버튼 재사용", "JavaScript · 押したキーの判別とボタンの再利用", "JavaScript · 识别按键、复用按钮"),
+      L("Could you copy the whole jump animation into a keyboard handler? You could, but then fixing one version would leave the other behind. Let a recognised key press the existing Jump button for you.", "키보드 점프용 코드를 한 벌 더 만들면 어떨까요? 나중에 점프를 고칠 때 두 곳을 다 고쳐야 해요. 눌린 키가 맞으면 이미 만든 Jump 버튼을 대신 누르게 해요.", "キーボード用にジャンプを丸ごと書き直すと、直す場所が二つになります。指定したキーが押されたら、前の週に作った Jump ボタンを代わりに押しましょう。", "把跳跃代码再复制一份给键盘？以后就得改两处了。识别到指定按键时，让它代替玩家点击已有的 Jump 按钮即可。"),
+      L("Add a keydown listener at the end of JS. Read event.code and accept Space or ArrowUp. Stop the key from scrolling the preview, skip held-key repeats, then call the same button’s click().", "JS 끝에 keydown을 듣는 코드를 붙여요. event.code가 Space나 ArrowUp이면 기본 스크롤을 막아요. 계속 누르고 있어서 생긴 반복 입력은 건너뛰고, Jump 버튼의 click()을 실행해요.", "JS の末尾で keydown を受け取り、event.code が Space または ArrowUp か調べます。ページのスクロールと長押しの繰り返しを防ぎ、Jump ボタンの click() を使います。", "在 JS 末尾监听 keydown，读取 event.code，只接受 Space 或 ArrowUp。阻止按键滚动页面，跳过长按重复事件，再调用原按钮的 click()。"),
+      L("Click inside the preview to give it keyboard focus. Try Space, then ↑ after landing. Hold ↑ for two seconds: you should land and stay down until you release and press again. On a phone, tap Jump.", "미리보기 안을 눌러 키 입력이 이곳으로 가게 하세요. 스페이스로 한 번, 착지 뒤 ↑로 한 번 뛰어요. ↑를 2초 눌러도 착지 뒤 저절로 또 뛰지 않아야 해요. 휴대폰에서는 Jump를 터치해 보세요.", "プレビュー内をクリックしてから Space、着地後に ↑ を押します。↑ を2秒間押し続けても着地後に勝手に跳ばなければ成功。スマホでは Jump をタップします。", "先点一下预览区域，让它接收键盘输入。按空格，落地后按 ↑。按住 ↑ 两秒，落地后不应自动再跳。手机上点 Jump。"),
+      L("Typing in the editor still inserts spaces? That is the editor’s keyboard focus. Click the preview first. In JS use the key code Space, with a capital S.", "편집기에 공백이 들어가나요? 키 입력을 아직 편집기가 받고 있어요. 먼저 미리보기 안을 클릭하세요. JS에서는 S가 대문자인 Space를 확인해요.", "エディターに空白が入るときは、キーの行き先がまだエディターです。プレビューをクリックし直し、コード中の Space の S も確かめます。", "如果空格打进了编辑器，说明焦点还在那里。先点预览，再检查 JS 里 Space 的 S 是否大写。"),
+      dinoChanges[3]
+    ),
+    W(
+      L("Plant the first cactus", "길 오른쪽에 첫 선인장 심기", "コース右端にサボテンを置く", "在跑道右侧种下第一棵仙人掌"),
+      L("HTML, CSS and JavaScript · an obstacle inside the track", "HTML·CSS·JavaScript · 경기장 안에 장애물 놓기", "HTML・CSS・JavaScript · コース内に障害物を置く", "HTML、CSS 和 JavaScript · 把障碍物放进跑道"),
+      L("Last week you could jump, but there was nothing to jump over. Give the cactus its own id so that later code can move it without moving the dinosaur. Both share the same ground.", "지난주에는 공룡이 뛰어도 넘을 게 없었죠. 선인장에 따로 id를 붙이면 나중에 공룡은 그대로 두고 선인장만 움직일 수 있어요. 둘의 기준이 되는 바닥은 같아요.", "先週は跳べても、跳び越す物がありませんでした。サボテンに自分の id を付ければ、恐竜を動かさずサボテンだけを動かせます。地面は二つとも同じです。", "上周恐龙能跳了，却没有东西可跨过。给仙人掌单独的 id，下周就能只移动它。恐龙和仙人掌站在同一条地线上。"),
+      L("Add the cactus SVG at the end of HTML. After finding #track and #cactus in JS, write track.append(cactus) to move it into the track. In CSS give it bottom: 0 and place its left side one cactus-width (20px) from the right edge.", "HTML 맨 아래에 선인장 SVG를 추가하세요. JS에서 #track과 #cactus를 찾아 track.append(cactus)로 선인장을 경기장 안으로 옮겨요. CSS에서는 bottom: 0을 주고 왼쪽 면이 오른쪽 끝에서 선인장 너비(20px)만큼 안으로 오게 해요.", "HTML の末尾にサボテンの SVG を追加します。JS で #track と #cactus を探し、track.append(cactus) でコース内へ移します。CSS で bottom: 0 にし、左辺を右端からサボテン一本分（20px）内側に置きます。", "在 HTML 末尾添加仙人掌 SVG。在 JS 中找到 #track 和 #cactus，写 track.append(cactus)，把仙人掌移进跑道。在 CSS 中设 bottom: 0，并让它的左边缘在跑道右端往里一个仙人掌宽度（20px）的位置。"),
+      L("Run it. Look for one dinosaur on the left and one cactus on the right. Jump and land. Only the dinosaur should move.", "실행해서 왼쪽 공룡 한 마리와 오른쪽 선인장 하나를 찾으세요. Jump를 누르면 공룡만 뛰고 선인장은 그대로 서 있어야 해요.", "左に恐竜一匹、右にサボテン一本があれば準備完了。ジャンプしてもサボテンは立ったままです。", "运行后找左边的一只恐龙和右边的一棵仙人掌。按 Jump，只有恐龙跳，仙人掌待在原处。"),
+      L("If the cactus stands in the wrong corner, check that its parent is #track. Also compare #cactus in the CSS with the exact id of your obstacle.", "선인장이 엉뚱한 구석에 있으면 부모 요소가 #track인지 보세요. CSS의 #cactus와 실제 선인장의 id 철자도 비교해요.", "違う隅に生えたら、サボテンの親が #track か調べます。CSS の #cactus と要素の id のつづりも見比べましょう。", "仙人掌出现在别的角落？看它的父元素是不是 #track，再核对 CSS 的 #cactus 和实际 id 的拼写。"),
+      dinoChanges[4]
+    ),
+    W(
+      L("Send the cactus across the track", "시작 버튼으로 선인장 움직이기", "スタートでサボテンを走らせる", "按开始让仙人掌横穿跑道"),
+      L("CSS keyframes and a JavaScript start switch", "CSS 키프레임과 달리기 시작 신호", "CSS キーフレームと開始の合図", "CSS 关键帧和启动开关"),
+      L("How can the dinosaur seem to run while its feet stay near the left? Bring the cactus towards it. Two keyframes give the obstacle a start and an end; a repeating animation fills in the journey.", "공룡은 왼쪽에 있는데 어떻게 달리는 것처럼 보일까요? 선인장을 공룡 쪽으로 보내면 돼요. 키프레임으로 출발점과 도착점을 정하면 브라우저가 그 사이를 그려요.", "恐竜を左に置いたまま走って見せるには？ サボテンを恐竜の方へ動かします。キーフレームで出発点と終点を指定すると、その間の移動はブラウザーが描きます。", "怎样让留在左侧的恐龙看起来在奔跑？让仙人掌朝它移动。用关键帧指定起点、终点，浏览器负责画中间的移动过程。"),
+      L("Add a Start button and a keyframe animation for the cactus. Apply the animation only while the track carries the class running. In JS, clicking Start adds that class to the track.", "Start 버튼과 선인장이 가로질러 가는 키프레임을 추가해요. 경기장에 running이라는 클래스가 있을 때만 CSS 애니메이션을 적용하세요. JS에서 Start를 누르면 그 클래스를 경기장에 붙여요.", "Start ボタンとサボテンがコースを横切るキーフレームを追加します。コースに running クラスがある時だけアニメーションを効かせ、Start が押されたら JS でそのクラスを付けます。", "添加 Start 按钮以及让仙人掌横穿跑道的关键帧。只在跑道有 running 类时应用动画，再用 JS 在点击 Start 时给跑道添加该类。"),
+      L("Before Start the cactus is still. Click Start: the button becomes disabled and the cactus repeats a crossing every 2.4 seconds. Wait for two passes and check that there is still only one cactus.", "Start 전에는 선인장이 서 있어요. 한 번 누르면 버튼은 비활성화되고 선인장은 2.4초마다 한 번씩 지나가요. 두 바퀴를 기다려도 선인장은 한 개여야 해요.", "Start 前は静止しています。押すとボタンが無効になり、サボテンは2.4秒で一周します。二周しても一本のままか確かめましょう。", "按 Start 前仙人掌静止。点一次，按钮变为不可用，仙人掌每 2.4 秒穿过跑道一次。看完两轮，应一直只有一棵仙人掌。"),
+      L("If it moves before Start, the animation rule is too broad. Put the running class condition back on the CSS selector. If it never starts, check which element receives that class.", "시작 전부터 움직이면 CSS가 모든 선인장에 적용된 거예요. 선택자에 running 조건을 넣으세요. 아예 출발하지 않으면 JS에서 어느 요소에 그 클래스를 붙였는지 봐요.", "Start の前から動いたら CSS の条件を見直し、running のときだけ効くようにします。動かなければ JS がどの要素にクラスを付けたか確認します。", "还没点 Start 就动了？检查 CSS 选择器是否有 running 这个条件。如果一直不动，再看 JS 把这个类加给了哪个元素。"),
+      dinoChanges[5]
+    ),
+    W(
+      L("Check a collision by hand", "버튼으로 충돌 여부 확인하기", "ボタンで衝突を調べる", "用按钮检查是否相撞"),
+      L("JavaScript · two rectangles and four edge checks", "JavaScript · 두 사각형의 네 경계 비교", "JavaScript · 二つの長方形の四辺を比べる", "JavaScript · 比较两个矩形的四条边"),
+      L("Suppose the dinosaur spans x=32 to 70 and the cactus spans x=60 to 80. They share a strip from 60 to 70. Is that a hit during a jump? Only if their heights overlap too. getBoundingClientRect() gives you the current edges, even while the picture is moving.", "공룡이 가로 32~70, 선인장이 60~80에 있다면 60~70 구간이 겹쳐요. 그런데 공룡이 뛰어서 선인장 위에 있다면 부딪힌 걸까요? 가로와 세로가 모두 겹쳐야 해요. getBoundingClientRect()로 움직이는 두 그림의 현재 경계를 읽어요.", "恐竜の横幅が32〜70、サボテンが60〜80なら、60〜70が重なります。でも飛び越しているときは？ 縦にも重なって初めて衝突です。getBoundingClientRect() で今の二つの枠を読みます。", "假设恐龙的横坐标范围是 32 到 70，仙人掌是 60 到 80，它们在 60 到 70 之间重叠。可恐龙正跳在上方呢？还得看竖直方向。用 getBoundingClientRect() 读取两者此刻的边界。"),
+      L("In HTML add Check hit and an output that starts at Ready. In JS write touching(): read both boxes, compare left with right and top with bottom, and join all four tests with &&. Make the button display Hit or Clear for the instant you click.", "HTML에 Check hit 버튼과 Ready를 표시할 output을 만들어요. JS의 touching()에서 두 사각형을 읽고 왼쪽과 오른쪽, 위와 아래를 서로 비교해요. 네 조건을 &&로 묶고, 버튼을 누른 순간의 결과를 Hit 또는 Clear로 써요.", "HTML に Check hit ボタンと Ready を示す output を追加します。JS の touching() で二つの枠を読み、左右と上下の四条件を && でつなぎます。押した瞬間の結果を Hit または Clear と表示しましょう。", "在 HTML 中添加 Check hit 按钮和起初显示 Ready 的 output。在 JS 的 touching() 中读取两个矩形，把左右、上下的四项比较用 && 连起来。点击按钮时显示当时的 Hit 或 Clear。"),
+      L("Before Start, press Check hit: expect Clear. Start the cactus and click Check hit as it crosses the grounded dinosaur: expect Hit. The cactus keeps going; this week your code only reports the instant you checked.", "출발 전에 Check hit를 누르면 Clear예요. Start를 누르고 공룡이 땅에 선 채 선인장과 겹치는 순간 Check hit를 눌러 Hit를 찾아보세요. 선인장이 계속 달리는 건 정상이에요. 이번 주엔 확인한 순간의 결과만 표시해요.", "開始前の Check hit は Clear。Start を押し、地上の恐竜とサボテンが重なる瞬間に Check hit を押すと Hit です。今週は結果を表示するだけなので動きは続きます。", "开始前按 Check hit，应显示 Clear。按 Start，等仙人掌与站着的恐龙重叠时按 Check hit，应显示 Hit。仙人掌会继续移动，这周只报告按下时的状态。"),
+      L("A jump over the cactus still reads Hit? Check the vertical comparisons too. With && all four must pass; using || lets a single overlapping direction count as a collision.", "위로 넘었는데도 Hit인가요? 위·아래 비교가 빠지지 않았는지 보세요. 네 조건을 &&로 묶어야 해요. ||를 쓰면 한쪽만 겹쳐도 부딪혔다고 나올 수 있어요.", "上を跳び越したのに Hit なら、上下の比較と && を見直します。|| では一方向が重なっただけで衝突と判定してしまいます。", "已经跳到上方还是 Hit？检查纵向比较有没有漏掉。四项都要用 && 连接，用 || 会让只重叠一个方向也算撞到。"),
+      dinoChanges[6]
+    ),
+    W(
+      L("Stop the round when the dinosaur is hit", "부딪힌 순간 게임 멈추기", "ぶつかった瞬間にゲームを止める", "撞上仙人掌时结束这一局"),
+      L("JavaScript · check each frame and stop the loop", "JavaScript · 화면마다 충돌 확인, 반복 멈추기", "JavaScript · 毎フレーム判定し、繰り返しを止める", "JavaScript · 每帧检查，在碰撞时停止循环"),
+      L("Could a player press Check hit at the exact moment of every collision? Let the browser do that job. requestAnimationFrame(watch) requests one check before the next paint. If the path is clear, watch requests another; if there’s a hit, it stops asking.", "플레이어가 부딪히는 순간마다 버튼을 누를 수 있을까요? 브라우저에 맡겨요. requestAnimationFrame(watch)는 다음 화면을 그리기 전에 딱 한 번 확인해 달라는 뜻이에요. 길이 비면 한 번 더 요청하고, 부딪히면 요청을 끝내요.", "毎回ぴったりの瞬間にボタンを押せるでしょうか？ requestAnimationFrame(watch) なら、次に画面を描く前に一度調べられます。ぶつからなければ次の一回を予約し、ぶつかったら予約をやめます。", "人能在每次撞上的同一瞬间按按钮吗？让浏览器来。requestAnimationFrame(watch) 请求在下次绘制前检查一次。没撞到就再约一次，撞到了就不再预约。"),
+      L("Hide Check hit with CSS and add a pause style for .over #cactus. In JS make Start launch watch(). If touching() is true, add over, disable Jump, write Game over and return. Otherwise request the next frame.", "CSS에서 Check hit를 숨기고 .over #cactus에는 애니메이션 일시정지를 넣어요. JS에서 Start를 누르면 watch()가 시작되게 해요. touching()이 참이면 over를 붙이고 Jump를 끄고 Game over를 쓴 뒤 return해요. 아직 안 닿았을 때만 다음 화면 확인을 요청해요.", "CSS で Check hit を隠し、.over #cactus を一時停止にします。JS では Start で watch() を始めます。touching() が真なら over を付け、Jump を無効にし、Game over を表示して return。そうでなければ次を予約します。", "用 CSS 隐藏 Check hit，并在 .over #cactus 中暂停动画。在 JS 里让 Start 启动 watch()。若 touching() 为真，添加 over，禁用 Jump，写出 Game over 并 return；还没碰到才检查下一帧。"),
+      L("Start and intentionally don’t jump. At contact, the cactus should freeze, Run! should change to Game over and Jump should stop working. Run your project again and try clearing the cactus.", "Start 뒤에 일부러 뛰지 마세요. 닿는 순간 선인장이 멈추고 Run!이 Game over로 바뀌며 Jump도 작동하지 않아야 해요. ‘내 코드 실행’으로 새로 열고 이번엔 넘어 보세요.", "Start 後にわざと跳ばずに待ちます。接触するとサボテンが止まり、Run! が Game over に変わり、Jump も無効になります。コードを再実行して今度は跳び越しましょう。", "按 Start 后故意不跳。接触时仙人掌停住，Run! 变成 Game over，Jump 也不能再按。重新运行代码，这次试着跳过去。"),
+      L("The words change but the cactus keeps moving? Check that JS adds over to #track and CSS pauses .over #cactus. The text alone cannot stop a CSS animation.", "글은 Game over인데 선인장이 지나가나요? JS가 #track에 over를 붙이는지, CSS가 .over #cactus를 일시정지하는지 보세요. 글만 바꿔서는 CSS 애니메이션이 멈추지 않아요.", "Game over と出ても動くなら、#track に over を付けたか、.over #cactus の CSS が一時停止になっているか確認しましょう。文字を書くだけではアニメーションは止まりません。", "文字变了，仙人掌却不停？检查 JS 是否给 #track 加了 over，CSS 是否让 .over #cactus 暂停。只改文字不会停下 CSS 动画。"),
+      dinoChanges[7]
+    ),
+    W(
+      L("Count each completed crossing once", "선인장이 한 바퀴 지날 때 한 점 주기", "サボテンが一周するたびに一点を数える", "仙人掌每通过一轮就计一分"),
+      L("JavaScript · a number in memory and a score on screen", "JavaScript · 기억하는 점수와 화면에 보이는 점수", "JavaScript · 記憶する得点と表示する得点", "JavaScript · 保存分数并显示分数"),
+      L("Counting every safe frame would award dozens of points before one cactus had passed. Use animationiteration instead: it occurs when a full crossing finishes and the next one begins. Add one to score at that moment and show the new value.", "안 부딪힌 화면마다 점수를 주면 선인장 하나를 넘기도 전에 수십 점이 되겠죠. animationiteration은 선인장의 한 바퀴가 끝나 다음 바퀴가 시작될 때 와요. 그 순간에만 score에 1을 더하고 새 숫자를 보여 줘요.", "無事だったフレームごとに数えると、一本を越す前に何十点にもなります。animationiteration は一周が終わり次の周が始まる時の合図です。その時だけ score を1増やして表示します。", "每一帧平安无事都加分，仙人掌还没过去就有几十分了。animationiteration 在一轮结束、下一轮开始时触发。只在这个时刻给 score 加 1，再显示新值。"),
+      L("In HTML write a score label and an output with id=\"points\" containing 0. In JS start score at 0, listen for animationiteration on the cactus, add one, then assign score to points.textContent.", "HTML에 점수 안내와 id=\"points\"인 output을 쓰고 0을 넣어요. JS에서 score를 0으로 시작하고 선인장의 animationiteration을 들어요. 이벤트가 오면 1을 더한 뒤 points.textContent에 새 점수를 써요.", "HTML に得点の見出しと id=\"points\" の output を置き、0 と書きます。JS で score を0にし、サボテンの animationiteration を受け取って1増やし、points.textContent に書きましょう。", "在 HTML 里写分数标签及 id=\"points\" 的 output，初始显示 0。JS 中把 score 设为 0，在仙人掌上监听 animationiteration；每次加 1，再把结果写进 points.textContent。"),
+      L("Jump before pressing Start: score stays 0. Start and clear one cactus. When that crossing finishes at the far left, the score becomes 1. A later hit freezes the score.", "Start를 누르기 전에 점프하면 0점 그대로예요. 시작한 뒤 선인장을 넘고 왼쪽 끝까지 지나갈 때 1점이 되는지 보세요. 다음에 부딪히면 점수는 그때 값에 멈춰요.", "Start 前に跳んでも0点。開始後に一本を跳び越し、それが左端まで行くと1点になります。その後ぶつかっても点数は増えません。", "开始前跳一下，分数仍是 0。开始后跳过一棵仙人掌，等它走完左端这一程，分数变为 1。之后撞到时分数应停住。"),
+      L("Did you write only score += 1? That changes the remembered number but not the displayed 0. Also write the new value into the points output inside that same event.", "score += 1만 썼나요? 기억하는 숫자만 늘고 화면은 여전히 0이에요. 같은 이벤트 안에서 points에도 새 값을 써 주세요.", "score += 1 だけでは、記憶している数だけが増えて表示は0のままです。同じイベントの中で points にも新しい値を書きましょう。", "只写了 score += 1？内存里的数变了，屏幕上的 0 还没变。在同一个事件里把新值也写进 points。"),
+      dinoChanges[8]
+    ),
+    W(
+      L("Reset the track for another round", "페이지를 새로 열지 않고 한 판 더 하기", "ページを開き直さずにもう一度遊ぶ", "不刷新页面，再来一局"),
+      L("JavaScript and CSS · undo the finished round’s state", "JavaScript·CSS · 끝난 판을 처음 상태로 돌리기", "JavaScript・CSS · 終了時の状態を元に戻す", "JavaScript 与 CSS · 恢复开局状态"),
+      L("What did the previous round leave behind? The track still says running and over, the buttons are disabled, and both a variable and a display remember the score. A restart needs to put each of those back the way it began.", "지난 판이 어디에 남아 있을까요? 경기장에는 running과 over가 붙어 있고 버튼은 꺼졌어요. score 안에도 화면에도 예전 점수가 있어요. 다시 하기를 누르면 이 값들을 하나씩 처음 모습으로 돌려줘야 해요.", "前の一局のあとに何が残りますか？ コースには running と over、ボタンは無効、変数と画面には得点が残っています。再開できるよう、一つずつ最初の状態に戻します。", "上一局留下了什么？跑道还有 running 和 over，按钮已禁用，变量和屏幕都保留着分数。重新开局时要逐项把它们恢复。"),
+      L("Add Restart after the track and show it only after Game over. On click, remove running and over, cancel any remaining jump, clear both scores, write Ready and enable Jump and Start. Give keyboard focus back to Start.", "경기장 뒤에 Restart 버튼을 쓰고 Game over일 때만 보이게 해요. 클릭하면 running과 over를 떼고 남은 점프를 취소해요. score와 표시 점수를 모두 0으로, 문구는 Ready로 돌려요. Jump와 Start를 다시 켜고 Start에 키보드 초점을 보내세요.", "コースの後に Restart を置き、ゲーム終了時だけ表示します。押したら running と over を外し、残ったジャンプを取り消します。変数と表示を0、表示文を Ready に戻し、Jump と Start を有効にして Start にフォーカスを戻します。", "把 Restart 按钮放在跑道后面，仅在游戏结束后显示。点击时移除 running 和 over，取消未完成的跳跃，清零变量和显示，恢复 Ready，并重新启用 Jump 和 Start。把键盘焦点交还给 Start。"),
+      L("Earn 1 point, then hit a cactus. Press Restart: expect Ready, 0, and a still cactus back at the right. Press Start for a second round. Your next completed crossing should give exactly 1 point.", "1점을 딴 뒤 일부러 부딪혀요. Restart를 누르면 Ready와 0점이 보이고 선인장이 오른쪽에서 가만히 기다려야 해요. Start로 두 번째 판을 열고 하나를 넘으면 다시 딱 1점이어야 해요.", "1点取ってからぶつかり、Restart を押します。Ready、0点、右端で静止したサボテンを確認します。Start で二局目を始め、一本越したらちょうど1点なら完成です。", "先拿 1 分再撞一次。按 Restart，应看到 Ready、0 分，仙人掌回到右侧静止。按 Start 开第二局，走完一轮后应恰好得到 1 分。"),
+      L("The screen shows 0, then the next point jumps to 2? You cleared the output but not the score variable. Reset both before the second round starts.", "화면은 0점인데 다음에 갑자기 2점이 되나요? 화면만 지우고 score 안의 1은 남긴 거예요. 새 판을 열기 전에 둘 다 0으로 돌려요.", "0点に見えたのに次が2点なら、表示だけ消して score の1が残っています。二局目を始める前に両方を0に戻しましょう。", "明明显示 0，下次却变成 2？你清掉了显示，变量 score 里仍留着 1。第二局前要把两处都清零。"),
+      dinoChanges[9]
+    )
+  ]
+};
+
+const dinoPredictions = [
+  {
+    question: L("What if you keep the title and the empty svg, but remove every shape inside the svg?", "제목과 svg는 두고 svg 안의 도형만 모두 빼면 무엇이 보일까요?", "タイトルと空の svg だけを残したら、何が見えますか？", "保留标题和空的 svg，删掉里面所有形状，会看到什么？"),
+    answer: L("The title stays; the dinosaur vanishes. The box tells the browser where it can draw, and the shapes tell it what to draw.", "제목은 남고 공룡은 사라져요. svg가 그림의 자리를 만들고, 안쪽 도형이 발과 머리의 모양을 결정해요.", "タイトルは残り、恐竜は消えます。svg が絵の場所を用意し、中の図形が頭や足を描きます。", "标题还在，恐龙消失。svg 提供画图的位置，里面的形状才决定头和脚的样子。")
+  },
+  {
+    question: L("If you change only the sky colour, should the dinosaur move to a different spot?", "하늘색만 바꾸면 공룡의 위치도 달라질까요?", "空の色だけ変えると、恐竜の場所も変わりますか？", "只改变天空颜色，恐龙的位置也会改变吗？"),
+    answer: L("No. The background paints the sky. The left and bottom properties still give the dinosaur the same position inside the track.", "아니요. 배경색은 하늘을 칠해요. 공룡의 자리는 여전히 left와 bottom이 정해요.", "変わりません。背景色は空を塗ります。恐竜の位置は変わらず left と bottom で決まります。", "不会。背景色负责画天空，left 和 bottom 仍决定恐龙在跑道中的位置。")
+  },
+  {
+    question: L("Why do you need the ground pose twice when there is only one ground line?", "바닥은 선 하나인데, 왜 점프 코드에는 바닥 위치를 두 번 쓸까요?", "地面は一本なのに、ジャンプに地面の姿勢が二つあるのはなぜ？", "地线只有一条，为什么跳跃里会有两个地面位置？"),
+    answer: L("The first is the take-off and the last is the landing. They use the same height at different moments.", "처음 바닥은 출발, 마지막 바닥은 착지예요. 높이는 같지만 그 위치에 있는 때가 달라요.", "最初は踏み切り、最後は着地です。同じ高さでも時刻が違います。", "第一个是起跳点，最后一个是落地点。高度相同，到达的时间不同。")
+  },
+  {
+    question: L("If the button’s jump later becomes shorter, will the keyboard still use the old jump?", "다음에 버튼 점프의 높이를 낮추면, 키보드만 예전 높이로 뛸까요?", "後でボタンのジャンプを低くしたら、キーだけ前の高さで跳びますか？", "以后把按钮的跳跃调低，键盘还会按原来高度跳吗？"),
+    answer: L("Both change together: the key calls the button’s click(), so both inputs reach the same jump rule.", "둘 다 함께 낮아져요. 키 입력도 버튼의 click()을 거쳐 같은 점프를 실행하기 때문이에요.", "両方とも低くなります。キーもボタンの click() を通り、同じジャンプを使うからです。", "两种操作会一起变低。按键调用的是按钮的 click()，最终执行同一条跳跃规则。")
+  },
+  {
+    question: L("There is now a cactus on screen. Does simply adding it give the game a collision rule?", "화면에 선인장이 생겼어요. 이것만으로 부딪혔다는 판정도 생길까요?", "画面にサボテンを置くと、それだけで衝突の判定もできますか？", "仙人掌出现在屏幕上，游戏就自动知道碰撞了吗？"),
+    answer: L("No. The browser knows how to display two elements. A later week will tell it what counts as a hit and what to do after a hit.", "아직은 아니에요. 브라우저는 두 요소를 그릴 뿐이에요. 어느 때 부딪힌 건지, 그다음엔 어떻게 할지는 뒤에서 직접 정해요.", "まだです。ブラウザーは二つの要素を表示します。何を衝突とするか、衝突後どうするかは後の週に自分で決めます。", "还不会。浏览器只是把两个元素画出来。什么情况算撞到、撞到后怎么办，要在后面几周自己写。")
+  },
+  {
+    question: L("If you press Start twice, why doesn’t the second click create another cactus?", "Start를 두 번 눌러도 선인장이 두 개로 늘지 않는 이유는 뭘까요?", "Start を二回押してもサボテンが二本にならないのはなぜ？", "为什么按两次 Start 也不会出现两棵仙人掌？"),
+    answer: L("The first click adds running and disables Start. Later crossings reuse the same cactus: infinite repeats its CSS animation.", "첫 클릭으로 running을 붙이고 Start를 비활성화해요. 다음에 보이는 것도 같은 선인장이에요. infinite 덕분에 CSS 애니메이션이 반복돼요.", "最初のクリックで running を付け、Start を無効にします。二周目も同じサボテンで、infinite により CSS の動きが繰り返されます。", "首次点击添加 running 并禁用 Start。后面看到的是同一棵仙人掌，infinite 会让它的 CSS 动画不断重复。")
+  },
+  {
+    question: L("The dinosaur’s right edge is 70 and the cactus’s left edge is exactly 70. The two are level. Does this check say Hit or Clear?", "공룡의 오른쪽 끝이 70, 선인장의 왼쪽 끝도 딱 70이고 높이는 같아요. Hit일까요, Clear일까요?", "恐竜の右端もサボテンの左端もぴったり70で、高さは重なっています。Hit と Clear のどちら？", "恐龙右边缘是 70，仙人掌左边缘刚好也是 70，高度相同。这段代码返回 Hit 还是 Clear？"),
+    answer: L("Clear. The test requires right > left. With 70 > 70 false, the boxes touch at an edge but share no width.", "Clear예요. 코드는 오른쪽 끝이 상대의 왼쪽 끝보다 커야 한다고 써요. 70 > 70은 거짓이어서 선만 닿고 겹친 폭은 0이에요.", "Clear です。条件は right > left。70 > 70 は成り立たず、辺は接していても重なる幅は0です。", "Clear。比较用的是 right > left，70 > 70 不成立。边缘刚贴着，但重叠宽度为 0。")
+  },
+  {
+    question: L("Start calls watch once. What if you forget the next requestAnimationFrame on a clear frame?", "Start가 처음 한 번 watch를 불러요. 아직 부딪히지 않은 쪽에서 다음 requestAnimationFrame을 빼면 어떻게 될까요?", "Start が最初に一度 watch を呼びます。衝突していない時の次の requestAnimationFrame を消すと？", "Start 首次调用 watch。若没有在未碰撞时请求下一帧，会发生什么？"),
+    answer: L("It checks once while the cactus is far away. CSS still moves the cactus, but no later check catches the collision.", "선인장이 멀리 있을 때 한 번만 확인해요. CSS는 계속 선인장을 움직이지만 그다음부터는 겹쳐도 확인해 줄 코드가 없어요.", "遠くにいる最初の一回で判定が終わります。CSS は動かし続けますが、後で重なっても調べる処理がありません。", "仙人掌还在远处时检查一次就结束了。CSS 继续移动它，后来相撞也不会再有人检查。")
+  },
+  {
+    question: L("You jump three times before pressing Start. Why doesn’t the score become 3?", "Start를 누르기 전 세 번 뛰었어요. 왜 3점이 안 될까요?", "Start の前に三回跳びました。なぜ3点になりませんか？", "按 Start 之前跳了三次，为什么不是 3 分？"),
+    answer: L("Points count completed cactus crossings, not button presses. The cactus hasn’t begun even one crossing yet, so the score remains 0.", "점수는 점프 횟수가 아니라 선인장이 끝까지 지나간 횟수예요. 아직 움직이기 시작한 선인장도 없어서 0점이에요.", "数えているのはボタンを押した回数ではなく、サボテンが一周した回数です。まだ走り始めていないので0点です。", "分数记的是仙人掌走完几轮，不是点了几下跳跃。仙人掌一轮都还没开始，所以仍是 0。")
+  },
+  {
+    question: L("Game over leaves the dinosaur touching the cactus. If Restart changed only the message to Ready, could you play a fresh round?", "공룡과 선인장이 닿은 상태에서 Restart가 문구만 Ready로 바꾼다면, 새 판을 시작할 수 있을까요?", "ぶつかったまま Restart が表示文だけ Ready にしたら、次の一局を始められますか？", "撞到时若 Restart 只把文字改为 Ready，新的回合真的能开始吗？"),
+    answer: L("No. The obstacle would still be paused and Start would still be disabled. Removing the old classes resets its position; enabling the buttons lets the player start again.", "아직 못 해요. 선인장은 멈춰 있고 Start도 꺼진 상태니까요. 예전 클래스를 떼면 선인장이 제자리로 가고 버튼을 켜야 다시 출발할 수 있어요.", "まだです。サボテンは停止中で、Start も無効のままです。クラスを外して位置を戻し、ボタンを有効にすると出発できます。", "不能。仙人掌还暂停着，Start 仍然被禁用。移除旧类使它回到起点，再启用按钮才可以重新出发。")
+  }
+];
+
+const dinoPrompts = [
+    {
+      field:"html",line:'<div id="track">',gap:'id',choices:["class","id","title"],
+      ask:L("The next lesson will position everything inside #track. Which attribute gives this runway that name?","다음 주에는 #track 안에서 공룡을 배치해요. 이 경기장에 track이라는 이름표 하나를 붙일 속성은 뭘까요?","次の週は #track の中に恐竜を配置します。コースに track という目印を付ける属性は？","下周要在 #track 内定位恐龙。哪个属性能给跑道取这个标识？"),
+      reason:L("The # in #track looks for id=\"track\". The same word in a title only adds a tooltip.","#track의 #은 id=\"track\"을 찾아요. title에 track을 써도 마우스를 올렸을 때 보일 설명만 생겨요.","#track の # は id=\"track\" を探します。title に書くとツールチップになります。","#track 的 # 查找 id=\"track\"。写进 title 只会变成提示文字。")
+    },
+    {
+      field:"css",line:"  position: relative;",gap:"relative",choices:["fixed","static","relative"],
+      ask:L("Which position on the track lets the dinosaur measure bottom: 0 from the runway?","bottom: 0이 브라우저 아래가 아니라 경기장 바닥을 가리키게 하려면, 경기장에 어떤 값을 쓸까요?","恐竜の bottom: 0 を画面ではなくコースの地面から測るには、コース側をどう設定する？","要让恐龙的 bottom: 0 以跑道底部为准，跑道应采用哪种定位？"),
+      reason:L("The track stays in the page layout but becomes the reference for the absolutely positioned dinosaur.","relative인 경기장은 원래 자리에 남으면서 absolute인 공룡이 좌표를 잴 기준이 돼요.","relative のコースは元の位置に残り、absolute の恐竜が使う座標の基準になります。","relative 让跑道留在原来的位置，同时给 absolute 定位的恐龙提供坐标基准。")
+    },
+    {
+      field:"js",line:'    { transform: "translateY(-68px)", easing: "ease-in" },',gap:"-68px",choices:["-68px","0px","68px"],
+      ask:L("The first and last positions are on the ground. Which middle offset sends the dinosaur upward?","처음과 끝은 땅이에요. 중간에 어떤 값을 넣어야 위로 뛰어오를까요?","最初と最後は地面。途中の値をどれにすると上へ跳ぶ？","起点和终点都在地面。中间填什么会向上跳？"),
+      reason:L("On the screen, positive Y points down. Moving by −68 pixels puts the dinosaur above its resting place.","화면에서는 Y가 커질수록 아래로 가요. 현재 위치에서 68px 위로 가려면 음수를 써요.","画面の Y は下に向かって増えます。元の位置より 68px 上は負の値です。","屏幕上的 Y 轴向下增大。比原位置高 68px，要用负值。")
+    },
+    {
+      field:"js",line:"  if (!event.repeat) jumpButton.click();",gap:"repeat",choices:["key","type","repeat"],
+      ask:L("A key held down sends more than one keydown. Which property is true only on repeated presses?","키를 꾹 누르면 keydown이 여러 번 와요. 첫 입력이 지난 다음부터 true가 되는 속성은 뭘까요?","キーを長押しすると keydown が何度も届きます。繰り返し入力で true になるのは？","按住按键会连续产生 keydown。哪个属性在重复输入时才为 true？"),
+      reason:L("The first press has repeat = false, so !event.repeat asks the jump button to act only once.","처음 누른 순간에는 repeat가 false예요. 앞에 !를 붙이면 첫 입력 한 번만 점프 버튼에 전달해요.","最初だけ repeat が false です。!event.repeat にすると最初の一回だけボタンに伝えます。","第一次按下时 repeat 为 false，所以 !event.repeat 只会把最初的一次传给跳跃按钮。")
+    },
+    {
+      field:"js",line:"track.append(cactus);",gap:"append",choices:["remove","append","focus"],
+      ask:L("The cactus drawing is below the track in the HTML. Which action places it inside the track?","HTML 맨 아래에 둔 선인장을 경기장 안으로 옮기려면 어떤 동작이 필요할까요?","HTML の末尾に置いたサボテンをコースの内側へ移す命令は？","怎样把 HTML 末尾的仙人掌移进跑道里面？"),
+      reason:L("append moves the existing element into the track. Its bottom: 0 now uses that track’s ground.","append는 이미 있는 선인장을 경기장 안으로 옮겨요. 이제 bottom: 0이 경기장 바닥에 맞아요.","append はすでにある要素をコースの中へ移します。bottom: 0 がコースの地面に合います。","append 会把现有元素移进跑道，这时 bottom: 0 对齐到跑道底部。")
+    },
+    {
+      field:"css",line:"  animation: cross 2.4s linear infinite;",gap:"infinite",choices:["reverse","infinite","paused"],
+      ask:L("One crossing takes 2.4 seconds. What makes another crossing start each time?","선인장이 2.4초 동안 한 번 지나가요. 끝날 때마다 다시 건너오게 할 자리는 어디일까요?","1回の横断は2.4秒。毎回もう一度横断させる指定は？","一次穿越用 2.4 秒。怎样让它每次结束后重新开始？"),
+      reason:L("infinite repeats the crossing. linear sets a steady speed and 2.4s sets the duration of one trip.","infinite가 반복을 맡아요. linear는 일정한 속도, 2.4s는 한 번 가는 데 걸리는 시간이에요.","infinite は繰り返し、linear は一定の速さ、2.4s は一回の時間です。","infinite 管重复，linear 管匀速，2.4s 是一次穿越的时长。")
+    },
+    {
+      field:"js",line:"  const d = dino.getBoundingClientRect();",gap:"getBoundingClientRect",choices:["getAnimations","querySelector","getBoundingClientRect"],
+      ask:L("Mid-jump, we need the current top, bottom, left and right edges. Which method reads all four?","뛰는 도중의 위·아래·왼쪽·오른쪽 끝이 필요해요. 지금 화면 속 네 모서리의 좌표를 주는 건 뭘까요?","跳んでいる最中の上下左右の端を読みたいときに使うのは？","跳到半空时，想读取当前上下左右四条边的位置，要用哪个方法？"),
+      reason:L("The returned rectangle follows the visible jump. Compare both axes; being above the cactus is safe even at the same X.","이 사각형은 점프한 공룡을 따라가요. 가로가 겹쳐도 공룡의 발이 선인장 꼭대기보다 높으면 충돌하지 않아요.","この長方形は跳んだ先の位置を返します。横が重なっても、足がサボテンより上なら当たりません。","返回的矩形会跟随恐龙跳跃。即使横向重叠，只要恐龙脚底高于仙人掌顶部就安全。")
+    },
+    {
+      field:"js",line:"    return;",gap:"return",choices:["return","continue","watch()"],
+      ask:L("We already displayed Game over. How do we leave watch() before it schedules another frame?","Game over를 표시했어요. 아래에서 다음 프레임을 예약하기 전에 watch()를 어떻게 끝낼까요?","Game over を表示した後、次のフレームを予約する前に watch() を抜けるには？","已经显示 Game over。如何在安排下一帧之前退出 watch()？"),
+      reason:L("return leaves this call immediately. With the next frame below it, the checks end on the collision frame.","return을 만나면 이번 watch가 끝나요. 아래쪽 requestAnimationFrame까지 내려가지 않아 충돌 확인도 여기서 멈춰요.","return で今回の watch が終了します。下の requestAnimationFrame には進みません。","return 会结束这次 watch，不会继续运行下方的 requestAnimationFrame。")
+    },
+    {
+      field:"js",line:'cactus.addEventListener("animationiteration", () => {',gap:"animationiteration",choices:["animationstart","animationiteration","click"],
+      ask:L("You want one point for each whole crossing. Which event fires on the transition to the next lap?","선인장이 끝까지 한 번 지나갔을 때만 1점이에요. 다음 바퀴로 넘어가는 순간에 오는 이벤트는 뭘까요?","一周を走り切るたびに1点。次の周へ移る瞬間に届くイベントは？","每越过一整圈才加一分。进入下一圈时会触发哪个事件？"),
+      reason:L("animationstart happens when the run begins. animationiteration marks a completed lap while the animation keeps running.","animationstart는 처음 출발할 때예요. animationiteration은 계속 달리는 중에 한 바퀴가 끝날 때 와요.","animationstart は出発時。animationiteration は走り続けながら一周した境目で発生します。","animationstart 是起跑时；animationiteration 是持续运行时一圈结束、下一圈开始的交界。")
+    },
+    {
+      field:"js",line:'  track.classList.remove("running", "over");',gap:"remove",choices:["add","toggle","remove"],
+      ask:L("A new round must start without either old state, regardless of which ones are set. What action does that?","새 판에는 running과 over가 둘 다 없어야 해요. 지금 어느 쪽이 붙어 있어도 둘 다 없애는 동작은 뭘까요?","新しい回では running と over の両方を外します。今どちらが付いていても両方を消せるのは？","新一局要清除 running 和 over，无论现在有哪些标记，哪个方法都能将两者去掉？"),
+      reason:L("remove clears both labels. toggle could switch a missing label on and accidentally start the new round.","remove는 둘 다 떼요. toggle은 없던 이름표까지 켤 수 있어서 새 판인데 갑자기 달릴 수 있어요.","remove は両方を外します。toggle だと無かったラベルが付き、勝手に走ることがあります。","remove 会清掉两种标记；toggle 可能反而加上原本没有的标记，让新一局意外启动。")
+    }
+  ];
+  const dinoLabels={
+    firstFile:L("Use just the HTML editor today. The browser can already show a title and a drawing. You’ll add the ground in CSS next week.","오늘은 HTML 칸만 열어요. 제목과 그림은 HTML만 써도 바로 보여요. 땅을 그릴 CSS는 다음 주에 붙여요.","今日は HTML 欄だけを使います。タイトルと絵は HTML だけで表示できます。地面を描く CSS は来週使いましょう。","今天只用 HTML 编辑区。标题和图形只靠 HTML 就能显示。下周再用 CSS 画地面。"),
+    shapeHint:L("Your SVG is in the right place. Put a shape such as <path> inside it, or paste the dinosaur drawing there.","SVG가 경기장 안에 있어요. <svg>와 </svg> 사이에 몸통을 그릴 <path>를 넣거나 예시의 공룡 그림을 붙여 보세요.","SVG はコースの中にあります。<svg> と </svg> の間に体を描く <path> を入れるか、見本の恐竜を貼りましょう。","SVG 已在跑道里。在 <svg> 与 </svg> 之间添加画身体的 <path>，也可以粘贴示例里的恐龙图形。"),
+    line:L("Read this line","오늘의 코드 한 줄","今日のコードを読む","读懂这一行"),
+    drill:L("Try one line before you build","만들기 전, 한 줄 연습","作る前に一行練習","动手前先练一行"),
+    choose:L("Choose the missing code.","빈칸에 들어갈 코드를 골라 보세요.","空欄に入るコードを選びましょう。","选择空格里的代码。"),
+    yes:L("That works.","맞았어요.","正解です。","答对了。"),
+    retry:L("Try a different choice.","다른 코드를 골라 보세요.","別の答えを試しましょう。","试试另一个选项。"),
+    stamp:L("Copy the drawing","그림 조각 복사","絵のパーツをコピー","复制图形片段"),
+    stampHelp:L("Use the drawing as a stamp. Copy it, then paste it in your HTML. Write the other lines yourself.","그림은 도장처럼 쓸 수 있어요. 조각을 복사해 HTML에 붙이고 나머지 줄은 직접 써 보세요.","絵はスタンプとして使えます。コピーして HTML に貼り、残りの行は自分で書きましょう。","图形可当作图章。将它复制到 HTML 中，再亲手编写其余代码。"),
+    pasted:L("Drawing copied. Paste it in your HTML.","그림을 복사했어요. 내 HTML에 붙여넣으세요.","コピーしました。自分の HTML に貼りましょう。","图形已复制。请粘贴到自己的 HTML 中。"),
+    manual:L("The drawing code is selected. Copy the selection.","선택된 그림 코드를 복사하세요.","選択された絵のコードをコピーしてください。","请复制已选中的图形代码。"),
+    titleHint:L("Give your game a name between <h1> and </h1>.","<h1>과 </h1> 사이에 내가 만든 게임의 이름을 써 보세요.","<h1> と </h1> の間にゲームの名前を書きましょう。","在 <h1> 和 </h1> 之间写下游戏的名字。"),
+    trackHint:L("Add a runway named track with <div id=\"track\"> … </div>.","<div id=\"track\">과 </div>로 공룡이 설 경기장을 만드세요.","<div id=\"track\"> … </div> でコースを作りましょう。","用 <div id=\"track\"> … </div> 创建跑道。"),
+    dinoHint:L("Put the dinosaur drawing with id=\"dino\" between the opening track tag and its closing </div>.","경기장 여는 태그와 닫는 </div> 사이에 id=\"dino\"가 붙은 공룡 그림을 넣어 보세요.","コースの開始タグと </div> の間に id=\"dino\" の恐竜の絵を置きましょう。","请把带 id=\"dino\" 的恐龙图形放在跑道的开始标签和 </div> 之间。"),
+    ready:L("Your heading and a dinosaur inside the track are both present. Run your HTML to see your first scene.","게임 제목과 경기장 안의 공룡을 찾았어요. 실행해서 내 첫 장면을 보세요.","ゲーム名とコース内の恐竜がそろいました。実行して最初の場面を見ましょう。","已找到游戏标题和跑道里的恐龙。运行 HTML 看看你的第一个场景。")
+  };
+  function dinoFirstCheck(dom,loc){
+    if(!dom.querySelector("h1")?.textContent.trim())return dinoLabels.titleHint[loc];
+    if(!dom.querySelector("#track"))return dinoLabels.trackHint[loc];
+    const drawing=dom.querySelector("#track #dino");
+    if(!drawing)return dinoLabels.dinoHint[loc];
+    if(drawing.localName==="svg"&&!drawing.querySelector("path,rect,circle,ellipse,line,polygon,polyline,use,image,text"))return dinoLabels.shapeHint[loc];
+    return dinoLabels.ready[loc];
+  }
+  function dinoLineExample(i,loc){
+    const drill=dinoPrompts[i];
+    return `<div class="dino-reading"><strong>${dinoLabels.line[loc]} · ${filenames[drill.field]}</strong><pre class="desk-snippet club-code-dark"><code>${highlightClubCode(drill.line.trim(),drill.field)}</code></pre><p>${esc(drill.reason[loc])}</p></div>`;
+  }
+  function dinoPractice(i,loc){
+    const drill=dinoPrompts[i],line=drill.line.trim().replace(drill.gap,"_____");
+    return `<section class="dino-practice"><h4>${dinoLabels.drill[loc]}</h4><p>${esc(drill.ask[loc])}</p><pre class="desk-snippet club-code-dark"><code>${highlightClubCode(line,drill.field)}</code></pre><fieldset><legend>${dinoLabels.choose[loc]}</legend>${drill.choices.map((choice,n)=>`<button type="button" data-dino-pick="${n}"><code>${esc(choice)}</code></button>`).join("")}</fieldset><output aria-live="polite"></output></section>`+
+      ([0,4].includes(i)?`<section class="dino-stamp"><p>${dinoLabels.stampHelp[loc]}</p><button type="button" data-dino-stamp>${dinoLabels.stamp[loc]}</button> <span role="status"></span></section>`:"");
+  }
+  function connectDinoPractice(panel,i,loc,read,write,key){
+    const root=panel.querySelector(".dino-practice"),drill=dinoPrompts[i],buttons=root.querySelectorAll("[data-dino-pick]"),slot=key+".pick";
+    for(const button of buttons)button.setAttribute("aria-pressed","false");
+    function answer(choice){
+      const ok=choice===drill.gap;
+      const msg=root.querySelector("output");msg.dataset.correct=String(ok);msg.textContent=dinoLabels[ok?"yes":"retry"][loc]+" "+drill.reason[loc];
+      buttons.forEach((button,index)=>button.setAttribute("aria-pressed",String(drill.choices[index]===choice)));
+    }
+    for(const [index,button] of buttons.entries())button.onclick=()=>{const choice=drill.choices[index];write(slot,choice);answer(choice);};
+    const stored=read(slot);
+    if(drill.choices.includes(stored))answer(stored);
+    const stamp=panel.querySelector("[data-dino-stamp]");
+    if(stamp)stamp.onclick=async()=>{
+      const source=dinoChanges[i].html.match(/<svg\b[\s\S]*?<\/svg>/)[0].trim();
+      const result=stamp.nextElementSibling;
+      try{await navigator.clipboard.writeText(source);result.textContent=dinoLabels.pasted[loc];}
+      catch{
+        let manual=panel.querySelector(".dino-stamp textarea");
+        if(!manual){manual=document.createElement("textarea");manual.readOnly=true;manual.setAttribute("aria-label",dinoLabels.stamp[loc]);stamp.parentElement.append(manual);}
+        manual.value=source;manual.focus();manual.select();result.textContent=dinoLabels.manual[loc];
+      }
+    };
+  }
+
+  const paths={...webPaths,dino:dinoPath};
+  const predictions={...webPredictions,dino:dinoPredictions};
   const fields=["html","css","js"];
   const filenames={html:"HTML",css:"CSS",js:"JavaScript"};
   const stages=[
@@ -8359,7 +8741,7 @@ const webPredictions = {
     profile:["heading","bio","links","card-width","link-padding","rounded","target","tab","theme","toggle"],
     pomodoro:["task-label","task-length","clock-heading","timer-surface","task-spacing","button","session-length","clock-format","clock-tick","task-insert"]
   };
-  window.clubProjects=(track,locale)=>(track==="web"?Object.keys(paths):[]).map(id=>({
+  window.clubProjects=(track,locale)=>(track==="web"?Object.keys(webPaths):track==="games"?["dino"]:[]).map(id=>({
     id,title:paths[id].title[locale],outcome:paths[id].outcome[locale],lessons:paths[id].weeks.map((w,n)=>({id:"week-"+(n+1),title:w.title[locale]}))
   }));
   window.clubLessonIndex=(p,unit)=>{
@@ -8425,8 +8807,8 @@ const webPredictions = {
     const canonical="#"+track+"/"+id+"/week-"+(i+1);
     if(location.hash!==canonical)history.replaceState(null,"",canonical);
     $("#projectPage").dataset.track=track;
-    $("#projectHeader").innerHTML=`<div><div class="eyebrow"><span class="pixel-square"></span>WEB DEV</div><h1>${t(track+"Title")}</h1></div>${clubExternalButton(locale)}`;
-    $("#projectPicks").innerHTML=list.map(p=>`<button data-project="${p.id}" aria-pressed="${p.id===id}">${esc(p.title)}</button>`).join("")+`<a class="html-entry" href="#html">${teachWord("htmlFirst",locale)}</a>`;
+    $("#projectHeader").innerHTML=`<div><div class="eyebrow"><span class="pixel-square"></span>${track==="games"?"GAME DEV":"WEB DEV"}</div><h1>${track==="games"?esc(project.title):t(track+"Title")}</h1></div>${clubExternalButton(locale)}`;
+    $("#projectPicks").innerHTML=list.map(p=>`<button data-project="${p.id}" aria-pressed="${p.id===id}">${esc(p.title)}</button>`).join("")+(track==="web"?`<a class="html-entry" href="#html">${teachWord("htmlFirst",locale)}</a>`:"");
     $("#projectPicks").querySelectorAll("button").forEach(b=>b.onclick=()=>navigate(b.dataset.project,0));
     function roadmap(){
       $("#projectRoad").innerHTML=`<section class="desk-road"><div class="desk-road-head"><h2>${mark("map")} ${t("roadmap")}</h2><span>${path.weeks.filter((_,n)=>isDone(n)).length} / 10</span></div><div class="desk-week-grid">${project.lessons.map((item,n)=>`<button data-feature="${n}" ${i===n?'aria-current="step"':""}><small>${wk(n)}${isDone(n)?" ✓":""}</small><strong>${esc(item.title)}</strong></button>`).join("")}</div></section>`;
@@ -8435,6 +8817,7 @@ const webPredictions = {
       if(rail.scrollWidth>rail.clientWidth)rail.scrollLeft+=active.getBoundingClientRect().left-rail.getBoundingClientRect().left-(rail.clientWidth-active.offsetWidth)/2;
     }
     roadmap();
+    $("#projectPage .project-select").hidden=list.length===1;
     root.innerHTML=`<section class="desk-class grow-class">
       <div class="desk-lesson-top"><div><small>${esc(project.title)} · ${wk(i)} / 10</small><h2>${s("title")}</h2></div></div>
       <div class="grow-target"><strong>${w("target")}</strong> ${esc(text(path.outcome))}</div>
@@ -8494,9 +8877,10 @@ const webPredictions = {
       stage=n;state.stage=n;
       root.querySelectorAll("[data-stage]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.stage===n)));
       if(n===0){
-        const prediction=webPredictions[id][i];
+        const prediction=predictions[id][i];
         panel.innerHTML=`<div class="grow-trail"><section><h3>${w("previously")}</h3><p>${i?esc(project.lessons[i-1].title):w("blank")}</p></section><section><h3>${w("fileHelp")}</h3><p>${s("concept")}</p></section></div>
           <h3>${w("learn")}</h3><p>${s("why")}</p>
+          ${id==="dino"?dinoLineExample(i,locale):""}
           <p class="grow-observe"><strong>${w("test")}</strong> ${s("test")}</p>
           <h3>${w("predict")}</h3><p>${esc(text(prediction.question))}</p><details class="grow-fold"><summary>${w("explain")}</summary><p>${esc(text(prediction.answer))}</p></details>`;
       }
@@ -8505,8 +8889,9 @@ const webPredictions = {
       }
       if(n===2){
         panel.innerHTML=`<h3>${w("action")}</h3><p>${s("build")}</p><p class="grow-filehint"><strong>${w("fileHelp")}</strong> ${filesForWeek.map(f=>filenames[f]).join(" + ")}</p>
-          <p class="grow-muted">${i?w("append"):w("skeleton")}</p>
-          <details class="grow-fold"><summary>${w("viewChanges")}</summary>${filesForWeek.map(f=>codeBlock(f,lesson.changes[f])).join("")}</details>
+          <p class="grow-muted">${i?w("append"):id==="dino"?dinoLabels.firstFile[locale]:w("skeleton")}</p>
+          ${id==="dino"?dinoPractice(i,locale):""}
+          <details class="grow-fold" ${id==="dino"?"open":""}><summary>${w("viewChanges")}</summary>${filesForWeek.map(f=>codeBlock(f,lesson.changes[f])).join("")}</details>
           <div class="grow-footnote"><span>${esc(baseMessage)}</span><button data-restart>${i?w("reset"):w("resetFirst")}</button></div>`;
       }
       if(n===3){
@@ -8514,17 +8899,19 @@ const webPredictions = {
           ${i===0?`<div class="grow-check"><button id="growCheck">${w("inspect")}</button> <output aria-live="polite"></output></div>`:""}
           <details class="grow-fold"><summary>${w("hint")}</summary><p>${s("bug")}</p></details>
           <label class="grow-note">${w("notes")}<textarea id="growNote" rows="2" placeholder="${esc(w("noteHint"))}"></textarea></label>
-          <details class="grow-fold"><summary>${w("reference")}</summary><pre class="desk-snippet club-code-dark" tabindex="0"><code>${highlightClubCode(pack(current,project.title,locale),"html")}</code></pre></details>`;
+          <details class="grow-fold" ${id==="dino"?"open":""}><summary>${w("reference")}</summary><pre class="desk-snippet club-code-dark" tabindex="0"><code>${highlightClubCode(pack(current,project.title,locale),"html")}</code></pre></details>`;
         q("#growNote").value=read(key+".note")||"";q("#growNote").oninput=e=>write(key+".note",e.target.value);
         if(i===0)q("#growCheck").onclick=()=>{
           const sample=document.createElement("template");sample.innerHTML=draft.html;
           const header=sample.content.querySelector("header");
+          if(id==="dino"){q(".grow-check output").textContent=dinoFirstCheck(sample.content,locale);return}
           const heading=header?.querySelector("h1"),paragraph=header?.querySelector("p");
           const inOrder=heading&&paragraph&&!heading.contains(paragraph)&&(heading.compareDocumentPosition(paragraph)&Node.DOCUMENT_POSITION_FOLLOWING);
           const result=!header?"headerHint":!heading?.textContent.trim()?"headingHint":!paragraph?.textContent.trim()||!inOrder?"paragraphHint":"headingPass";
           q(".grow-check output").textContent=w(result);
         };
       }
+      if(id==="dino"&&n===2)connectDinoPractice(panel,i,locale,read,write,key);
       if(n<3)panel.insertAdjacentHTML("beforeend",`<div class="desk-stage-move"><button data-forward>${esc(text(stages[n+1]))} ›</button></div>`);
       panel.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>{run(b.dataset.show);q(".desk-preview").scrollIntoView({block:"nearest"})});
       panel.querySelectorAll("[data-write]").forEach(b=>b.onclick=()=>editFile(b.dataset.write,true));
@@ -8556,246 +8943,23 @@ const storage={
 };
 const savedLanguage=storage.get('language');
 if(languages.includes(savedLanguage))lang=savedLanguage;
-const state={web:{index:0,step:0}};
+const state={web:{index:0,step:0},games:{index:0,step:0}};
 let page='home',stopFirstHTML;
 function esc(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 function mark(name){return `<i class="icon" aria-hidden="true">${icon(name)}</i>`}
-// The home arcade is a standalone game; it does not enter the course router.
-const dinoCopy = {
-  en: {
-    play: "Play Dino Jump", title: "Dino Jump", close: "Close game", score: "Cacti cleared",
-    best: "Best", ready: "Ready to run?", running: "Running", paused: "Paused", over: "Game over",
-    start: "Start run", jump: "Jump", restart: "Run again", pause: "Pause", resume: "Resume",
-    help: "Jump over each cactus. Press Space or ↑, tap the scene, or use Jump."
-  },
-  ko: {
-    play: "공룡 게임 플레이", title: "공룡 점프", close: "게임 닫기", score: "넘은 선인장",
-    best: "최고 기록", ready: "달릴 준비됐나요?", running: "달리는 중", paused: "일시정지", over: "게임 종료",
-    start: "시작", jump: "점프", restart: "다시 시작", pause: "일시정지", resume: "이어서 하기",
-    help: "선인장을 뛰어넘으세요. 스페이스바 또는 ↑ 키, 화면 터치, 점프 버튼으로 뛸 수 있어요."
-  },
-  ja: {
-    play: "恐竜ジャンプで遊ぶ", title: "恐竜ジャンプ", close: "ゲームを閉じる", score: "越えたサボテン",
-    best: "自己ベスト", ready: "走る準備はいい？", running: "プレイ中", paused: "一時停止中", over: "ゲームオーバー",
-    start: "スタート", jump: "ジャンプ", restart: "もう一度", pause: "一時停止", resume: "再開",
-    help: "サボテンを飛び越えよう。スペースか ↑ キー、画面タップ、ジャンプボタンで跳べます。"
-  },
-  zh: {
-    play: "玩恐龙跳跃", title: "恐龙跳跃", close: "关闭游戏", score: "已越过的仙人掌",
-    best: "最高纪录", ready: "准备开跑了吗？", running: "奔跑中", paused: "已暂停", over: "游戏结束",
-    start: "开始", jump: "跳跃", restart: "再跑一次", pause: "暂停", resume: "继续",
-    help: "跳过每一株仙人掌。按空格键或 ↑ 键、轻触画面或按跳跃按钮都可以起跳。"
-  }
-};
-
-function openDinoGame(launch) {
-  const words = dinoCopy[lang];
-  const dialog = document.createElement("dialog");
-  dialog.id = "dinoGame";
-  dialog.setAttribute("aria-labelledby", "dinoTitle");
-  dialog.setAttribute("aria-describedby", "dinoHelp");
-  dialog.innerHTML =
-    '<div class="dino-top"><h2 id="dinoTitle"></h2><button class="dino-close" type="button">×</button></div>' +
-    '<div class="dino-board"><canvas width="480" height="174" aria-hidden="true"></canvas>' +
-    '<div class="dino-hud"><div><span data-score-label></span><strong data-score></strong></div>' +
-    '<div><span data-best-label></span><strong data-best></strong></div></div></div>' +
-    '<div class="dino-controls"><div class="dino-actions"><button class="dino-action" type="button"></button>' +
-    '<button class="dino-pause" type="button"></button></div><span class="dino-status" role="status"></span></div>' +
-    '<p id="dinoHelp"></p>';
-  const get = selector => dialog.querySelector(selector);
-  const canvas = get("canvas"), ctx = canvas.getContext("2d");
-  const actionButton = get(".dino-action"), pauseButton = get(".dino-pause");
-  const scoreReadout = get("[data-score]"), bestReadout = get("[data-best]");
-  const ground = 139, playerX = 56;
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const oldBest = Number(storage.get("dino.best.v1"));
-  let best = Number.isSafeInteger(oldBest) && oldBest >= 0 ? oldBest : 0;
-  let state = "ready", score = 0, distance = 0, height = 0, velocity = 0;
-  let cactusX = 371, cactusHeight = 23, passed = false;
-  let animation = 0, lastTime = null;
-
-  get("#dinoTitle").textContent = words.title;
-  get(".dino-close").setAttribute("aria-label", words.close);
-  get("[data-score-label]").textContent = words.score;
-  get("[data-best-label]").textContent = words.best;
-  get("#dinoHelp").textContent = words.help;
-  ctx.imageSmoothingEnabled = false;
-
-  function box(x, y, w, h, color) {
-    ctx.fillStyle = color;
-    ctx.fillRect(Math.round(x), Math.round(y), w, h);
-  }
-  function hill(x, y, size, ink) {
-    const steps = [3,6,10,15,20,24,22,18,17,13,8,5,2];
-    steps.forEach((h, i) => box(x + i * size, y - h, size, h, ink));
-  }
-  function cloud(x, y) {
-    box(x, y + 3, 28, 3, "#c7b2da");
-    box(x + 6, y, 14, 4, "#d8c6e4");
-    box(x + 12, y - 2, 6, 3, "#d8c6e4");
-  }
-  function paintDino() {
-    // Rows are in screen order: eye at the top right, feet on the bottom.
-    const body = [
-      "            xxxxxx ", "           xxxxxxxx", "           xxoxxxxx",
-      "           xxxxxxxx", "           xxxxx   ", "          xxxxxxx  ",
-      "x        xxxxxx    ", "xx     xxxxxxx     ", "xxxx xxxxxxxxxxx   ",
-      " xxxxxxxxxxxxx x   ", "  xxxxxxxxxxx      ", "   xxxxxxxxx       ",
-      "    xxxxxx         "
-    ];
-    const stride = state === "running" && height === 0 && Math.floor(distance / 10) % 2 === 1;
-    const feet = stride ? ["     xx  xx        ","    xx    xx       ","    xxx            "] :
-      ["    xx  xx         ","    xx  xx         ","    xxx xxx        "];
-    const top = ground - height - (body.length + feet.length) * 2;
-    body.concat(feet).forEach((row, y) => {
-      for (let x=0; x<row.length; x++) {
-        const ink = row[x];
-        if (ink !== " ") box(playerX + x*2, top + y*2, 2, 2, ink === "o" ? "#241a36" : "#ffdeb3");
-      }
-    });
-    box(playerX+26, top, 9, 2, "#fff2d9");
-    box(playerX+8, top+21, 4, 2, "#d99e9e");
-  }
-  function paintCactus(x, h) {
-    const y = ground - h;
-    box(x + 6, y, 5, h, "#4d3a69");
-    box(x + 6, y + 2, 2, h - 3, "#b8d9bf");
-    box(x + 1, y + 8, 4, 9, "#a9c9b7");
-    box(x + 2, y + 15, 6, 3, "#a9c9b7");
-    box(x + 12, y + 5, 4, 8, "#8bb0ac");
-    box(x + 9, y + 11, 6, 3, "#8bb0ac");
-    box(x + 9, y + 1, 2, h - 2, "#7fa09a");
-  }
-  function draw() {
-    const sky = ctx.createLinearGradient(0, 0, 0, 153);
-    sky.addColorStop(0, "#2c2847"); sky.addColorStop(.64, "#655276"); sky.addColorStop(1, "#b58b9b");
-    ctx.fillStyle = sky; ctx.fillRect(0, 0, 480, 174);
-    for (let i=0; i<35; i++) box((i*97+13)%480, 8+(i*31)%65, i%6===0?2:1, 1, "#d6c5dc");
-    box(389, 28, 12, 2, "#f3cfb6"); box(386, 30, 18, 3, "#f3cfb6");
-    box(384, 33, 22, 11, "#f3cfb6"); box(386, 44, 18, 3, "#f3cfb6"); box(389, 47, 12, 2, "#f3cfb6");
-    const drift = reducedMotion ? 0 : distance / 18;
-    cloud(164 - drift%690, 65); cloud(169 + 690 - drift%690, 65); cloud(353 - drift%690, 56); cloud(353 + 690 - drift%690, 56);
-    for (let i=-1; i<4; i++) hill(i*175 - drift%175, ground, 14, "#806582");
-    for (let i=-1; i<5; i++) hill(i*124 + 42 - (drift*2)%124, ground+9, 10, "#654e70");
-    box(0, ground, 480, 35, "#4f3f60"); box(0, ground, 480, 3, "#d7b4bd");
-    const scroll = reducedMotion ? 0 : distance;
-    for (let i=0; i<26; i++) box(((i*61-scroll)%480+480)%480, ground+5+(i*17)%23, 2+i%4, 1, "#967c94");
-    box(playerX+5, ground+3, 29, 2, "#42364f");
-    paintCactus(cactusX, cactusHeight);
-    paintDino();
-  }
-  function scoreText() {
-    scoreReadout.textContent = String(score).padStart(2,"0");
-    bestReadout.textContent = String(best).padStart(2,"0");
-  }
-  function setState(next) {
-    state = next; dialog.dataset.state = next;
-    actionButton.textContent = words[{ready:"start",running:"jump",paused:"resume",over:"restart"}[next]];
-    pauseButton.hidden = next !== "running";
-    pauseButton.textContent = words.pause;
-    get(".dino-status").textContent = words[next] + (next === "over" ? " · " + words.score + " " + score : "");
-  }
-  function stopClock() {
-    cancelAnimationFrame(animation);
-    animation = 0; lastTime = null;
-  }
-  function pause() {
-    if (state !== "running") return;
-    stopClock(); setState("paused"); draw();
-    if (dialog.contains(document.activeElement)) actionButton.focus({preventScroll:true});
-  }
-  function reset() {
-    stopClock(); height=0; velocity=0; score=0; distance=0;
-    cactusX=447; cactusHeight=23; passed=false; scoreText();
-  }
-  function update(dt) {
-    const speed = Math.min(211, 156 + score * 3);
-    distance += speed * dt;
-    cactusX -= speed * dt;
-    height = Math.max(0, height + velocity * dt);
-    velocity = height > 0 ? velocity - 700*dt : 0;
-    // A narrow head box and a separate body box leave room around the tail and snout.
-    const bottom = ground - height;
-    function overlap(left, right, top, foot) {
-      return right > cactusX+3 && left < cactusX+15 && foot > ground-cactusHeight+2 && top < ground;
-    }
-    if (overlap(playerX+8,playerX+26,bottom-21,bottom) ||
-        overlap(playerX+23,playerX+36,bottom-30,bottom-17)) {
-      stopClock(); setState("over"); return;
-    }
-    if (!passed && cactusX+16 < playerX) {
-      passed=true; score++;
-      if (score>best) {best=score;storage.set("dino.best.v1",String(best));}
-      scoreText();
-    }
-    if (cactusX < -17) {
-      cactusX = 476 + Math.floor(Math.random()*54);
-      cactusHeight = [21,25,28][Math.floor(Math.random()*3)];
-      passed = false;
-    }
-  }
-  function frame(now) {
-    if (state !== "running") return;
-    let elapsed = lastTime === null ? 0 : Math.min((now-lastTime)/1000,.08);
-    lastTime = now;
-    while (elapsed > 0 && state === "running") {
-      const step = Math.min(elapsed,1/120);
-      update(step); elapsed -= step;
-    }
-    draw();
-    if (state === "running") animation = requestAnimationFrame(frame);
-  }
-  function primary() {
-    if (state === "running") {
-      if (height === 0 && velocity === 0) velocity = 294;
-      return;
-    }
-    if (state !== "paused") reset();
-    setState("running"); animation=requestAnimationFrame(frame);
-  }
-  function onVisibility() { if (document.hidden) pause(); }
-  function closeOnNavigation() {if(dialog.open) dialog.close();}
-  actionButton.onclick = primary;
-  pauseButton.onclick = pause;
-  get(".dino-close").onclick = () => dialog.close();
-  canvas.onpointerdown = e => {if (e.isPrimary && e.button===0) {e.preventDefault(); primary();}};
-  dialog.addEventListener("keydown",e=>{
-    if (e.code !== "ArrowUp" && e.code !== "Space") return;
-    if (e.code === "Space" && (e.target===pauseButton || e.target===get(".dino-close"))) return;
-    e.preventDefault();
-    if (!e.repeat) primary();
-  });
-  document.addEventListener("visibilitychange",onVisibility);
-  window.addEventListener("blur",pause);
-  window.addEventListener("hashchange",closeOnNavigation);
-  dialog.addEventListener("close",()=>{
-    stopClock();
-    document.removeEventListener("visibilitychange",onVisibility);
-    window.removeEventListener("blur",pause);
-    window.removeEventListener("hashchange",closeOnNavigation);
-    dialog.remove();
-    if (launch.isConnected && !launch.closest("[hidden]")) launch.focus({preventScroll:true});
-  },{once:true});
-  document.body.append(dialog);
-  setState("ready"); scoreText(); draw(); dialog.showModal(); actionButton.focus();
-}
-
-
 function renderHome(){
   const cards=[['web','web','WEB DEV','webTitle','webDesc'],['games','game','GAME DEV','gamesTitle','gameDesc'],['ccc','ccc','ALGORITHM','cccTitle','cccIntro']];
   $('#trackCards').innerHTML=cards.map(([href,art,category,title,desc])=>`
-    ${href==="games"?'<article class="home-card game-card">':`<a href="#${href}" class="home-card ${art}-card">`}
+    <a href="${href==='games'?'#games/dino/week-1':'#'+href}" class="home-card ${art}-card">
       <div class="art-frame"><span class="track-kicker">${category}</span><canvas data-art="${art}" aria-hidden="true"></canvas></div>
-      <div class="card-copy"><h3>${t(title)}</h3><p>${t(desc)}</p>${href==="games"?`<button type="button" class="dino-launch" id="openDino" aria-haspopup="dialog">${mark('play')} ${dinoCopy[lang].play}</button>`:`<span class="card-cta">${t('enter')} ${mark('chevron')}</span>`}</div>
-    ${href==="games"?"</article>":"</a>"}`).join('');
-  $('#openDino').onclick=e=>openDinoGame(e.currentTarget);
+      <div class="card-copy"><h3>${t(title)}</h3><p>${t(desc)}</p><span class="card-cta">${t(href==="games"?"dinoClass":"enter")} ${mark("chevron")}</span></div>
+    </a>`).join('');
   document.querySelectorAll('[data-art]').forEach(drawTrackArt);
   drawScene();
 }
 function route(){
   const old=page, [hash,slug,unit,prog]=location.hash.slice(1).split('/');
-  page=['web','ccc','html'].includes(hash)?hash:'home';
-  if(hash==='games')history.replaceState(null,'','#home');
+  page=['web','games','ccc','html'].includes(hash)?hash:'home';
   if(slug&&state[page]){
     const list=clubProjects(page,lang);
     const index=list.findIndex(p=>p.id===slug);
