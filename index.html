@@ -243,23 +243,23 @@ footer{display:flex;align-items:center;gap:10px;margin:8px auto 0;padding:20px 0
 .program-line.focus-line{background:#3c3555;box-shadow:inset 3px 0 #d1b2ff}
 .edit-pane .club-syntax-key{background:#252139;border-top:1px solid #464155;padding-top:8px}
 .club-editor{position:relative;isolation:isolate;background:#252139}
-.club-editor .club-ink, .club-editor :is(#wkEdit,#codeEditor,#webFileText,#buildSource){
+.club-editor .club-ink, .club-editor :is(#wkEdit,#codeEditor,#webFileText,#buildSource,#labEditor){
   box-sizing:border-box;margin:0;border:0;border-radius:0;
   font:15px/1.65 var(--mono);font-variant-ligatures:none;font-kerning:none;letter-spacing:0;
   padding:14px;tab-size:2;direction:ltr;text-align:left;white-space:pre;word-break:normal;overflow-wrap:normal;
 }
 .club-editor .club-ink{display:block;position:absolute;inset:0 auto auto 0;overflow:hidden;pointer-events:none;user-select:none;color:#f5f2fc;background:#252139}
-.club-editor :is(#wkEdit,#codeEditor,#webFileText,#buildSource){position:relative;display:block;color:#f5f2fc;background:#252139;z-index:1;overflow:auto;caret-color:#fff}
-.club-editor.club-rich:not(.club-composing) :is(#wkEdit,#codeEditor,#webFileText,#buildSource){background:transparent;color:transparent;-webkit-text-fill-color:transparent}
-.club-editor.club-rich:not(.club-composing) :is(#wkEdit,#codeEditor,#webFileText,#buildSource)::selection{background:rgba(145,176,249,.40)}
+.club-editor :is(#wkEdit,#codeEditor,#webFileText,#buildSource,#labEditor){position:relative;display:block;color:#f5f2fc;background:#252139;z-index:1;overflow:auto;caret-color:#fff}
+.club-editor.club-rich:not(.club-composing) :is(#wkEdit,#codeEditor,#webFileText,#buildSource,#labEditor){background:transparent;color:transparent;-webkit-text-fill-color:transparent}
+.club-editor.club-rich:not(.club-composing) :is(#wkEdit,#codeEditor,#webFileText,#buildSource,#labEditor)::selection{background:rgba(145,176,249,.40)}
 .club-editor.club-composing .club-ink{visibility:hidden}
 @media(forced-colors:active){
   .club-editor .club-ink{display:none}
-  .club-editor.club-rich:not(.club-composing) :is(#wkEdit,#codeEditor,#webFileText,#buildSource){background:Canvas;color:CanvasText;-webkit-text-fill-color:CanvasText;caret-color:CanvasText}
+  .club-editor.club-rich:not(.club-composing) :is(#wkEdit,#codeEditor,#webFileText,#buildSource,#labEditor){background:Canvas;color:CanvasText;-webkit-text-fill-color:CanvasText;caret-color:CanvasText}
 }
 @media(max-width:640px){
   #programSource{font-size:13px}
-  .club-editor .club-ink,.club-editor :is(#wkEdit,#codeEditor,#webFileText,#buildSource){font-size:16px;padding:10px}
+  .club-editor .club-ink,.club-editor :is(#wkEdit,#codeEditor,#webFileText,#buildSource,#labEditor){font-size:16px;padding:10px}
 }
 
 .ccc-language-start,.ccc-picker{padding:clamp(14px,2vw,24px);border:1px solid #ded9e7;border-radius:14px;background:white}
@@ -734,20 +734,97 @@ footer{display:flex;align-items:center;gap:10px;margin:8px auto 0;padding:20px 0
 @media(max-width:620px){.grow-stages{grid-template-columns:repeat(2,minmax(0,1fr))}.grow-trail{gap:6px}.grow-trail section{padding:8px}.grow-stages button{justify-content:flex-start}}
 
 
-.dino-reading,.dino-practice,.dino-stamp {min-width:0;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:#faf8ff;color:var(--ink)}
-.dino-reading {border-inline-start:3px solid #9170ca}
-.dino-reading strong,.dino-practice h4 {font-weight:700;color:#49346e}
-.dino-reading p,.dino-practice p,.dino-stamp p {margin:6px 0;line-height:1.65}
-.dino-reading pre,.dino-practice pre {margin:8px 0;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
-.dino-practice h4 {margin:0}
-.dino-practice fieldset {min-width:0;margin:8px 0;padding:0;border:0}
-.dino-practice legend {padding:0;margin:0 0 5px}
-.dino-practice button,.dino-stamp button {border:1px solid #c8bfd7;border-radius:8px;background:white;color:#49346e;padding:6px 10px;margin:2px 6px 2px 0;max-width:100%;overflow-wrap:anywhere}
-.dino-practice button[aria-pressed=true] {color:white;background:#5f419c;border-color:#5f419c}
-.dino-practice output:not(:empty) {display:block;margin:8px 0 0;padding:8px 10px;border-radius:6px;background:#fff4df;color:#724900;line-height:1.55}
-.dino-practice output[data-correct=true] {background:#e5f5eb;color:#225437}
-.dino-stamp {background:#f6faf7}
-.dino-stamp textarea {display:block;width:100%;height:7em;margin-top:8px;font-family:var(--mono)}
+/* Hands-on lesson, practice and project views */
+#projectPage .desk-lesson-top {scroll-margin-top:5.5rem}
+#projectPage .desk-lesson-top h2 {font-size:clamp(1.4rem,2.25vw,2.05rem);line-height:1.22;margin:6px 0}
+#projectPage .grow-target {margin:5px 0 18px;color:#574769}
+#projectPage .grow-stages {gap:4px;border-radius:11px;padding:4px;background:#f3f0f7}
+#projectPage .grow-stages button {line-height:1.2;border-color:transparent;background:transparent;color:#5d5668;min-height:43px;justify-content:flex-start;flex-wrap:nowrap;text-align:start;padding:6px 9px}
+#projectPage .grow-stages button[aria-pressed=true] {background:#fff;border-color:#c9b4e7;color:#523184;box-shadow:0 1px 4px #40216d18}
+#projectPage .grow-stages b {font:650 .76rem var(--mono);color:#584885;padding:0}
+#projectPage .grow-stages small {margin-inline-start:auto;white-space:nowrap}
+#projectPage .lab-context,.lab-task,.lab-project-intro p,.lab-reflect p {line-height:1.65;max-width:83ch}
+#projectPage .lab-context {margin:14px 0 12px}
+#projectPage #deskLesson .lab-heading,.lab-project-source h3,.lab-reflect h3 {margin:12px 0 4px;font-size:1.08rem}
+.lab-view-switch {display:flex;align-items:center;gap:5px;margin-bottom:9px;flex-wrap:wrap}
+#projectPage .lab-view-switch button {min-height:32px;background:#fff;border-color:#dcd4e6;color:#5b5265}
+#projectPage .lab-view-switch [aria-pressed=true] {color:#fff;background:#4b3869;border-color:#4b3869}
+.lab-pair {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch}
+.lab-pane,.lab-project-source,.lab-reflect,.lab-full {min-width:0;border:1px solid #dcd5e5;background:#fff;border-radius:10px}
+.lab-pane {overflow:hidden;display:flex;flex-direction:column}
+#projectPage #deskLesson .lab-pane h3 {margin:0;display:flex;align-items:center;gap:8px;justify-content:space-between;background:#f2f8f4;color:#284638;border-bottom:1px solid #d3e2d7;padding:8px 12px;font-weight:680;font-size:.85rem}
+#projectPage #deskLesson .lab-source h3 {background:#363044;color:#fcf8ff;border-color:#494051}
+.lab-source h3 span {font:500 .73rem var(--mono);color:#ddd0ec}
+.lab-source,.lab-code-sample,.lab-listing,.lab-empty {background:#242130;color:#f5f1fa}
+.lab-code-sample {flex:auto;min-width:0}
+.lab-listing {font: .9rem/1.63 var(--mono);margin:0;padding:10px 0;white-space:pre;overflow:auto;max-height:250px;tab-size:2}
+.lab-listing>code {display:block;font:inherit;line-height:0;background:transparent;color:inherit;padding:0}
+.lab-line {display:inline-flex;min-width:100%;width:max-content;line-height:1.63;border-inline-start:3px solid transparent}
+.lab-line i {min-width:2.3rem;text-align:right;padding-inline-end:.7rem;color:#ae9fbd;font-style:normal;user-select:none}
+.lab-line>span {padding-inline-end:12px}
+.lab-line.is-changed {background:#383444;border-inline-start-color:#a6dcb4}
+.lab-empty {padding:10px;font-size:.9rem}
+.lab-output,.desk-preview {position:relative}
+#projectPage .lab-output {flex:1;background:white;min-width:0;min-height:165px}
+#projectPage .lab-output>iframe:not(.lab-probe) {border:0;border-radius:0;width:100%;display:block;height:clamp(168px,23vh,237px);min-height:0;background:#fff}
+#projectPage iframe.lab-probe {position:fixed;left:0;top:0;min-height:120px;pointer-events:none;opacity:.001;border:0}
+.lab-notes {margin-top:10px}
+.lab-notes-nav {display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.lab-notes-nav strong {margin-inline-end:4px;font-size:.89rem;color:#4b365f}
+#projectPage .lab-notes-nav button {min-height:28px;padding:3px 8px;font-size:.8rem}
+.lab-notes-nav [aria-pressed=true] {background:#eee7f9;color:#513076;border-color:#9975ba}
+.lab-line.lab-active-line {background:#463a5a;border-inline-start-color:#d2adff}
+.lab-explainer {margin:8px 0;line-height:1.6}
+.lab-instruction,.lab-bridge {font-size:.89rem;color:#60596d;line-height:1.55}
+.lab-controls,.lab-next,.lab-asset {display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:12px 0 8px}
+.lab-controls {align-items:flex-start}
+#projectPage button.lab-primary {display:inline-flex;align-items:center;gap:6px;background:#593b8f;color:white;border:1px solid #513480;border-radius:7px;padding:8px 13px;min-height:38px;font-weight:650}
+#projectPage button.lab-primary:hover {background:#493075}
+.lab-next {justify-content:flex-end;border-top:1px solid #eee9f2;padding-top:12px}
+.lab-fold {padding:7px 0 2px}
+.lab-fold summary,.lab-full summary {cursor:pointer;font-weight:620;color:#553d79}
+.lab-fold p {line-height:1.6}
+.lab-fold details {margin-inline-start:12px}
+.lab-task code,.lab-context code,.lab-reflect p code {font-size:.91em;overflow-wrap:anywhere;background:#eee9f4;padding:1px 4px;border-radius:3px}
+.lab-feedback:not(:empty) {flex:1 1 220px;padding:8px 10px;min-height:36px;line-height:1.5;border-radius:6px;background:#f4f1f8;color:#4b4056;overflow-wrap:anywhere}
+.lab-feedback strong {margin-inline-end:7px}
+.lab-road-toggle {display:none}
+.lab-side-source .desk-snippet {max-height:380px;white-space:pre;tab-size:2;border-radius:0;margin:0}
+.lab-side-source p {padding:0 10px}
+.lab-feedback[data-state=ok] {background:#edf8ef;color:#265534}
+.lab-feedback[data-state=retry] {background:#fff3df;color:#734c13}
+#projectPage .lab-edit {flex:auto;min-width:0;overflow:hidden}
+#projectPage .lab-edit #labEditor {width:100%;min-height:168px;height:clamp(170px,23vh,235px);resize:vertical;line-height:1.6}
+.lab-edit .club-ink {line-height:1.6}
+.lab-project-source,.lab-reflect,.lab-full {padding:12px 15px;margin:11px 0}
+.lab-project-source .grow-snippet {margin:8px 0}
+.lab-project-source .desk-snippet,.lab-full .desk-snippet,.lab-fold .desk-snippet {max-height:19rem;overflow:auto;white-space:pre;tab-size:2}
+.lab-asset {background:#f4faf6;padding:7px 10px;border-radius:7px}
+.lab-asset p {margin:0;font-size:.9rem}
+.lab-asset textarea {width:100%;height:60px}
+#projectPage [hidden] {display:none!important}
+@media(max-width:740px){.lab-pair{grid-template-columns:minmax(0,1fr)}#projectPage .lab-output>iframe:not(.lab-probe){height:168px}.lab-listing{max-height:185px}#projectPage .grow-stages{grid-template-columns:1fr 1fr}#projectPage .grow-stages button{padding:7px 8px}.lab-project-source,.lab-reflect,.lab-full{padding:10px}}
+@media(prefers-contrast:more){.lab-line.is-changed{border-left-width:5px}.lab-pane{border-color:currentColor}}
+@media(max-width:610px){
+  #projectPage #projectHeader {display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:nowrap;margin-bottom:8px}
+  #projectPage #projectHeader .eyebrow {display:none}
+  #projectPage #projectHeader h1 {font-size:clamp(1.12rem,5vw,1.5rem);margin:2px 0}
+  #projectPage #projectHeader button {padding:6px 8px;font-size:.73rem;min-height:30px;line-height:1.24}
+  #projectPage .project-select {margin-bottom:7px}
+  #projectPage .project-select h2 {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #projectPage .project-picks {gap:4px;align-items:center}
+  #projectPage .project-picks button,#projectPage .html-entry {font-size:.77rem;padding:4px 6px;min-height:30px}
+  #projectPage .desk-road {padding:0 8px;margin:4px 0 8px}
+  #projectPage .desk-road-head {display:none}
+  .lab-road-toggle {display:flex;align-items:center;gap:7px;width:100%;background:white;border:0;text-align:start;padding:6px 3px;min-height:34px;font-size:.85rem}
+  .lab-road-toggle span {margin-inline-start:auto}
+  #projectPage .desk-road[data-expanded=false] .desk-week-grid {display:none}
+  #projectPage .desk-road[data-expanded=true] .desk-week-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:35vh;overflow-y:auto}
+  #projectPage .desk-week-grid button {min-width:0;max-width:none}
+  #projectPage .grow-class {padding:12px}
+  #projectPage .grow-target {margin:3px 0 8px}
+  #projectPage .desk-lesson-top h2 {font-size:1.28rem}
+}
 </style></head>
 <body>
 <a class="skip" href="#main" data-t="skip"></a>
@@ -8570,58 +8647,6 @@ const dinoPredictions = [
   }
 ];
 
-const dinoPrompts = [
-    {
-      field:"html",line:'<div id="track">',gap:'id',choices:["class","id","title"],
-      ask:L("The next lesson will position everything inside #track. Which attribute gives this runway that name?","다음 주에는 #track 안에서 공룡을 배치해요. 이 경기장에 track이라는 이름표 하나를 붙일 속성은 뭘까요?","次の週は #track の中に恐竜を配置します。コースに track という目印を付ける属性は？","下周要在 #track 内定位恐龙。哪个属性能给跑道取这个标识？"),
-      reason:L("The # in #track looks for id=\"track\". The same word in a title only adds a tooltip.","#track의 #은 id=\"track\"을 찾아요. title에 track을 써도 마우스를 올렸을 때 보일 설명만 생겨요.","#track の # は id=\"track\" を探します。title に書くとツールチップになります。","#track 的 # 查找 id=\"track\"。写进 title 只会变成提示文字。")
-    },
-    {
-      field:"css",line:"  position: relative;",gap:"relative",choices:["fixed","static","relative"],
-      ask:L("Which position on the track lets the dinosaur measure bottom: 0 from the runway?","bottom: 0이 브라우저 아래가 아니라 경기장 바닥을 가리키게 하려면, 경기장에 어떤 값을 쓸까요?","恐竜の bottom: 0 を画面ではなくコースの地面から測るには、コース側をどう設定する？","要让恐龙的 bottom: 0 以跑道底部为准，跑道应采用哪种定位？"),
-      reason:L("The track stays in the page layout but becomes the reference for the absolutely positioned dinosaur.","relative인 경기장은 원래 자리에 남으면서 absolute인 공룡이 좌표를 잴 기준이 돼요.","relative のコースは元の位置に残り、absolute の恐竜が使う座標の基準になります。","relative 让跑道留在原来的位置，同时给 absolute 定位的恐龙提供坐标基准。")
-    },
-    {
-      field:"js",line:'    { transform: "translateY(-68px)", easing: "ease-in" },',gap:"-68px",choices:["-68px","0px","68px"],
-      ask:L("The first and last positions are on the ground. Which middle offset sends the dinosaur upward?","처음과 끝은 땅이에요. 중간에 어떤 값을 넣어야 위로 뛰어오를까요?","最初と最後は地面。途中の値をどれにすると上へ跳ぶ？","起点和终点都在地面。中间填什么会向上跳？"),
-      reason:L("On the screen, positive Y points down. Moving by −68 pixels puts the dinosaur above its resting place.","화면에서는 Y가 커질수록 아래로 가요. 현재 위치에서 68px 위로 가려면 음수를 써요.","画面の Y は下に向かって増えます。元の位置より 68px 上は負の値です。","屏幕上的 Y 轴向下增大。比原位置高 68px，要用负值。")
-    },
-    {
-      field:"js",line:"  if (!event.repeat) jumpButton.click();",gap:"repeat",choices:["key","type","repeat"],
-      ask:L("A key held down sends more than one keydown. Which property is true only on repeated presses?","키를 꾹 누르면 keydown이 여러 번 와요. 첫 입력이 지난 다음부터 true가 되는 속성은 뭘까요?","キーを長押しすると keydown が何度も届きます。繰り返し入力で true になるのは？","按住按键会连续产生 keydown。哪个属性在重复输入时才为 true？"),
-      reason:L("The first press has repeat = false, so !event.repeat asks the jump button to act only once.","처음 누른 순간에는 repeat가 false예요. 앞에 !를 붙이면 첫 입력 한 번만 점프 버튼에 전달해요.","最初だけ repeat が false です。!event.repeat にすると最初の一回だけボタンに伝えます。","第一次按下时 repeat 为 false，所以 !event.repeat 只会把最初的一次传给跳跃按钮。")
-    },
-    {
-      field:"js",line:"track.append(cactus);",gap:"append",choices:["remove","append","focus"],
-      ask:L("The cactus drawing is below the track in the HTML. Which action places it inside the track?","HTML 맨 아래에 둔 선인장을 경기장 안으로 옮기려면 어떤 동작이 필요할까요?","HTML の末尾に置いたサボテンをコースの内側へ移す命令は？","怎样把 HTML 末尾的仙人掌移进跑道里面？"),
-      reason:L("append moves the existing element into the track. Its bottom: 0 now uses that track’s ground.","append는 이미 있는 선인장을 경기장 안으로 옮겨요. 이제 bottom: 0이 경기장 바닥에 맞아요.","append はすでにある要素をコースの中へ移します。bottom: 0 がコースの地面に合います。","append 会把现有元素移进跑道，这时 bottom: 0 对齐到跑道底部。")
-    },
-    {
-      field:"css",line:"  animation: cross 2.4s linear infinite;",gap:"infinite",choices:["reverse","infinite","paused"],
-      ask:L("One crossing takes 2.4 seconds. What makes another crossing start each time?","선인장이 2.4초 동안 한 번 지나가요. 끝날 때마다 다시 건너오게 할 자리는 어디일까요?","1回の横断は2.4秒。毎回もう一度横断させる指定は？","一次穿越用 2.4 秒。怎样让它每次结束后重新开始？"),
-      reason:L("infinite repeats the crossing. linear sets a steady speed and 2.4s sets the duration of one trip.","infinite가 반복을 맡아요. linear는 일정한 속도, 2.4s는 한 번 가는 데 걸리는 시간이에요.","infinite は繰り返し、linear は一定の速さ、2.4s は一回の時間です。","infinite 管重复，linear 管匀速，2.4s 是一次穿越的时长。")
-    },
-    {
-      field:"js",line:"  const d = dino.getBoundingClientRect();",gap:"getBoundingClientRect",choices:["getAnimations","querySelector","getBoundingClientRect"],
-      ask:L("Mid-jump, we need the current top, bottom, left and right edges. Which method reads all four?","뛰는 도중의 위·아래·왼쪽·오른쪽 끝이 필요해요. 지금 화면 속 네 모서리의 좌표를 주는 건 뭘까요?","跳んでいる最中の上下左右の端を読みたいときに使うのは？","跳到半空时，想读取当前上下左右四条边的位置，要用哪个方法？"),
-      reason:L("The returned rectangle follows the visible jump. Compare both axes; being above the cactus is safe even at the same X.","이 사각형은 점프한 공룡을 따라가요. 가로가 겹쳐도 공룡의 발이 선인장 꼭대기보다 높으면 충돌하지 않아요.","この長方形は跳んだ先の位置を返します。横が重なっても、足がサボテンより上なら当たりません。","返回的矩形会跟随恐龙跳跃。即使横向重叠，只要恐龙脚底高于仙人掌顶部就安全。")
-    },
-    {
-      field:"js",line:"    return;",gap:"return",choices:["return","continue","watch()"],
-      ask:L("We already displayed Game over. How do we leave watch() before it schedules another frame?","Game over를 표시했어요. 아래에서 다음 프레임을 예약하기 전에 watch()를 어떻게 끝낼까요?","Game over を表示した後、次のフレームを予約する前に watch() を抜けるには？","已经显示 Game over。如何在安排下一帧之前退出 watch()？"),
-      reason:L("return leaves this call immediately. With the next frame below it, the checks end on the collision frame.","return을 만나면 이번 watch가 끝나요. 아래쪽 requestAnimationFrame까지 내려가지 않아 충돌 확인도 여기서 멈춰요.","return で今回の watch が終了します。下の requestAnimationFrame には進みません。","return 会结束这次 watch，不会继续运行下方的 requestAnimationFrame。")
-    },
-    {
-      field:"js",line:'cactus.addEventListener("animationiteration", () => {',gap:"animationiteration",choices:["animationstart","animationiteration","click"],
-      ask:L("You want one point for each whole crossing. Which event fires on the transition to the next lap?","선인장이 끝까지 한 번 지나갔을 때만 1점이에요. 다음 바퀴로 넘어가는 순간에 오는 이벤트는 뭘까요?","一周を走り切るたびに1点。次の周へ移る瞬間に届くイベントは？","每越过一整圈才加一分。进入下一圈时会触发哪个事件？"),
-      reason:L("animationstart happens when the run begins. animationiteration marks a completed lap while the animation keeps running.","animationstart는 처음 출발할 때예요. animationiteration은 계속 달리는 중에 한 바퀴가 끝날 때 와요.","animationstart は出発時。animationiteration は走り続けながら一周した境目で発生します。","animationstart 是起跑时；animationiteration 是持续运行时一圈结束、下一圈开始的交界。")
-    },
-    {
-      field:"js",line:'  track.classList.remove("running", "over");',gap:"remove",choices:["add","toggle","remove"],
-      ask:L("A new round must start without either old state, regardless of which ones are set. What action does that?","새 판에는 running과 over가 둘 다 없어야 해요. 지금 어느 쪽이 붙어 있어도 둘 다 없애는 동작은 뭘까요?","新しい回では running と over の両方を外します。今どちらが付いていても両方を消せるのは？","新一局要清除 running 和 over，无论现在有哪些标记，哪个方法都能将两者去掉？"),
-      reason:L("remove clears both labels. toggle could switch a missing label on and accidentally start the new round.","remove는 둘 다 떼요. toggle은 없던 이름표까지 켤 수 있어서 새 판인데 갑자기 달릴 수 있어요.","remove は両方を外します。toggle だと無かったラベルが付き、勝手に走ることがあります。","remove 会清掉两种标记；toggle 可能反而加上原本没有的标记，让新一局意外启动。")
-    }
-  ];
   const dinoLabels={
     firstFile:L("Use just the HTML editor today. The browser can already show a title and a drawing. You’ll add the ground in CSS next week.","오늘은 HTML 칸만 열어요. 제목과 그림은 HTML만 써도 바로 보여요. 땅을 그릴 CSS는 다음 주에 붙여요.","今日は HTML 欄だけを使います。タイトルと絵は HTML だけで表示できます。地面を描く CSS は来週使いましょう。","今天只用 HTML 编辑区。标题和图形只靠 HTML 就能显示。下周再用 CSS 画地面。"),
     shapeHint:L("Your SVG is in the right place. Put a shape such as <path> inside it, or paste the dinosaur drawing there.","SVG가 경기장 안에 있어요. <svg>와 </svg> 사이에 몸통을 그릴 <path>를 넣거나 예시의 공룡 그림을 붙여 보세요.","SVG はコースの中にあります。<svg> と </svg> の間に体を描く <path> を入れるか、見本の恐竜を貼りましょう。","SVG 已在跑道里。在 <svg> 与 </svg> 之间添加画身体的 <path>，也可以粘贴示例里的恐龙图形。"),
@@ -8647,49 +8672,1851 @@ const dinoPrompts = [
     if(drawing.localName==="svg"&&!drawing.querySelector("path,rect,circle,ellipse,line,polygon,polyline,use,image,text"))return dinoLabels.shapeHint[loc];
     return dinoLabels.ready[loc];
   }
-  function dinoLineExample(i,loc){
-    const drill=dinoPrompts[i];
-    return `<div class="dino-reading"><strong>${dinoLabels.line[loc]} · ${filenames[drill.field]}</strong><pre class="desk-snippet club-code-dark"><code>${highlightClubCode(drill.line.trim(),drill.field)}</code></pre><p>${esc(drill.reason[loc])}</p></div>`;
+// Each workshop runs in its own small page before learners extend their project.
+const profileLabs = [
+  {
+    field: "html",
+    base: {},
+    starter: `<header>
+
+</header>`,
+    solution: `<header>
+  <h1>Comet</h1>
+  <p>I draw maps for imaginary cities.</p>
+</header>`,
+    context: L(
+      "Imagine a friend opens your page for the first time. A big nickname tells them whose studio this is. A smaller line tells them what they can discover. The empty header on the left reserves a place for both.",
+      "친구가 내 페이지를 처음 열었어요. 큰 별명으로 누구의 작업실인지, 그 아래 작은 글씨로 무엇을 만드는지 알려 줘요. 왼쪽의 빈 header는 이 두 줄을 담을 자리예요.",
+      "友だちが初めてページを開きました。大きなニックネームでだれの工房か、その下の一文で何を作るかを伝えます。左の空の header はその二行を置く場所です。",
+      "想象朋友第一次打开你的网页。大号昵称告诉对方这是谁的工作室，下面的小字介绍你做什么。左边空的 header 就是放这两行的地方。"
+    ),
+    task: L(
+      "Click the empty line between `<header>` and `</header>`. Type `<h1>Comet</h1>`, then press Enter and write `<p>I draw maps.</p>`. Put your own made-up nickname and hobby between the tags. Run it and look for a large heading above a smaller sentence.",
+      "`<header>`와 `</header>` 사이 빈 줄을 누르세요. `<h1>혜성</h1>`을 쓰고 Enter를 눌러 다음 줄에 `<p>상상 속 도시 지도를 그려요.</p>`를 써요. 태그 사이의 글은 내 가상 별명과 취미로 바꿔 보세요. 실행하면 큰 제목 아래에 작은 소개가 보여야 해요.",
+      "`<header>` と `</header>` の間の空行をクリックします。`<h1>すい星</h1>` と書き、改行して `<p>空想の地図を描きます。</p>` と書きましょう。タグの間に好きな架空の名前と趣味を入れ、実行して大きな名前の下に小さな紹介が出るか見ます。",
+      "点击 `<header>` 与 `</header>` 之间的空行。输入 `<h1>彗星</h1>`，回车另起一行，输入 `<p>我喜欢画地图。</p>`。把标签之间的文字换成虚构昵称和爱好，运行后应该能看见上面的大标题和下面的小字。"
+    ),
+    hint: L(
+      "<h1> opens the heading. </h1> closes it. If your hobby is huge too, move </h1> to just after the nickname, before <p>. The backslash key is different; the closing tag uses /.",
+      "<h1>에서 제목이 시작되고 </h1>에서 끝나요. 취미까지 크게 보이면 별명 바로 뒤, <p> 앞에 </h1>이 있는지 보세요. 닫을 때는 < 다음에 /를 써요.",
+      "<h1> で見出しが始まり、</h1> で終わります。趣味まで大きければ、名前のすぐ後、<p> の前に </h1> を置きます。閉じるときは < の次が / です。",
+      "<h1> 开始标题，</h1> 结束标题。如果爱好也成了大字，把 </h1> 放在昵称之后、<p> 之前。结束标签里的斜线 / 紧跟在 < 后面。"
+    ),
+    success: L(
+      "Your nickname and introduction are two separate elements. Change just the nickname and see which line changes.",
+      "제목과 소개가 서로 다른 요소로 생겼어요. 별명만 바꿔 어느 줄이 달라지는지 보세요.",
+      "名前と紹介が別々の要素になりました。名前だけ変えて、どの行が変わるか見ましょう。",
+      "昵称和介绍现在是两个独立元素。试着只改昵称，看看哪一行会变。"
+    ),
+    check: async function(){
+  const header=document.querySelector("header"),title=header?.querySelector("h1"),intro=header?.querySelector("p");
+  return !!(title?.textContent.trim() && intro?.textContent.trim() && !title.contains(intro) && (title.compareDocumentPosition(intro) & Node.DOCUMENT_POSITION_FOLLOWING));
+}
+  },
+  {
+    field: "html",
+    base: {},
+    starter: `<section id="projects">
+  <h2>Projects</h2>
+  <article data-featured>
+    <h3>Moon map</h3>
+    <p>A map for moon walkers.</p>
+  </article>
+
+</section>`,
+    solution: `<section id="projects">
+  <h2>Projects</h2>
+  <article data-featured>
+    <h3>Moon map</h3>
+    <p>A map for moon walkers.</p>
+  </article>
+  <article>
+    <h3>Pixel garden</h3>
+    <p>A garden drawn with squares.</p>
+  </article>
+</section>`,
+    context: L(
+      "A visitor can read Moon map, but you made another project too. Each work needs its own wrapper so you can later hide just one of them.",
+      "작품 모음에는 Moon map 하나만 보여요. 나중에 둘 중 하나만 숨길 수 있으려면 작품마다 자기만의 묶음이 있어야 해요.",
+      "作品一覧には Moon map しかありません。あとで片方だけを隠せるように、それぞれの作品を別のまとまりにしましょう。",
+      "作品区只有 Moon map。为了以后能够单独隐藏某件作品，需要把每件作品包在自己的容器里。"
+    ),
+    task: L(
+      "Look at the first `<article>`. On the blank line after its `</article>`, write another `<article>…</article>`. Inside, use `<h3>` for a different project name and `<p>` for what it does. Leave `data-featured` on the original only.",
+      "첫 `<article>`을 읽어 보세요. 그 `</article>` 뒤의 빈 줄에 `<article>`과 `</article>`을 한 쌍 더 써요. 그 사이에 다른 작품 이름을 `<h3>`로, 쓰임새 한 문장을 `<p>`로 넣어요. `data-featured`는 첫 작품에만 두세요.",
+      "最初の `<article>` を手本に、`</article>` の下の空行にもう一組 `<article>…</article>` を書きます。その中に `<h3>` で別の作品名、`<p>` で一文の説明を書きましょう。`data-featured` は最初の作品だけに残します。",
+      "读一读第一个 `<article>`。在它的 `</article>` 后面空行写另一对 `<article>…</article>`。在里面用 `<h3>` 写另一个作品名，用 `<p>` 写它的用途。只给第一件保留 `data-featured`。"
+    ),
+    hint: L(
+      "The second article begins after </article> and before </section>. If the second work is inside the first, hiding the first would hide both.",
+      "둘째 작품을 시작할 자리는 첫 </article> 뒤, </section> 앞이에요. 첫 작품 안에 넣으면 첫 작품을 숨길 때 둘 다 사라져요.",
+      "二つ目の開始位置は最初の </article> の後、</section> の前です。一つ目の中に入れると、一つ目を隠したときに両方消えます。",
+      "第二件作品从第一个 </article> 之后、</section> 之前开始。如果放在第一件里面，隐藏第一件时两件都会消失。"
+    ),
+    success: L(
+      "The collection now has two independently named works, with a description attached to each.",
+      "서로 다른 두 작품에 각각 제목과 설명이 붙었어요.",
+      "二つの作品が独立し、それぞれに名前と説明が付きました。",
+      "作品区里有两件独立作品，各自拥有名称和说明。"
+    ),
+    check: async function(){
+  const items=[...document.querySelectorAll("#projects article")].filter(a=>!a.parentElement.closest("article"));
+  const titles=items.map(a=>a.querySelector("h3")?.textContent.trim());
+  return items.length>=2 && titles.every(Boolean) && new Set(titles).size>=2 && items.every(a=>a.querySelector("p")?.textContent.trim()) && items.filter(a=>a.hasAttribute("data-featured")).length===1;
+}
+  },
+  {
+    field: "html",
+    base: {
+      css: `body { font-family: system-ui; }
+nav { margin-bottom: 3rem; }
+h2 { border-bottom: 2px solid #9076ba; }`,
+      js: `document.addEventListener("click", event => {
+  const link = event.target.closest("a[href^='#']");
+  if (!link) return;
+  const section = document.getElementById(link.hash.slice(1));
+  if (!section) return;
+  event.preventDefault();
+  section.scrollIntoView();
+  section.style.backgroundColor = "#ece5ff";
+});`
+    },
+    starter: `<nav>
+  My projects
+</nav>
+<section id="projects">
+  <h2>Projects</h2>
+  <p>Moon map</p>
+</section>`,
+    solution: `<nav>
+  <a href="#projects">My projects</a>
+</nav>
+<section id="projects">
+  <h2>Projects</h2>
+  <p>Moon map</p>
+</section>`,
+    context: L(
+      "A word that looks like a menu item still cannot take you anywhere. This preview lights up the destination when a working page link is clicked.",
+      "메뉴에 글자가 보여도 누를 수 없다면 목적지로 갈 수 없어요. 여기서는 제대로 만든 링크를 누르면 연결된 영역에 색이 들어와요.",
+      "メニューに文字があっても、それだけでは移動できません。この練習では正しくつながったリンクを押すと行き先に色が付きます。",
+      "菜单里的文字还不能带人到目的地。这个练习会在你点击有效链接时给对应区域着色。"
+    ),
+    task: L(
+      "In `<nav>`, wrap My projects with `<a href=\"#projects\">` and `</a>`. Run and click the link. Find the section that changes colour, then compare the name after # with its id below.",
+      "`<nav>` 안의 My projects 앞에 `<a href=\"#projects\">`를, 글자 뒤에 `</a>`를 써요. 실행해서 링크를 누르세요. 색이 바뀐 영역을 찾고 # 뒤의 이름을 아래쪽 id와 비교하세요.",
+      "`<nav>` の My projects の前に `<a href=\"#projects\">`、後ろに `</a>` を書きます。実行してリンクを押し、色が変わった場所の id を # の後の名前と比べましょう。",
+      "在 `<nav>` 里的 My projects 前面写 `<a href=\"#projects\">`，后面写 `</a>`。运行并点击链接，找到变色的区域，对照 # 后面的名字与下方的 id。"
+    ),
+    hint: L(
+      "href names the destination inside the opening tag. The visible label goes between > and </a>. Keep the # in href and leave it out of the section’s id.",
+      "href는 여는 태그 안에 목적지를 써요. 화면에 보일 글은 >와 </a> 사이에 써요. href에는 #을 붙이고 section의 id에는 붙이지 않아요.",
+      "href は開始タグの中、表示する文字は > と </a> の間に書きます。# は href だけに付け、section の id には付けません。",
+      "href 在开始标签内指定目的地；显示的文字在 > 和 </a> 之间。href 带 #，section 的 id 不带。"
+    ),
+    success: L(
+      "Your menu label now reaches the matching projects section. Try changing the label while keeping the destination.",
+      "메뉴 글자와 작품 영역이 연결됐어요. 목적지는 그대로 두고 링크에 보이는 이름만 바꿔 보세요.",
+      "メニューから作品欄につながりました。行き先を保ったままリンクの文字を変えてみましょう。",
+      "菜单现在连到了作品区。保留目的地，试着只改链接上显示的文字。"
+    ),
+    check: async function(){
+  const link=[...document.querySelectorAll("nav a[href]")].find(a=>a.textContent.trim() && a.getAttribute("href")==="#projects");
+  const dest=document.querySelector("section#projects");
+  return !!(link && dest && link.hash==="#"+dest.id);
+}
+  },
+  {
+    field: "html",
+    base: {},
+    starter: `<details>
+  Making notes
+  <p>First I sketched craters. Then I gave each one a name.</p>
+</details>`,
+    solution: `<details>
+  <summary>Making notes</summary>
+  <p>First I sketched craters. Then I gave each one a name.</p>
+</details>`,
+    context: L(
+      "The browser has supplied a generic label for the folded note. The words Making notes are stuck inside the fold with the story. Let people see that label before they open it.",
+      "브라우저가 접힌 메모에 기본 제목을 붙였어요. 내가 쓴 Making notes는 내용과 함께 안쪽에 숨어 있어요. 펼치기 전에 메모의 이름이 보이게 해 봐요.",
+      "折りたたみにはブラウザーが付けた名前が出ています。自分の Making notes は話と一緒に中に入っています。開く前に自分の見出しを出しましょう。",
+      "折叠笔记显示的是浏览器给的默认名称，自己写的 Making notes 跟故事一起藏在里面。让访客展开前就能看到你选的标题。"
+    ),
+    task: L(
+      "Wrap the words Making notes in `<summary>…</summary>` as the first element inside `<details>`. Pick your own label if you like. Run it, click the label twice, and watch only the story appear and disappear.",
+      "`<details>` 안 첫 요소로 Making notes 앞뒤에 `<summary>`와 `</summary>`를 써요. 알맞은 다른 제목으로 바꿔도 돼요. 실행한 뒤 제목을 두 번 눌러 이야기만 보였다가 접히는지 보세요.",
+      "`<details>` の最初の要素として、Making notes を `<summary>` と `</summary>` で囲みます。見出しの文は自由です。実行して二回押し、話だけが開いて閉じるか見ましょう。",
+      "在 `<details>` 里面，把最前面的 Making notes 用 `<summary>…</summary>` 包起来。标题文字可以自选。运行后点击标题两次，看看故事是否展开又收起。"
+    ),
+    hint: L(
+      "Keep the story’s <p> after </summary> and before </details>. Anything inside summary stays visible when the rest is closed.",
+      "이야기 <p>는 </summary> 뒤, </details> 앞에 두세요. summary 안에 넣은 글은 메모를 접어도 보여요.",
+      "話の <p> は </summary> の後、</details> の前に置きます。summary の中に入れた言葉は閉じても見えます。",
+      "故事的 <p> 要放在 </summary> 后、</details> 前。写在 summary 里的内容即使折叠也会显示。"
+    ),
+    success: L(
+      "Your label stays on screen. The browser opens and closes the note when it is pressed.",
+      "제목은 남고 누를 때마다 브라우저가 메모만 열고 닫아요.",
+      "見出しは残り、押すたびにブラウザーがメモを開閉します。",
+      "标题保持可见，浏览器会在点击时展开或收起笔记。"
+    ),
+    check: async function(){
+  const fold=document.querySelector("details"),label=fold?.querySelector(":scope > summary"),note=fold?.querySelector("p");
+  if(!label?.textContent.trim() || !note?.textContent.trim() || label.contains(note))return false;
+  const initial=fold.open;
+  label.click();const changed=fold.open!==initial;
+  label.click();return changed && fold.open===initial;
+}
+  },
+  {
+    field: "css",
+    base: {
+      html: `<article>Moon map</article>
+<article>Pixel garden</article>`
+    },
+    starter: `article {
+  margin: 8px 0;
+}`,
+    solution: `article {
+  margin: 8px 0;
+  border: 2px solid #735aa3;
+  padding: 12px;
+}`,
+    context: L(
+      "There are already two article elements here. They look like two ordinary lines. Give each a box, then move its words away from the inside edge.",
+      "여기에는 이미 article이 두 개 있지만 평범한 글 두 줄처럼 보여요. 각각에 테두리를 그리고 글자가 테두리에서 떨어지도록 해 봐요.",
+      "article は二つありますが、今は普通の二行に見えます。それぞれを枠で囲み、枠の内側と文字の間を空けましょう。",
+      "这里已经有两个 article，但它们看起来只是两行普通文字。给每个画上边框，再让文字离内侧边缘远一点。"
+    ),
+    task: L(
+      "In the `article { }` rule, add `border: 2px solid purple;` below margin. Run once to see both outlines. Then add `padding: 12px;` below border and run again. Choose your own visible colour and positive spacing.",
+      "`article { }`의 margin 아래에 `border: 2px solid purple;`를 써요. 한 번 실행해 테두리 두 개를 보세요. 그 아래에 `padding: 12px;`를 쓰고 다시 실행해요. 눈에 잘 보이는 색과 양수 여백은 직접 골라도 돼요.",
+      "`article { }` の margin の下に `border: 2px solid purple;` を入れ、一度実行して二つの枠を見ます。次に `padding: 12px;` を加えて再実行。色と正の余白は自分で選べます。",
+      "在 `article { }` 的 margin 下写 `border: 2px solid purple;`，运行一次看两个边框。接着在下方写 `padding: 12px;` 再运行。可以自己选看得清楚的颜色和正数间距。"
+    ),
+    hint: L(
+      "Margin separates the two boxes. Padding moves text away from its own border. Include solid in the border rule so the browser draws a line.",
+      "margin은 두 박스 사이를 띄우고 padding은 박스 안 글자를 테두리에서 띄워요. border에 solid도 써야 선이 그려져요.",
+      "margin は箱どうしの間、padding は枠と文字の間です。枠線を描くには border の値に solid も入れます。",
+      "margin 拉开两个框之间的距离；padding 拉开文字与自己边框的距离。border 里要有 solid 之类的线型才会画线。"
+    ),
+    success: L(
+      "The same CSS rule has given both projects a visible edge and space on the inside.",
+      "CSS 규칙 하나로 두 작품 모두에 테두리와 안쪽 여백을 만들었어요.",
+      "一つの CSS 規則で両方の作品に枠と内側の余白が付きました。",
+      "同一条 CSS 规则给两个作品都加上了可见边框和内边距。"
+    ),
+    check: async function(){
+  const cards=[...document.querySelectorAll("article")];
+  return cards.length>=2 && cards.every(card=>{
+    const s=getComputedStyle(card);
+    return ["Top","Right","Bottom","Left"].every(side=>parseFloat(s["padding"+side])>0 && parseFloat(s["border"+side+"Width"])>0 && !["none","hidden"].includes(s["border"+side+"Style"]) && s["border"+side+"Color"]!=="rgba(0, 0, 0, 0)");
+  });
+}
+  },
+  {
+    field: "css",
+    base: {
+      html: `<nav><a href="#map">Moon atlas</a><a href="#notes">Studio notes</a></nav>`
+    },
+    starter: `nav {
+  width: 10rem;
+  display: flex;
+}
+nav a {
+  background: #ede7f7;
+  padding: 8px;
+  white-space: nowrap;
+}`,
+    solution: `nav {
+  width: 10rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+nav a {
+  background: #ede7f7;
+  padding: 8px;
+  white-space: nowrap;
+}`,
+    context: L(
+      "Try to point at the second link. On this deliberately narrow menu the two labels touch, and together they stick out past its width. Keep both links within reach on a small phone.",
+      "일부러 폭을 좁힌 메뉴예요. 둘째 링크를 짚어 보면 두 이름표가 서로 붙고 메뉴 밖으로도 삐져나와요. 작은 화면에서도 각각 따로 누를 수 있게 해 봐요.",
+      "わざと幅を狭くしたメニューです。二つ目を指で選ぼうとするとリンクがくっ付き、メニューから飛び出します。小さい画面でも選べる配置にしましょう。",
+      "这是一个刻意缩窄的菜单。试着点第二个链接：两个标签挤在一起，还会超出菜单宽度。让小屏幕上的访客也能分别点中它们。"
+    ),
+    task: L(
+      "Find `display: flex;` in the nav rule. Under it add `flex-wrap: wrap;` and `gap: 8px;`. Run, then look for the second link on its own row with a strip of empty space above it. Click inside the preview and press Tab to see which link has focus.",
+      "nav 안의 `display: flex;` 아래에 `flex-wrap: wrap;`과 `gap: 8px;`를 써요. 실행해서 둘째 링크가 다음 줄로 내려가고 사이에 빈틈이 생겼는지 보세요. 미리보기 안에서 Tab으로 초점도 옮겨 보세요.",
+      "nav の `display: flex;` の下に `flex-wrap: wrap;` と `gap: 8px;` を書きます。実行して二つ目が次の行へ移り、行の間が空くか見ましょう。プレビュー内で Tab を押してフォーカスも確かめます。",
+      "在 nav 的 `display: flex;` 下面写 `flex-wrap: wrap;` 和 `gap: 8px;`。运行后第二个链接应换行，上面留出空隙。在预览中按 Tab 观察焦点的移动。"
+    ),
+    hint: L(
+      "Wrap belongs on the parent nav; it decides where its children sit. The gap property is on nav as well. Leave the label itself on one line.",
+      "어디에 놓을지 정하는 건 부모 nav예요. wrap과 gap 모두 nav { } 안에 넣고 링크 글자는 한 줄로 두세요.",
+      "子の置き場所を決めるのは親の nav です。wrap と gap は両方とも nav { } に書き、リンクの文字は一行のままにします。",
+      "父元素 nav 决定子元素如何排列。把 wrap 和 gap 都放在 nav { } 中，链接的文字本身保持一行。"
+    ),
+    success: L(
+      "Both links now fit the narrow menu, with a real gap between their clickable areas.",
+      "좁은 메뉴 안에 두 링크가 들어가고 누를 수 있는 영역 사이에 간격이 생겼어요.",
+      "狭いメニューに二つのリンクが収まり、押せる領域どうしに間隔ができました。",
+      "两个链接都放进了窄菜单，可点击区域之间也有了间隔。"
+    ),
+    check: async function(){
+  const nav=document.querySelector("nav"),links=[...nav.querySelectorAll("a")];
+  if(links.length<2)return false;
+  const a=links[0].getBoundingClientRect(),b=links[1].getBoundingClientRect(),n=nav.getBoundingClientRect();
+  return a.height>0 && b.top>a.bottom && a.left>=n.left-1 && b.right<=n.right+1;
+}
+  },
+  {
+    field: "js",
+    base: {
+      html: `<label><input id="picks" type="checkbox"> Featured only</label>
+<article data-featured>Moon map ★</article>
+<article>Pixel garden</article>`
+    },
+    starter: `const box = document.querySelector("#picks");
+const regular = document.querySelector("article:not([data-featured])");
+box.addEventListener("change", () => {
+
+});`,
+    solution: `const box = document.querySelector("#picks");
+const regular = document.querySelector("article:not([data-featured])");
+box.addEventListener("change", () => {
+  regular.hidden = box.checked;
+});`,
+    context: L(
+      "The checkbox already ticks, but both titles stay on screen. A check mark is a value you can read. The visitor needs that value to decide whether the ordinary work should be hidden.",
+      "지금도 체크 표시는 바뀌지만 두 작품은 계속 보여요. 체크 여부를 읽어 별이 없는 작품의 숨김 여부에 그대로 전달해 봐요.",
+      "チェックは入りますが、二つの作品は見えたままです。チェックの有無を読み取り、星のない作品を隠すかどうかに使いましょう。",
+      "现在可以勾选，但两个作品都还在。读取勾选状态，用它决定不带星标的作品要不要隐藏。"
+    ),
+    task: L(
+      "box is the checkbox and regular is the work without a star. Inside the empty change handler, type `regular.hidden = box.checked;`. Run and tick the box, then untick it. Only Pixel garden should disappear and return.",
+      "box는 체크박스, regular는 별 없는 작품이에요. change 아래 빈 줄에 `regular.hidden = box.checked;`를 써요. 실행하고 체크했다가 풀어 보세요. Pixel garden만 사라졌다 돌아와야 해요.",
+      "box はチェック欄、regular は星のない作品です。change の中の空行に `regular.hidden = box.checked;` を書きます。実行して選択、解除の順に試し、Pixel garden だけが消えて戻るか確かめましょう。",
+      "box 是复选框，regular 是没有星号的作品。在 change 的空行写 `regular.hidden = box.checked;`。运行并勾选，再取消。应当只有 Pixel garden 消失又出现。"
+    ),
+    hint: L(
+      "Ticked gives checked the value true, which hidden uses to hide an element. Unticked gives false. Read .checked inside the handler so it sees the new value on each click.",
+      "체크하면 .checked가 true가 되고 .hidden에 true를 넣으면 숨겨져요. 풀면 둘 다 false예요. 누를 때마다 새 값을 읽도록 change의 중괄호 안에 써요.",
+      "選ぶと .checked は true になり、それを .hidden に入れると消えます。外すと false。毎回の値を読むため change の波括弧の中に書きます。",
+      "勾选时 .checked 为 true，赋给 .hidden 就能隐藏；取消时为 false。把读取放在 change 的花括号里，每次点击才会读到新值。"
+    ),
+    success: L(
+      "The ordinary card disappears on selection and returns on deselection. The starred work stays visible both times.",
+      "체크할 때 일반 작품만 숨고, 풀면 돌아와요. 별 작품은 계속 보여요.",
+      "選ぶと普通の作品だけが消え、外すと戻ります。星付き作品はずっと表示されています。",
+      "勾选时普通作品隐藏，取消后恢复。星标作品始终可见。"
+    ),
+    check: async function(){
+  const box=document.querySelector("#picks"),featured=document.querySelector("[data-featured]"),regular=document.querySelector("article:not([data-featured])");
+  if(!box||!featured||!regular)return false;
+  const original=box.checked,visible=el=>getComputedStyle(el).display!=="none"&&getComputedStyle(el).visibility!=="hidden";
+  try{
+    if(box.checked)box.click();
+    box.click();const on=visible(featured)&&!visible(regular);
+    box.click();return on&&visible(featured)&&visible(regular);
+  }finally{if(box.checked!==original)box.click();}
+}
+  },
+  {
+    field: "js",
+    base: {
+      html: `<label><input id="picks" type="checkbox"> Featured only</label>
+<article data-featured>Moon map ★</article>
+<article>Pixel garden</article>
+<p>Showing: <output>?</output></p>`
+    },
+    starter: `const box = document.querySelector("#picks");
+const label = document.querySelector("output");
+function recount() {
+  const visible = document.querySelectorAll("article:not([hidden])");
+
+}
+box.addEventListener("change", () => {
+  document.querySelector("article:not([data-featured])").hidden = box.checked;
+  recount();
+});
+recount();`,
+    solution: `const box = document.querySelector("#picks");
+const label = document.querySelector("output");
+function recount() {
+  const visible = document.querySelectorAll("article:not([hidden])");
+  label.textContent = visible.length;
+}
+box.addEventListener("change", () => {
+  document.querySelector("article:not([data-featured])").hidden = box.checked;
+  recount();
+});
+recount();`,
+    context: L(
+      "The filter works, but Showing still reads ?. Counting all the articles would give 2 even when only one can be seen. A list named visible already contains just the unhidden cards.",
+      "필터는 작동하는데 Showing 옆 숫자가 ?예요. 숨겨도 article은 문서에 두 개라서 전부 세면 항상 2가 돼요. visible에는 숨기지 않은 작품만 모아 뒀어요.",
+      "絞り込みは動きますが Showing は ? のままです。隠しても article 自体は二つあるので、全部数えると常に 2。visible には隠れていない作品だけが入っています。",
+      "筛选已经有效，但 Showing 旁还是 ?。隐藏作品后，文档中仍有两个 article，全部计数总是 2。visible 只包含没有被隐藏的作品。"
+    ),
+    task: L(
+      "In `recount()`, just below `const visible`, write `label.textContent = visible.length;`. Run. Look for 2 at first, 1 with the box ticked, and 2 again when it is cleared. Follow where `recount()` is called after hiding a card.",
+      "`recount()` 안에서 `const visible` 다음 빈 줄에 `label.textContent = visible.length;`를 써요. 실행해서 처음 2, 체크하면 1, 풀면 다시 2인지 보세요. 작품을 숨긴 다음 `recount()`를 부르는 줄도 찾아보세요.",
+      "`recount()` の `const visible` の次に `label.textContent = visible.length;` と書きます。実行直後は 2、選ぶと 1、外すと 2。作品を隠した後に `recount()` を呼ぶ行も探しましょう。",
+      "在 `recount()` 中 `const visible` 下方写 `label.textContent = visible.length;`。运行后先显示 2，勾选后显示 1，取消又为 2。再找到隐藏作品后调用 `recount()` 的那一行。"
+    ),
+    hint: L(
+      "visible is a collection; visible.length is its size. Set the text of the output to that size every time recount() runs. Writing 2 yourself will fail on the next tick.",
+      "visible은 작품 모음이고 visible.length는 그 개수예요. recount()가 돌 때마다 이 개수를 output에 써요. 직접 2를 적으면 체크한 뒤에도 바뀌지 않아요.",
+      "visible は作品の集まり、visible.length はその個数です。recount() のたびにその数を output に書きます。数字の 2 を直接書くと選択後も変わりません。",
+      "visible 是一组作品，visible.length 才是数量。每次 recount() 都要将这个数写进 output。手写数字 2 就不会随筛选变化。"
+    ),
+    success: L(
+      "The count follows what the visitor can see, in both directions.",
+      "방문자가 실제로 보는 작품 수와 표시 숫자가 체크 전후에 모두 맞아요.",
+      "絞り込んでも戻しても、表示件数が見えている作品数に合いました。",
+      "不论筛选还是恢复，显示的数字都跟实际可见作品数量一致。"
+    ),
+    check: async function(){
+  const box=document.querySelector("#picks"),out=document.querySelector("output");
+  if(!box||!out)return false;
+  const original=box.checked,read=()=>Number(out.textContent.trim().match(/\d+/)?.[0]);
+  try{
+    if(box.checked)box.click();
+    const initial=read();box.click();const filtered=read();box.click();
+    return initial===2&&filtered===1&&read()===2;
+  }finally{if(box.checked!==original)box.click();}
+}
+  },
+  {
+    field: "js",
+    base: {
+      html: `<button id="theme" aria-pressed="false">Night mode</button>
+<p>Moon map · field notes</p>`,
+      css: `body { background: #fffaf3; color: #29213e; }
+body.night { background: #24203b; color: #fffaf3; }`
+    },
+    starter: `const button = document.querySelector("#theme");
+button.addEventListener("click", () => {
+
+});`,
+    solution: `const button = document.querySelector("#theme");
+button.addEventListener("click", () => {
+  const on = document.body.classList.toggle("night");
+  button.setAttribute("aria-pressed", String(on));
+});`,
+    context: L(
+      "Two palettes are ready in CSS. body.night already holds the dark one, but pressing Night mode never puts that name on the page. Also tell a screen reader when the button is on.",
+      "CSS에는 밝은 팔레트와 body.night의 어두운 팔레트가 있어요. 아직 버튼을 눌러도 body에 night가 붙지 않아요. 켜짐 상태를 화면 낭독기도 알 수 있게 연결해 봐요.",
+      "CSS に明るい配色と body.night の暗い配色があります。今はボタンを押しても body に night が付きません。オンの状態を読み上げにも伝えましょう。",
+      "CSS 已备好亮色和 body.night 的深色。现在按按钮还不会给 body 加上 night。我们也要让读屏软件知道按钮的开关状态。"
+    ),
+    task: L(
+      "Inside the click handler write `const on = document.body.classList.toggle(\"night\");`. On the next line write `button.setAttribute(\"aria-pressed\", String(on));`. Run and press the button twice: the page and its text should switch colours, then switch back.",
+      "click 안에 `const on = document.body.classList.toggle(\"night\");`를 써요. 다음 줄에 `button.setAttribute(\"aria-pressed\", String(on));`를 넣어요. 실행하고 두 번 누르면 배경과 글자색이 바뀌었다 돌아와야 해요.",
+      "click の中に `const on = document.body.classList.toggle(\"night\");`、次の行に `button.setAttribute(\"aria-pressed\", String(on));` を書きます。実行して二回押し、背景と文字の色が変わって戻るか見ましょう。",
+      "在 click 里面写 `const on = document.body.classList.toggle(\"night\");`，下一行写 `button.setAttribute(\"aria-pressed\", String(on));`。运行后连续按两次，背景和文字颜色应切换后恢复。"
+    ),
+    hint: L(
+      "toggle returns true when it adds the class and false when it removes it. Use that same result for aria-pressed so the spoken button state cannot drift away from the colours.",
+      "toggle은 클래스를 붙였을 때 true, 떼었을 때 false를 돌려줘요. 그 값을 aria-pressed에도 써야 낭독기의 켜짐 안내와 보이는 색이 일치해요.",
+      "toggle は付けたとき true、外したとき false を返します。その結果を aria-pressed にも使うと、読み上げと配色が同じ状態を伝えます。",
+      "toggle 添加类时返回 true，移除时返回 false。用同一个结果更新 aria-pressed，读屏报出的状态才会与颜色一致。"
+    ),
+    success: L(
+      "Two presses restore the starting palette. The button’s pressed state also returns to false.",
+      "두 번 누르니 처음 색으로 돌아오고 버튼의 눌림 값도 false로 돌아왔어요.",
+      "二回押すと初めの色に戻り、ボタンの押下状態も false に戻りました。",
+      "按两次后颜色恢复原样，按钮的按下状态也回到了 false。"
+    ),
+    check: async function(){
+  const btn=document.querySelector("#theme");if(!btn)return false;
+  const original=document.body.classList.contains("night");
+  try{
+    if(original)btn.click();
+    const day=getComputedStyle(document.body).backgroundColor;
+    btn.click();const on=getComputedStyle(document.body).backgroundColor!==day && btn.getAttribute("aria-pressed")==="true";
+    btn.click();return on&&getComputedStyle(document.body).backgroundColor===day&&btn.getAttribute("aria-pressed")==="false";
+  }finally{if(document.body.classList.contains("night")!==original)btn.click();}
+}
+  },
+  {
+    field: "js",
+    base: {
+      html: `<label><input id="picks" type="checkbox" checked> Featured only</label>
+<article data-featured>Moon map ★</article>
+<article hidden>Pixel garden</article>
+<p>Showing: <output>1</output></p>
+<button id="reset">Reset view</button>`
+    },
+    starter: `const box = document.querySelector("#picks");
+const regular = document.querySelector("article:not([data-featured])");
+const count = document.querySelector("output");
+
+function showProjects() {
+  regular.hidden = box.checked;
+}
+function recount() {
+  count.textContent = document.querySelectorAll("article:not([hidden])").length;
+}
+box.onchange = () => { showProjects(); recount(); };
+
+document.querySelector("#reset").onclick = () => {
+  box.checked = false;
+
+};`,
+    solution: `const box = document.querySelector("#picks");
+const regular = document.querySelector("article:not([data-featured])");
+const count = document.querySelector("output");
+
+function showProjects() {
+  regular.hidden = box.checked;
+}
+function recount() {
+  count.textContent = document.querySelectorAll("article:not([hidden])").length;
+}
+box.onchange = () => { showProjects(); recount(); };
+
+document.querySelector("#reset").onclick = () => {
+  box.checked = false;
+  showProjects();
+  recount();
+};`,
+    context: L(
+      "A visitor left the portfolio filtered. Reset view clears the tick, yet Pixel garden is still missing and Showing still says 1. Changing .checked in code does not fire the visitor’s change event.",
+      "필터가 켜진 화면이에요. Reset view를 누르면 체크는 풀리는데 Pixel garden은 안 보이고 숫자도 1이에요. 코드로 .checked를 고치면 사람이 체크할 때의 change 이벤트가 자동으로 오지 않아요.",
+      "絞り込み済みの画面です。Reset view を押すとチェックだけ外れ、Pixel garden は隠れたままで件数も 1。コードで .checked を変えても、手で操作したときの change は自動では起きません。",
+      "现在作品集处在筛选状态。按 Reset view 后勾选消失，Pixel garden 却没回来，数字还是 1。代码修改 .checked 不会自动触发用户点击时的 change 事件。"
+    ),
+    task: L(
+      "Run the starter and press Reset view to see the bug. Under `box.checked = false;` call `showProjects();` and then `recount();`. Run again and reset. You should see both titles and Showing: 2. Tick and reset once more.",
+      "먼저 실행하고 Reset view를 눌러 버그를 보세요. `box.checked = false;` 아래에 `showProjects();`를 쓰고 다음 줄에 `recount();`를 써요. 다시 실행해 초기화하면 두 제목과 Showing: 2가 보여야 해요. 또 체크했다가 초기화해 보세요.",
+      "まず実行して Reset view を押し、不具合を見ます。`box.checked = false;` の下に `showProjects();`、次の行に `recount();` と書きます。再実行してリセットすると二つの作品名と Showing: 2 が出ます。もう一度選んでリセットしてみましょう。",
+      "先运行并按 Reset view 看看问题。在 `box.checked = false;` 下方调用 `showProjects();`，下一行调用 `recount();`。重新运行并重置，应看到两个标题和 Showing: 2。再勾选、重置一次。"
+    ),
+    hint: L(
+      "Read the two helpers before calling them. showProjects() changes which card is hidden. recount() reads the cards left visible. If you count first, you count the old view.",
+      "호출하기 전에 두 함수 안을 읽어 보세요. showProjects()가 숨김 여부를 바꾸고 recount()는 그 뒤 남은 작품을 세요. 순서를 바꾸면 바뀌기 전 화면을 세게 돼요.",
+      "呼ぶ前に二つの関数を読みます。showProjects() が表示を変え、その後 recount() が残った作品を数えます。先に数えると前の画面の件数になります。",
+      "先读两个函数。showProjects() 更新作品的隐藏状态，recount() 再计算可见作品。若先计数，数到的是旧画面。"
+    ),
+    success: L(
+      "A visitor can filter and reset repeatedly: tick off, both works visible, count 2. Carry this order into your full card when you also reset its theme and notes.",
+      "몇 번을 초기화해도 체크가 풀리고 두 작품과 숫자 2가 돌아와요. 내 전체 카드에서 테마와 메모까지 초기화할 때도 이 순서를 활용해 보세요.",
+      "何度リセットしてもチェックが外れ、二つの作品と件数 2 が戻ります。全体版でテーマとメモも戻すときにこの順序を使いましょう。",
+      "不管重置几次，勾选都会取消，两个作品和数字 2 都回来。回到完整卡片重置配色和笔记时，也可以沿用这个顺序。"
+    ),
+    check: async function(){
+  const box=document.querySelector("#picks"),btn=document.querySelector("#reset"),card=document.querySelector("article:not([data-featured])"),count=document.querySelector("output");
+  if(!box||!btn||!card||!count)return false;
+  const original=box.checked;
+  try{
+    if(!box.checked)box.click();
+    btn.click();
+    return !box.checked&&getComputedStyle(card).display!=="none"&&Number(count.textContent.trim())===2;
+  }finally{if(box.checked!==original)box.click();}
+}
   }
-  function dinoPractice(i,loc){
-    const drill=dinoPrompts[i],line=drill.line.trim().replace(drill.gap,"_____");
-    return `<section class="dino-practice"><h4>${dinoLabels.drill[loc]}</h4><p>${esc(drill.ask[loc])}</p><pre class="desk-snippet club-code-dark"><code>${highlightClubCode(line,drill.field)}</code></pre><fieldset><legend>${dinoLabels.choose[loc]}</legend>${drill.choices.map((choice,n)=>`<button type="button" data-dino-pick="${n}"><code>${esc(choice)}</code></button>`).join("")}</fieldset><output aria-live="polite"></output></section>`+
-      ([0,4].includes(i)?`<section class="dino-stamp"><p>${dinoLabels.stampHelp[loc]}</p><button type="button" data-dino-stamp>${dinoLabels.stamp[loc]}</button> <span role="status"></span></section>`:"");
+];
+
+const focusLabs = (() => {
+  // The timer controls below are the test bench. The learner supplies one behavior per exercise.
+  const timerFace = '<output id="clock">0:05</output> <span id="state">Ready</span>';
+  const startAndStep = '<p><button id="start">Start</button> <button id="step">+1 s</button></p>';
+  const marker = '/* ✎ */';
+  function codeLab(scaffold, answer) {
+    return {starter: scaffold, solution: scaffold.replace(marker, answer)};
   }
-  function connectDinoPractice(panel,i,loc,read,write,key){
-    const root=panel.querySelector(".dino-practice"),drill=dinoPrompts[i],buttons=root.querySelectorAll("[data-dino-pick]"),slot=key+".pick";
-    for(const button of buttons)button.setAttribute("aria-pressed","false");
-    function answer(choice){
-      const ok=choice===drill.gap;
-      const msg=root.querySelector("output");msg.dataset.correct=String(ok);msg.textContent=dinoLabels[ok?"yes":"retry"][loc]+" "+drill.reason[loc];
-      buttons.forEach((button,index)=>button.setAttribute("aria-pressed",String(drill.choices[index]===choice)));
-    }
-    for(const [index,button] of buttons.entries())button.onclick=()=>{const choice=drill.choices[index];write(slot,choice);answer(choice);};
-    const stored=read(slot);
-    if(drill.choices.includes(stored))answer(stored);
-    const stamp=panel.querySelector("[data-dino-stamp]");
-    if(stamp)stamp.onclick=async()=>{
-      const source=dinoChanges[i].html.match(/<svg\b[\s\S]*?<\/svg>/)[0].trim();
-      const result=stamp.nextElementSibling;
-      try{await navigator.clipboard.writeText(source);result.textContent=dinoLabels.pasted[loc];}
-      catch{
-        let manual=panel.querySelector(".dino-stamp textarea");
-        if(!manual){manual=document.createElement("textarea");manual.readOnly=true;manual.setAttribute("aria-label",dinoLabels.stamp[loc]);stamp.parentElement.append(manual);}
-        manual.value=source;manual.focus();manual.select();result.textContent=dinoLabels.manual[loc];
+  function bench(markup, js) {
+    return {html: markup + '\n<script>\n' + js + '\n</' + 'script>'};
+  }
+  const displayCode = `const clock = document.querySelector("#clock");
+const stateLabel = document.querySelector("#state");
+let seconds = 5;
+function paintTime() {
+  const minutes = Math.floor(seconds / 60);
+  const rest = String(seconds % 60).padStart(2, "0");
+  clock.textContent = minutes + ":" + rest;
+}`;
+  const controls = `let timer = null;
+function stopClock() {
+  clearInterval(timer);
+  timer = null;
+}
+function startClock() {
+  if (timer !== null || seconds <= 0) return;
+  timer = setInterval(tick, 1000);
+  stateLabel.textContent = "Running";
+}
+document.querySelector("#start").onclick = startClock;
+document.querySelector("#step").onclick = () => {
+  if (timer !== null) tick();
+};`;
+  const readyTick = `function tick() {
+  seconds -= 1;
+  paintTime();
+  if (seconds === 0) {
+    stopClock();
+    stateLabel.textContent = "Finished";
+  }
+}`;
+  const timerLab = extra => bench(timerFace + startAndStep + extra, [displayCode, controls, readyTick].join('\n'));
+  return [
+    {
+      field: "html",
+      base: {},
+      starter: `<header>
+
+</header>`,
+      solution: `<header>
+  <h1>Focus station</h1>
+  <p>Pick one task. Start your timer.</p>
+</header>`,
+      context: L("Imagine opening a study timer for the first time. Before you can start, you need to know what this tool is called and what to do first. Both lines fit inside its header.", "집중 타이머를 처음 연 친구가 있어요. 버튼을 만들기 전에 친구가 도구 이름과 맨 처음 할 일을 알 수 있도록 안내판부터 써 봐요. 두 줄 모두 header 안에 들어가요.", "初めてタイマーを開いた友達に、道具の名前と最初の操作を伝えます。ボタンを作る前に、その二行を header の中に書きましょう。", "有位同学第一次打开你的专注计时器。先给它写一块指示牌，让同学知道它叫什么、第一步该做什么。两行都写在 header 中。"),
+      task: L("Click the blank line between `<header>` and `</header>`. Type `<h1>Focus station</h1>`, press Enter, then type `<p>Pick one task.</p>`. Give it your own name and instructions. Run it and look for a large title above a smaller sentence.", "HTML에서 `<header>`와 `</header>` 사이 빈 줄을 눌러요. `<h1>집중 정류장</h1>`을 쓰고 Enter를 누른 뒤 `<p>오늘 할 일을 하나 고르세요.</p>`를 써요. 이름과 안내는 내 말로 바꿔도 돼요. 실행하면 큰 제목 아래에 작은 안내가 보여야 해요.", "HTML の `<header>` と `</header>` の間の空行をクリックします。`<h1>集中ステーション</h1>` と書いて改行し、`<p>課題を一つ選ぼう。</p>` と書きます。名前も案内も自由です。実行して、大きな名前の下に小さな案内が出るか見ましょう。", "点 HTML 中 `<header>` 和 `</header>` 之间的空行。写 `<h1>专注小站</h1>`，按回车，再写 `<p>先选一个任务。</p>`。名字和指引可以自己定。运行后，大标题下应该有一行小一点的说明。"),
+      hint: L("Think of `<h1> as opening the title and </h1>` as closing it. Put your heading between those two. Open `<p>` only after `</h1>` so the instructions come out at normal size.", "`<h1>에서 제목을 시작하고 </h1>`에서 끝내요. 그 두 태그 사이에 게임이나 책상 이름처럼 원하는 도구 이름을 써요. 안내까지 커진다면 `</h1>` 다음에 `<p>`를 열었는지 보세요.", "`<h1> で見出しを開き、</h1>` で閉じます。案内文まで大きくなったら、`</h1>` の後で `<p>` を始めたか見てみましょう。", "`<h1> 开始标题，</h1>` 结束标题，名称写在中间。如果说明也显得很大，请在 `</h1>` 后才开始写 `<p>`。"),
+      success: L("Your desk now has a name and a first instruction. Cover the code and see if a classmate can tell what to do from the preview alone.", "도구 이름과 첫 사용 안내가 생겼어요. 코드를 가리고 친구에게 화면만 보여 주세요. 친구가 첫 동작을 말할 수 있나요?", "名前と最初の案内が表示されました。コードを隠して、友達が画面を見るだけで何から始めるか分かるか試しましょう。", "桌面有了名字和第一条操作说明。把代码挡住，让同学只看预览，说说第一步要做什么。"),
+      check: async function() {
+        const header = document.querySelector("header");
+        const title = header?.querySelector("h1"), guide = header?.querySelector("p");
+        return !!(title?.textContent.trim() && guide?.textContent.trim() && !title.contains(guide) && (title.compareDocumentPosition(guide) & Node.DOCUMENT_POSITION_FOLLOWING));
       }
-    };
+    },
+    {
+      field: "html", base: {},
+      starter: `<ul id="tasks">
+  <li>
+    <input type="checkbox">
+    <span>Read a page</span>
+  </li>
+</ul>`,
+      solution: `<ul id="tasks">
+  <li>
+    <label><input type="checkbox"> <span>Read a page</span></label>
+  </li>
+</ul>`,
+      context: L("Try clicking the words Read a page. The small box can be checked, but clicking its words does nothing. How would you make the whole label work for someone on a phone?", "Read a page 글자를 눌러 보세요. 작은 네모는 체크되는데 글자는 반응이 없어요. 휴대폰에서도 글자를 눌러 쉽게 체크하려면 둘을 어떻게 연결할까요?", "Read a page の文字を押してみましょう。四角はチェックできますが、文字を押しても変わりません。スマホでも文字を押せるよう、二つをつなぎましょう。", "点一下 Read a page 这几个字。方框能打勾，但点文字没反应。在手机上怎么让同学点文字也能勾选？"),
+      task: L("In the li, insert `<label>` immediately before `<input>` and `</label>` after `</span>`. Replace Read a page with your own task. Run, click its words once to check, then click them again to clear.", "li 안에서 `<input>` 바로 앞에 `<label>`을, `</span>` 뒤에 `</label>`을 넣어요. Read a page는 내 할 일로 바꿔요. 실행한 뒤 글자를 두 번 눌러 체크가 생겼다 사라지는지 보세요.", "li の中で `<input>` の直前に `<label>`、`</span>` の直後に `</label>` を入れます。Read a page は自分の課題に変更。実行して文字を二度押し、チェックが付き、外れるか見ます。", "在 li 里，紧贴 `<input>` 前面加 `<label>`，在 `</span>` 后面加 `</label>`。把 Read a page 改成自己的任务。运行后点两下文字，看看勾是否出现又消失。"),
+      hint: L("The label must connect the words to the checkbox. If `</label>` is before the words, the browser sees them as a separate piece of text.", "label은 글자와 네모를 한 쌍으로 묶어요. 글자 앞에서 `</label>`로 닫으면 브라우저는 글자를 네모와 상관없는 문장으로 봐요.", "label で文字とチェック欄をひと組にします。文字の手前で `</label>` を閉じると、ブラウザーは文字を別物として扱います。", "label 把文字和方框连在一起。如果在文字前就写了 `</label>`，浏览器会把文字当成无关内容。"),
+      success: L("The task words now toggle the same box both ways. You added real browser behavior using HTML alone.", "글자로 같은 네모를 체크하고 해제했어요. HTML 두 태그만으로 브라우저의 클릭 동작을 연결했네요.", "文字を押すと同じ四角をオン・オフできます。HTML だけでクリックの動きをつなげました。", "现在点文字就可以勾选或取消同一个方框。只写 HTML 就接上了浏览器自带的交互。"),
+      check: async function() {
+        const item = document.querySelector("#tasks li");
+        const box = item?.querySelector('input[type="checkbox"]');
+        const words = item?.querySelector("span") || item?.querySelector("label");
+        if (!box || !words?.textContent.trim()) return false;
+        const before = box.checked; words.click(); const after = box.checked; words.click();
+        return before !== after && box.checked === before;
+      }
+    },
+    {
+      field: "html", base: {},
+      starter: `<section>
+  <h2>Focus timer</h2>
+  <output>25:00</output>
+  <p>Ready</p>
+</section>`,
+      solution: `<section>
+  <h2>Focus timer</h2>
+  <output id="clock">25:00</output>
+  <p id="timer-status">Ready</p>
+</section>`,
+      context: L("25:00 and Ready already appear. Next week the code needs to find just the digits. Reading the whole section would mix the heading, the time and the status together.", "25:00과 Ready는 벌써 보여요. 그런데 다음 주에 숫자만 크게 하려면 브라우저가 셋 중 어느 것이 시계인지 찾아야 해요. 이름표 두 장을 붙여 봐요.", "25:00 と Ready はもう見えます。来週、数字だけを大きくするには、見出し・数字・状態を見分ける目印が必要です。", "25:00 和 Ready 已经显示出来了。下周只放大数字时，浏览器需要从标题、时间、状态三样东西中找到钟面。给它们加标记吧。"),
+      task: L('Change `<output>` to `<output id="clock">`. Give the opening `<p>` the id "timer-status". Run. The clock face should look the same; the check will now be able to read 25:00 and Ready separately.', '여는 `<output>`을 `<output id="clock">`으로 바꿔요. 여는 `<p>`에도 `id="timer-status"`를 붙여요. 실행해도 생김새는 그대로예요. 이제 검사 버튼이 숫자와 상태 글자를 따로 읽을 수 있는지 확인해요.', '開始タグ `<output>` を `<output id="clock">` に変更し、`<p>` には `id="timer-status"` を付けます。実行しても見た目は同じ。チェックで、数字と状態を別々に読み取れるか確かめます。', '把开始标签 `<output>` 改成 `<output id="clock">`，给开始标签 `<p>` 加上 `id="timer-status"`。运行后外观不变；点击检查，看看能否分别读出数字和状态。'),
+      hint: L('Write the id inside the opening tag, before >. Keep 25:00 between the tags. The name clock identifies the box; 25:00 is what the visitor sees.', 'id는 여는 태그의 > 앞에 넣어요. 25:00은 두 태그 사이에 남겨요. clock은 칸의 이름이고 25:00은 방문자에게 보이는 내용이에요.', 'id は開始タグの > の手前に、25:00 は二つのタグの間に置きます。clock は欄の名前、25:00 は画面に出る中身です。', '把 id 写在开始标签的 > 前，把 25:00 留在两个标签之间。clock 是这一格的标识，25:00 是读者看到的内容。'),
+      success: L("The checker found 25:00 at `#clock` and the status in its own element. Next week you can style the digits by that name.", "검사가 `#clock`에서 25:00을, 다른 칸에서 상태를 찾았어요. 다음 주에는 이 이름으로 숫자만 골라 꾸밀 수 있어요.", "チェックで `#clock` の 25:00 と別の欄の状態を読めました。来週はこの名前で数字だけを飾れます。", "检查程序从 `#clock` 读到了 25:00，也找到了独立的状态栏。下周能按这个标识只给数字加样式。"),
+      check: async function() {
+        const clock = document.querySelector("output#clock"), state = document.querySelector("#timer-status");
+        return !!(clock?.textContent.trim() === "25:00" && state?.textContent.trim() && !clock.contains(state) && !state.contains(clock) && document.querySelectorAll("#clock").length === 1 && document.querySelectorAll("#timer-status").length === 1);
+      }
+    },
+    {
+      field: "css", base: {html: timerFace},
+      ...codeLab(`#clock {
+  /* ✎ */
+}`, "display: block;\n  font-size: 2rem;"),
+      context: L("From the back of the room, 0:05 is as small as Ready. Select just the clock, give it its own line, and make it at least one-and-a-half times the size of the status.", "뒤에서 보면 0:05가 Ready만큼 작아서 어디가 시계인지 잘 안 보여요. 숫자만 한 줄을 차지하게 하고 상태 글자보다 적어도 1.5배 크게 만들어요.", "教室の後ろからだと 0:05 も Ready も同じ小ささです。数字だけで一行使い、状態の文字の1.5倍以上にしましょう。", "在教室后面看，0:05 和 Ready 同样小。让数字独占一行，并至少比状态文字大一半。"),
+      task: L("In the CSS panel, replace the pencil comment inside `#clock` with two rules: `display: block;` and `font-size: 2rem;`. Run. Ready should move to the line underneath and keep its original size. Try 3rem and compare.", "CSS의 `#clock` 중괄호 안 연필 자리에 `display: block;`과 `font-size: 2rem;`을 한 줄씩 써요. 실행하면 Ready는 원래 크기로 다음 줄에 남아야 해요. 3rem으로 바꿔 차이도 확인해요.", "CSS の `#clock` の中に `display: block;` と `font-size: 2rem;` を一行ずつ書きます。実行すると Ready は元の大きさのまま次の行へ。3rem に変えた場合も見てみましょう。", "在 CSS 的 `#clock` 花括号中，将铅笔标记替换成 `display: block;` 和 `font-size: 2rem;` 两行。运行后 Ready 应保持原字号并换到下一行。再试试 3rem。"),
+      hint: L("The # points to one id. A rule on body would enlarge Ready too. End each declaration with a semicolon so the browser can read the next one.", "#은 id 하나를 찾아요. body에 쓰면 Ready까지 커져요. 첫 선언 끝에 ;가 있어야 브라우저가 다음 선언을 따로 읽어요.", "# は一つの id を探します。body に書くと Ready も大きくなります。各宣言の末尾は ; で区切りましょう。", "# 会寻找指定 id。写在 body 上会把 Ready 也放大。每条声明末尾加 ;，浏览器才能分开读取。"),
+      success: L("The display and status now have different jobs at a glance. Change the digits in HTML and the same CSS still applies.", "숫자가 커지고 상태는 아래로 내려갔어요. HTML에서 시간 글자를 바꿔도 같은 CSS가 그 칸에 계속 적용돼요.", "数字が大きくなり、状態は下の行に移りました。HTML の時刻を変えても同じ欄に CSS が効きます。", "数字变大，状态留在下一行。即使更改 HTML 中的时间，CSS 仍会作用于同一格。"),
+      check: async function() {
+        const clock = document.querySelector("#clock"), state = document.querySelector("#state");
+        return parseFloat(getComputedStyle(clock).fontSize) >= 1.5 * parseFloat(getComputedStyle(state).fontSize) && state.getBoundingClientRect().top >= clock.getBoundingClientRect().bottom - 1;
+      }
+    },
+    {
+      field: "js",
+      base: bench('<label>Length <select id="duration"><option value="1500">25 min</option><option value="65">65 s</option><option value="5">5 s</option></select></label><p>'+timerFace+'</p>',
+        displayCode + '\nconst duration = document.querySelector("#duration");\nseconds = Number(duration.value);\npaintTime();'),
+      ...codeLab(`duration.onchange = () => {
+  /* ✎ */
+};`, "seconds = Number(duration.value);\n  paintTime();"),
+      context: L("Choose 65 s. The menu changes, but the clock still says 25:00. The selected value is the text \"65\"; the clock needs 65 seconds in memory and then a new drawing.", "65 s를 골라 보세요. 선택칸은 바뀌는데 시계는 25:00이에요. 선택칸이 주는 값은 글자 \"65\"예요. 숫자 65를 남은 초로 저장하고 화면도 다시 그려야 해요.", "65 s を選ぶとメニューは変わりますが、時計は 25:00 のままです。選択値は文字の \"65\"。数値の65を残り秒数に入れ、表示を描き直しましょう。", "选择 65 s，菜单变了，钟面却还是 25:00。菜单给的是文字 \"65\"；需要先把数字 65 存为剩余秒数，再刷新钟面。"),
+      task: L("Inside onchange, write `seconds = Number(duration.value);` and then `paintTime();`. Run and switch from 65 s to 5 s. Look for 1:05 then 0:05; both options have five seconds left after whole minutes are counted.", "onchange의 연필 자리에 `seconds = Number(duration.value);`를 쓰고 다음 줄에서 `paintTime();`을 불러요. 실행하고 65 s, 5 s를 차례로 골라 보세요. 분을 떼고 남은 초가 둘 다 5여서 1:05, 0:05로 보여야 해요.", "onchange の中に `seconds = Number(duration.value);`、次の行に `paintTime();` と書きます。実行して65 s、5 s の順に選び、1:05、0:05 を確かめましょう。", "在 onchange 里写 `seconds = Number(duration.value);`，下一行写 `paintTime();`。运行后先选 65 s，再选 5 s，看钟面依次显示 1:05、0:05。"),
+      hint: L("Number converts the menu text. paintTime already turns 65 into one whole minute and five leftover seconds. Calling it before you assign seconds would paint the old time.", "Number가 선택한 글자를 숫자로 바꿔요. paintTime은 65초를 1분과 나머지 5초로 나눠 그리는 준비된 함수예요. seconds를 바꾸기 전에 부르면 옛 시간을 그려요.", "Number は文字を数値にします。用意した paintTime は65秒を1分と余り5秒に分けて表示します。代入より先に呼ぶと前の時間が出ます。", "Number 把文字转成数字。现成的 paintTime 会将 65 秒拆成 1 分和余下的 5 秒。先画再改 seconds，就会画出旧时间。"),
+      success: L("One handler works for 65 seconds, five seconds and 25 minutes. It reads the selected option on every change.", "65초, 5초, 25분 모두 같은 코드로 바뀌어요. 선택할 때마다 그 순간의 값을 다시 읽었기 때문이에요.", "65秒、5秒、25分の全部に同じ処理が効きます。選ぶたびに現在の値を読んでいるからです。", "65 秒、5 秒和 25 分钟都能用同一段代码更新。因为每次选择时都会读取当下的值。"),
+      check: async function() {
+        const picker = document.querySelector("#duration"), clock = document.querySelector("#clock");
+        for (const [value, expected] of [["65","1:05"], ["5","0:05"], ["1500","25:00"]]) {
+          picker.value = value; picker.dispatchEvent(new Event("input", {bubbles:true})); picker.dispatchEvent(new Event("change", {bubbles:true}));
+          if (clock.textContent.trim() !== expected) return false;
+        }
+        return true;
+      }
+    },
+    {
+      field: "js",
+      base: bench(timerFace + startAndStep, displayCode + '\n' + controls),
+      ...codeLab(`function tick() {
+  /* ✎ */
+  if (seconds === 0) {
+    stopClock();
+    stateLabel.textContent = "Finished";
   }
+}`, "seconds -= 1;\n  paintTime();"),
+      context: L("Start already schedules tick once per second. Right now the bell rings, but the clock face stays at 0:05. The +1 s button can call the same tick immediately while the timer is running.", "Start를 누르면 1초마다 tick 차례가 와요. 그런데 아무리 기다려도 0:05예요. +1 s 버튼은 시계가 도는 동안 같은 tick을 바로 불러서 기다리지 않고 시험하게 해 줘요.", "Start を押すとブラウザーは一秒ごとに tick を呼びます。でも時計は 0:05 のまま。動作中なら +1 s ボタンでも同じ tick をすぐ試せます。", "Start 已经让浏览器每秒调用一次 tick，可钟面一直是 0:05。计时过程中按 +1 s 也能立刻调用同一个 tick，方便试验。"),
+      task: L("At the pencil, subtract one from seconds with `seconds -= 1;`, then call `paintTime();`. Run, press Start, and watch 0:05 drop to 0:04. Use +1 s to reach zero; one extra press must leave it at 0:00.", "연필 자리에 `seconds -= 1;`을 써서 남은 초를 하나 빼요. 다음 줄에 `paintTime();`을 써요. 실행하고 Start를 눌러 0:05가 0:04로 줄어드는지 보세요. +1 s로 0까지 가서 한 번 더 눌러도 0:00이어야 해요.", "鉛筆の場所に `seconds -= 1;` と書き、次の行で `paintTime();` を呼びます。実行して Start を押し、0:05 が 0:04 に変わるか観察。+1 s でゼロまで進め、もう一回押しても 0:00 のままか確認します。", "在铅笔处用 `seconds -= 1;` 减去一秒，下一行调用 `paintTime();`。运行并按 Start，观察 0:05 变成 0:04。用 +1 s 到零，再按一次应该仍为 0:00。"),
+      hint: L("Subtract first, draw second, test for zero last. If you draw first, the display lags behind the value, and the clock may stop while the screen still says 0:01.", "값을 먼저 줄이고, 화면을 그린 뒤, 0인지 검사해요. 먼저 그리면 화면이 실제 값보다 한 박자 늦어서 0:01인 채 멈출 수 있어요.", "先に値を減らし、次に描き、最後にゼロか調べます。先に描くと表示が一つ遅れ、0:01 のまま止まることがあります。", "顺序是先减秒，再显示，最后判断是否为零。先显示会慢一拍，可能停住时还写着 0:01。"),
+      success: L("Every tick now changes both the stored number and the visible digits. At zero the existing stop rule cancels later ticks.", "tick 한 번에 메모리의 숫자와 화면이 함께 바뀌어요. 0에서는 준비된 종료 조건이 다음 반복을 취소해요.", "一回の tick で残り秒数も表示も変わりました。ゼロでは用意してある終了条件が次の tick を止めます。", "每一跳都同时更新存下的秒数和可见数字。到零后已有的停止条件会取消之后的计时。"),
+      check: async function() {
+        const clock = document.querySelector("#clock"), step = document.querySelector("#step");
+        document.querySelector("#start").click();
+        for (const text of ["0:04","0:03","0:02","0:01","0:00","0:00"]) {
+          step.click(); if (clock.textContent.trim() !== text) return false;
+        }
+        return document.querySelector("#state").textContent.trim() === "Finished";
+      }
+    },
+    {
+      field: "js", base: timerLab('<button id="pause">Pause</button>'),
+      ...codeLab(`document.querySelector("#pause").onclick = () => {
+  if (timer === null) return;
+  /* ✎ */
+};`, 'stopClock();\n  stateLabel.textContent = "Paused";'),
+      context: L("Pretend the bell rings with four seconds left. You need those same four seconds after the interruption. The helper `stopClock()` cancels future ticks and keeps the seconds value.", "4초가 남았는데 누가 불렀어요. 돌아오면 남은 4초에서 이어 가야죠. 준비된 `stopClock()`은 다음 tick만 취소하고 남은 초를 그대로 둬요.", "残り四秒で呼ばれました。戻ったらその四秒から続けたいですね。用意してある `stopClock()` は次の tick を取り消し、秒数は残します。", "剩四秒时有人叫你。回来应该从那四秒继续。现成的 `stopClock()` 能取消接下来的 tick，同时保留剩余秒数。"),
+      task: L('In the Pause handler, call `stopClock();` then write `stateLabel.textContent = "Paused";`. Run, press Start, +1 s, Pause, +1 s. It should hold at 0:04. Press Start and +1 s again to see 0:03.', 'Pause 함수의 연필 자리에 `stopClock();`과 `stateLabel.textContent = "Paused";`를 차례로 써요. 실행하고 Start → +1 s → Pause → +1 s를 바로 눌러 보세요. 0:04에 멈추고, 다시 Start → +1 s를 누르면 0:03으로 이어져야 해요.', 'Pause の鉛筆部分に `stopClock();`、続けて `stateLabel.textContent = "Paused";` と書きます。実行して Start → +1 s → Pause → +1 s とすばやく押し、0:04 のままか確認。Start → +1 s で 0:03 に進むはずです。', '在 Pause 的铅笔处先写 `stopClock();`，再写 `stateLabel.textContent = "Paused";`。运行后快速按 Start → +1 s → Pause → +1 s，应停在 0:04。再按 Start → +1 s 会接着变成 0:03。'),
+      hint: L("Writing Paused only changes the message. The real timer stops when `stopClock()` runs. Don't set seconds back to five, or Start will resume from the beginning.", "Paused라는 글자를 써도 시계는 돌아요. `stopClock()`이 실행돼야 실제 반복이 끊겨요. seconds까지 5로 바꾸면 다시 Start를 눌렀을 때 처음으로 돌아가요.", "Paused と書くだけでは時計は動き続けます。`stopClock()` で繰り返しを止めます。seconds を5に戻すと最初からになってしまいます。", "只写 Paused 只会改提示。执行 `stopClock()` 才能停下计时。别把 seconds 设回五，否则再开始就会从头计时。"),
+      success: L("Pause preserves a partly used session. Start can continue because the old timer was cleared and the remaining number was kept.", "남은 시간이 보존됐어요. 지난 반복은 취소하고 남은 초는 남겼기 때문에 Start가 멈춘 곳에서 이어져요.", "残り時間を保てました。古い繰り返しを消して秒数を残したので、Start で続きから動きます。", "暂停保留了用到一半的时间。旧计时已取消，秒数仍保留，所以 Start 能从原处继续。"),
+      check: async function() {
+        const get = id => document.getElementById(id), clock = get("clock");
+        get("start").click(); get("step").click(); get("pause").click();
+        const stopped = clock.textContent.trim(), label = get("state").textContent.trim();
+        get("step").click(); if (stopped !== "0:04" || clock.textContent.trim() !== stopped || !label || label === "Running") return false;
+        get("start").click(); get("step").click();
+        return clock.textContent.trim() === "0:03";
+      }
+    },
+    {
+      field: "js",
+      base: bench('<label>Duration <select id="duration"><option value="5">5 s</option><option value="8">8 s</option></select></label> <label><input id="task" type="checkbox">Read a page</label><p>'+timerFace+'</p>'+startAndStep+'<button id="reset">Reset</button>',
+        [displayCode, controls, readyTick, `const duration = document.querySelector("#duration");
+function chooseLength() {
+  seconds = Number(duration.value);
+  paintTime();
+}
+duration.onchange = chooseLength;`].join('\n')),
+      ...codeLab(`document.querySelector("#reset").onclick = () => {
+  /* ✎ */
+  stateLabel.textContent = "Ready";
+};`, "stopClock();\n  chooseLength();"),
+      context: L("Pause keeps the time left. Reset must restore whichever length was selected. A student may already have ticked a task; resetting the clock should leave that check alone.", "Pause는 남은 시간을 지켜요. Reset은 선택한 시간으로 돌아가요. 이미 체크한 할 일까지 지워지면 곤란하니 시계만 초기화해 봐요.", "Pause は残り時間を保ち、Reset は選んだ長さに戻します。済んだ課題のチェックは消さずに、時計だけをやり直しましょう。", "Pause 保留剩余时间，Reset 则要回到选中的时长。已经完成的任务不用重做，试着只重置时钟。"),
+      task: L("In Reset, call `stopClock();` then `chooseLength();`. The second helper reads the menu and draws it. Run, tick the task, select 8 s, start and advance once. Reset and press +1 s. You should see 0:08, Ready, and a checked task.", "Reset 안에서 `stopClock();`을 먼저, `chooseLength();`를 다음 줄에 써요. 두 번째 함수는 선택한 시간을 다시 읽어 그려요. 실행해 할 일을 체크하고 8 s 선택 → Start → +1 s → Reset → +1 s로 시험해요. 0:08과 Ready, 할 일 체크가 남아야 해요.", "Reset の中で `stopClock();`、続けて `chooseLength();` を呼びます。後者は選択値を読み直して描きます。実行して課題をチェックし、8 s → Start → +1 s → Reset → +1 s。0:08、Ready、課題のチェックが残れば成功です。", "在 Reset 中先调用 `stopClock();`，下一行调用 `chooseLength();` 来读取选项并刷新钟面。运行后勾选任务，选择 8 s，依次按 Start → +1 s → Reset → +1 s。应看到 0:08、Ready 和保留的勾。"),
+      hint: L("If Reset shows the right length for a moment and the next tick changes it again, the old schedule is still running. If it always shows 0:05, read the current menu instead of writing a fixed number.", "잠깐 0:08이 됐다가 또 줄면 지난 시계가 계속 돌아요. 매번 0:05로 가면 고정 숫자를 쓴 거예요. 선택칸을 읽는 `chooseLength()`를 다시 써 보세요.", "一瞬 0:08 になってまた減るなら、古い時計が動いています。毎回 0:05 になるなら、固定値の代わりに `chooseLength()` で今の選択を読みましょう。", "若一瞬间到了 0:08 又减少，旧计时还在运行。如果总是 0:05，就别写固定数字，调用 `chooseLength()` 读取当前选项。"),
+      success: L("Reset restored the selected duration and stopped future ticks while the checked task stayed on the desk.", "선택한 시간으로 돌아가 멈췄고, 책상 위에 이미 해 둔 할 일 체크는 그대로예요.", "選んだ時間に戻って時計が止まり、机にある課題のチェックはそのままです。", "已经恢复到选中的时长并停止计时，桌上已完成任务的勾也保留了。"),
+      check: async function() {
+        const get = id => document.getElementById(id), picker = get("duration"), task = get("task");
+        task.checked = true;
+        for (const length of ["8","5"]) {
+          picker.value = length; picker.dispatchEvent(new Event("change", {bubbles:true}));
+          get("start").click(); get("step").click(); get("reset").click(); get("step").click();
+          if (get("clock").textContent.trim() !== "0:0"+length || get("state").textContent.trim() !== "Ready" || !task.checked) return false;
+        }
+        return true;
+      }
+    },
+    {
+      field: "js",
+      base: {html: '<ul id="tasks"><li><label><input type="checkbox"> <span>Read a page</span></label></li></ul><form id="add-task"><label>New task <input id="name"></label> <button>Add</button></form>'},
+      starter: `const tasks = document.querySelector("#tasks");
+const field = document.querySelector("#name");
+document.querySelector("#add-task").onsubmit = event => {
+  event.preventDefault();
+  const name = field.value.trim();
+  if (!name) return;
+  const item = tasks.firstElementChild;
+  item.querySelector("span").textContent = name;
+  tasks.append(item);
+  field.value = "";
+};`,
+      solution: `const tasks = document.querySelector("#tasks");
+const field = document.querySelector("#name");
+document.querySelector("#add-task").onsubmit = event => {
+  event.preventDefault();
+  const name = field.value.trim();
+  if (!name) return;
+  const item = tasks.firstElementChild.cloneNode(true);
+  item.querySelector("span").textContent = name;
+  item.querySelector("input").checked = false;
+  tasks.append(item);
+  field.value = "";
+};`,
+      context: L("Tick Read a page, type Draw a clock and press Add. Where did the first task go? The starter took the original row, renamed it and moved that same row to the end. Make a second row that can be ticked separately.", "Read a page를 체크하고 Draw a clock을 써서 Add를 눌러요. 원래 할 일이 사라졌죠? 시작 코드는 첫째 줄 자체를 가져와 이름만 바꾸고 끝으로 옮겼어요. 따로 체크할 수 있는 새 줄을 만들어 봐요.", "Read a page をチェックし、Draw a clock を入力して Add。最初の課題が消えましたか？元の行そのものを取って名前を書き換え、末尾に移したからです。独立してチェックできる新しい行を作りましょう。", "勾选 Read a page，输入 Draw a clock 并按 Add。原任务去哪了？起始代码拿到的是原来那一行，把它改了名再挪到末尾。现在要做出能独立勾选的新行。"),
+      task: L('In the `const item` line, add `.cloneNode(true)` right after `firstElementChild`. Before `tasks.append(item)`, insert `item.querySelector("input").checked = false;`. Run the same test. You should have two rows, the original checked and the new one unchecked.', '`const item` 줄에서 `firstElementChild` 바로 뒤에 `.cloneNode(true)`를 붙여요. `tasks.append(item)` 윗줄에는 `item.querySelector("input").checked = false;`를 넣어요. 다시 시험하면 원래 일은 체크된 채 남고, 새 일은 빈 네모로 생겨야 해요.', '`const item` の行で `firstElementChild` の直後に `.cloneNode(true)` を追加。`tasks.append(item)` の前に `item.querySelector("input").checked = false;` を書きます。再実行して、元の行はチェック済み、新しい行は未チェックか見ます。', '在 `const item` 这一行的 `firstElementChild` 后接 `.cloneNode(true)`。在 `tasks.append(item)` 前加 `item.querySelector("input").checked = false;`。再试一次，应有两行，旧任务保留勾，新任务未勾选。'),
+      hint: L("true asks the browser to copy the children too, including the span and checkbox. Change the input inside item, the copy. Changing the input inside `tasks.firstElementChild` would untick the original.", "true는 글자와 체크박스 같은 안쪽 요소까지 함께 복사하라는 뜻이에요. 체크를 지울 대상은 복사본 item 안에 있어요. `tasks.firstElementChild`를 찾아 체크를 지우면 원래 할 일이 바뀌어요.", "true は、文字やチェック欄など子要素もコピーする指定です。チェックを消すのはコピーした item の中。`tasks.firstElementChild` を使うと元の課題を変えてしまいます。", "true 表示连同文字、复选框这些子元素一起复制。要清除的是副本 item 里的勾。如果去改 `tasks.firstElementChild`，就会把原任务也改掉。"),
+      success: L("The old task keeps its name and check, and a new task starts unchecked. Try a task with a < sign. It stays plain text because the name went into `textContent`.", "원래 이름과 체크가 남고 새 줄이 생겼어요. <가 들어간 할 일도 입력해 보세요. 이름을 `textContent`로 넣어서 기호도 글자로 보여요.", "元の名前とチェックを残したまま新しい行ができました。< を含む課題名も試しましょう。`textContent` に入れるので記号も文字として出ます。", "旧名称和勾仍在，新任务也有自己的一行。试试包含 < 的任务名。因为用了 `textContent`，符号也会作为文字显示。"),
+      check: async function() {
+        const list = document.querySelector("#tasks"), first = list.firstElementChild, form = document.querySelector("#add-task"), input = document.querySelector("#name");
+        const original = first.querySelector("span").textContent; first.querySelector("input").checked = true;
+        input.value = "  Draw <clock>  "; form.requestSubmit();
+        const row = list.lastElementChild;
+        if (list.children.length !== 2 || row.querySelector("span")?.textContent !== "Draw <clock>" || row.querySelector("input")?.checked !== false || !first.querySelector("input").checked || first.querySelector("span").textContent !== original || input.value) return false;
+        input.value = "   "; form.requestSubmit(); return list.children.length === 2;
+      }
+    },
+    {
+      field: "js", base: timerLab('<button id="break">Start break</button>'),
+      ...codeLab(`document.querySelector("#break").onclick = () => {
+  stopClock();
+  /* ✎ */
+  stateLabel.textContent = "Break time";
+};`, "seconds = 5 * 60;\n  paintTime();\n  startClock();"),
+      context: L("The focus clock is running. Pressing Start break cancels it and changes the message, yet the clock still shows a few seconds. A break needs five fresh minutes on the same clock and must start ticking.", "집중 시계를 켠 뒤 Start break를 눌러요. 타이머는 멈추고 글자는 바뀌는데 숫자는 몇 초뿐이죠. 이제 같은 시계에 새 5분을 담고 휴식도 흐르게 만들어 봐요.", "集中の時計を動かして Start break を押すと、表示は変わっても残りは数秒のままです。同じ時計に休憩の五分を入れ、動かしましょう。", "启动专注后按 Start break，计时停下、提示变了，可钟面仍只有几秒。休息需要在同一个钟面装入全新的五分钟并开始倒数。"),
+      task: L("Between `stopClock()` and the message, put these three actions on separate lines: store five minutes as `seconds = 5 * 60;`, draw with `paintTime();`, then call `startClock();`. Run, press Start, Start break, then +1 s. Expect 5:00, then 4:59 with Break time.", "`stopClock()`과 상태 문장 사이에 세 줄을 써요. `seconds = 5 * 60;`으로 5분을 초로 담고, `paintTime();`으로 먼저 보여 주고, `startClock();`으로 시계를 켜요. 실행해 Start → Start break → +1 s를 눌러요. 5:00에서 4:59로 바뀌고 Break time이 남으면 돼요.", "`stopClock()` と状態表示の間に三行書きます。`seconds = 5 * 60;` で五分を秒にして入れ、`paintTime();` で表示し、`startClock();` で開始。実行して Start → Start break → +1 s。5:00 から 4:59 に変わり、Break time が残るか見ます。", "在 `stopClock()` 与状态提示之间写三行：`seconds = 5 * 60;` 存下五分钟的秒数，`paintTime();` 刷新显示，再用 `startClock();` 启动。运行，按 Start → Start break → +1 s，应看见 5:00 变成 4:59，并保持 Break time。"),
+      hint: L("If the break shows 0:05, you stored minutes where the clock expects seconds. If it says Running, the start helper wrote over your message. Put the Break time line after `startClock()`.", "휴식이 0:05라면 초를 담는 칸에 분을 넣은 거예요. Running이라고 보이면 시작 함수가 내 글자를 덮었어요. Break time을 쓰는 줄을 `startClock()` 다음에 남겨요.", "0:05 なら秒数の場所に分を入れています。Running なら開始処理がメッセージを上書きしました。Break time の行を `startClock()` の後に置きます。", "如果休息显示 0:05，就是在存秒的位置写了分钟。若提示成了 Running，说明启动函数覆盖了你的文字。把 Break time 的那一行放在 `startClock()` 后。"),
+      success: L("You turned a running focus session into a ticking five-minute break. In your full project, show a partner the trip from task selection to focus, pause and break.", "집중 중이던 시계에서 5분 휴식이 흘러가요. 이제 내 전체 작품에서 친구에게 할 일 선택 → 집중 → 잠깐 멈춤 → 휴식까지 시연해 보세요.", "動いていた集中時計を五分の休憩に切り替えられました。自分の作品で、課題選びから集中・一時停止・休憩までを友達に見せましょう。", "你把正在运行的专注时钟切换成了真正倒数的五分钟休息。在完整作品里，给同学演示从选任务、专注、暂停到休息的全过程吧。"),
+      check: async function() {
+        const get = id => document.getElementById(id);
+        get("start").click(); get("step").click(); get("break").click();
+        if (get("clock").textContent.trim() !== "5:00") return false;
+        get("step").click();
+        return get("clock").textContent.trim() === "4:59" && get("state").textContent.trim() === "Break time";
+      }
+    }
+  ];
+})();
+
+// The practice scenes supply the artwork. Each exercise isolates one game decision.
+function dino27Image(w,h,shapes){
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'">'+shapes+'</svg>';
+  return 'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
+}
+const dino27Skin=`
+  :where(body) {margin:12px;color:#352944;font:15px/1.45 system-ui,sans-serif}
+  :where(h1) {font-size:1.3em;margin:0 0 6px}
+  :where(#track) {position:relative;box-sizing:border-box;overflow:hidden;min-width:0;width:100%;max-width:360px;height:94px;background:linear-gradient(#e9e7fd,#f7f2ff);border-bottom:4px solid #825c48}
+  :where(#dino,#cactus) {display:inline-block;background-repeat:no-repeat;background-size:contain}
+  :where(#dino) {width:38px;height:36px;background-image:${dino27Image(38,36,'<path fill="#594064" d="M2 16l8 6h6l6-9V3h15v10H27v3h5v4h-6l-6 8v6h-4v-6h-4l-3 6H5l4-10-7-5z"/><circle fill="white" cx="30" cy="6" r="1.5"/>')}}
+  :where(#cactus) {width:20px;height:28px;background-image:${dino27Image(20,28,'<path fill="#34765a" d="M8 28V18H3V14H1V7h4v7h3V2h5v15h3V9h4v11h-3v2h-4v6z"/>')}}
+  :where(button) {margin:6px 4px 0 0;padding:5px 9px;font:inherit}
+  :where(output) {font-weight:700}
+`;
+const dino27Floor=':where(#track #dino,#track #cactus){position:absolute;bottom:0}:where(#track #dino){left:24px}:where(#track #cactus){right:8px}';
+const dino27Hero='<span id="dino" role="img" aria-label="Dino"></span>';
+const dino27Plant='<span id="cactus" role="img" aria-label="Cactus"></span>';
+function dino27Track(cactus=false){return '<div id="track">'+dino27Hero+(cactus?dino27Plant:'')+'</div>'}
+const dino27JumpButton='<button id="jump">Jump</button>';
+const dino27DemoJump=`const dino = document.querySelector("#dino");
+const button = document.querySelector("#jump");
+function leap() {
+  dino.animate([
+    { transform: "translateY(0)" },
+    { transform: "translateY(-42px)" },
+    { transform: "translateY(0)" }
+  ], 650);
+}`;
+const dino27Key=`const button = document.querySelector("#jump");
+button.onclick = () => {
+  const count = document.querySelector("#count");
+  count.textContent = Number(count.textContent) + 1;
+  document.querySelector("#dino").animate(
+    [{ transform: "none" }, { transform: "translateY(-42px)" }, { transform: "none" }], 450
+  );
+};
+document.addEventListener("keydown", event => {
+  // TODO
+});`;
+const dino27SceneStyle=`#track[data-scene="cross"] #cactus,#track[data-scene="above"] #cactus{left:30px;right:auto} #track[data-scene="above"] #dino{transform:translateY(-42px)}`;
+const dino27SceneButtons=['apart','cross','above'].map((scene,i)=>`<button onclick="document.querySelector('#track').dataset.scene='${scene}'">${['Apart','Overlap','Above'][i]}</button>`).join('');
+const dino27Compare=`function touching() {
+  const d = document.querySelector("#dino").getBoundingClientRect();
+  const c = document.querySelector("#cactus").getBoundingClientRect();
+  return d.right > c.left && d.left < c.right;
+}
+document.querySelector("#probe").onclick = () => {
+  document.querySelector("#message").textContent = touching() ? "Hit" : "Clear";
+};`;
+const dino27Watch=`const track = document.querySelector("#track");
+const message = document.querySelector("#message");
+function watch() {
+  const d = document.querySelector("#dino").getBoundingClientRect();
+  const c = document.querySelector("#cactus").getBoundingClientRect();
+  if (d.right > c.left && d.left < c.right) {
+    message.textContent = "Game over";
+    return;
+  }
+  // TODO
+}
+watch();`;
+const dino27Score=`const cactus = document.querySelector("#cactus");
+const points = document.querySelector("#points");
+let score = 0;
+cactus.addEventListener("animationiteration", () => {
+  // TODO
+});`;
+const dino27Reset=`const track = document.querySelector("#track");
+const points = document.querySelector("#points");
+let score = 3;
+document.querySelector("#lap").onclick = () => {
+  if (track.classList.contains("over")) return;
+  score += 1;
+  points.textContent = score;
+};
+document.querySelector("#restart").onclick = () => {
+  // TODO
+};`;
+const dinoLabs=[
+  {
+    field:'html',base:{css:dino27Skin+dino27Floor},
+    starter:'<h1></h1>\n<div id="track">\n  <!-- Dino -->\n</div>',
+    solution:'<h1>Plum Valley Run</h1>\n<div id="track">\n  '+dino27Hero+'\n</div>',
+    context:L("The purple strip is a set with no actor. The artwork is ready; HTML tells the browser which actor belongs on the set.","보라색 경기장엔 아직 주인공이 없어요. 공룡 그림은 준비돼 있어요. HTML로 게임 이름을 짓고 공룡이 설 자리를 정해 봐요.","紫のコースにはまだ主役がいません。恐竜の絵は用意してあります。HTML でゲームに名前を付け、恐竜の居場所を決めましょう。","紫色跑道还没有主角。恐龙图案已经准备好了。用 HTML 给游戏起名，再告诉浏览器恐龙该站在哪里。"),
+    task:L('Put a made-up game name between `<h1>` and `</h1>`. Replace `<!-- Dino -->` with `<span id="dino"></span>`. Run it and look for your title above the track and a dinosaur inside it.','`<h1>`과 `</h1>` 사이에 내가 지은 게임 이름을 써요. `<!-- Dino -->`를 지우고 그 자리에 `<span id="dino"></span>`을 써 보세요. 실행하면 제목 아래 경기장에 공룡이 보여야 해요.','`<h1>` と `</h1>` の間に好きなゲーム名を書きます。`<!-- Dino -->` の代わりに `<span id="dino"></span>` と書いて実行。タイトルの下、コースの中に恐竜が見えますか？','在 `<h1>` 与 `</h1>` 之间写下自创的游戏名。把 `<!-- Dino -->` 替换为 `<span id="dino"></span>`。运行后，看能否在标题下方的跑道里找到恐龙。'),
+    hint:L('Keep the span above </div>. The closing tag marks the end of the track. The supplied CSS paints any element named dino.','</div>는 경기장이 끝나는 곳이에요. 그 줄 위에 span을 두세요. 준비된 CSS가 dino라는 이름표를 찾아 공룡을 그려요.','</div> でコースが終わります。その手前に span を置きましょう。用意した CSS が dino という目印を探して絵を描きます。','</div> 表示跑道结束。把 span 放在这一行的上面。预设的 CSS 会找到名叫 dino 的元素并画出恐龙。'),
+    success:L("Your game has its own title and an actor inside the track. Move the span below </div> once and see where the dinosaur goes.","게임 이름도 있고 경기장 안에 주인공도 있어요. span을 잠깐 </div> 아래로 옮겨 보면 공룡의 자리가 어떻게 달라질까요?","ゲーム名とコース内の恐竜がそろいました。span を </div> の下へ移すと、恐竜の位置はどうなるでしょう？","游戏有了名字，跑道里也有了主角。试试把 span 暂时移到 </div> 下方，看看恐龙会去哪儿。"),
+    check:async function(){
+      const title=document.querySelector('h1'),actor=document.querySelector('#track #dino');
+      return Boolean(title?.textContent.trim()&&actor&&actor.getBoundingClientRect().width>0);
+    }
+  },
+  {
+    field:'css',base:{html:'<style>'+dino27Skin+'</style>'+dino27Track()},
+    starter:'#track { position: relative; }\n#dino {\n  /* TODO */\n}',
+    solution:'#track { position: relative; }\n#dino {\n  position: absolute;\n  left: 24px;\n  bottom: 0;\n}',
+    context:L("The dinosaur floats at the top. Imagine a pin on its foot. Which edge of the track should the pin touch?","공룡이 경기장 위쪽에 떠 있어요. 발바닥에 압정을 꽂는다고 생각해 보세요. 경기장의 어느 쪽에 고정해야 할까요?","恐竜がコースの上に浮いています。足の裏をピンで留めるとしたら、コースのどの端に留めますか？","恐龙浮在跑道上方。想象给它的脚钉一枚图钉，这枚钉子该固定在跑道的哪一条边？"),
+    task:L("Inside `#dino`, write `position: absolute;` and `bottom: 0;`. Add `left: 24px;` to leave space behind its tail. Run and find the feet just above the brown ground.","`#dino`의 중괄호 안에 `position: absolute;`와 `bottom: 0;`을 써요. 꼬리 뒤에 공간을 남기도록 `left: 24px;`도 넣어 보세요. 실행하면 발이 갈색 바닥 바로 위에 있어야 해요.","`#dino` の中に `position: absolute;` と `bottom: 0;` を書きます。しっぽの後ろに余白を残すため `left: 24px;` も追加。実行して、足が茶色い地面のすぐ上に来るか見ましょう。","在 `#dino` 的大括号里写 `position: absolute;` 和 `bottom: 0;`。再加 `left: 24px;`，给尾巴后面留点空间。运行后，脚应该刚好站在棕色地线上。"),
+    hint:L("bottom has no effect on an ordinary inline element. Give the dinosaur absolute positioning. The track’s relative positioning gives those coordinates a home.","bottom만 적어도 안 움직이나요? 공룡에 absolute가 있어야 좌표가 적용돼요. 기준이 될 경기장에는 이미 relative가 붙어 있어요.","bottom だけでは普通の要素は動きません。恐竜を absolute にします。座標の基準になるコースには relative が付いています。","只写 bottom 没移动？先把恐龙设为 absolute，坐标才生效。跑道已经有 relative，负责充当坐标的基准。"),
+    success:L("The dinosaur stands on its own track with a gap on the left. The same ground will be its landing place next week.","꼬리 뒤에 공간을 남기고 공룡이 경기장 바닥에 섰어요. 이 바닥은 다음 주 점프의 착지점이 돼요.","しっぽの後ろに余白があり、恐竜が地面に立ちました。来週のジャンプはこの地面に着地します。","恐龙站稳了，尾巴后面还留有空间。下周跳跃结束时，它会回到这条地线。"),
+    check:async function(){
+      const t=document.querySelector('#track'),d=document.querySelector('#dino').getBoundingClientRect(),r=t.getBoundingClientRect();
+      return Math.abs(d.bottom-(r.bottom-parseFloat(getComputedStyle(t).borderBottomWidth)))<2&&d.left>r.left+2&&d.right<r.right;
+    }
+  },
+  {
+    field:'js',base:{html:dino27Track()+dino27JumpButton,css:dino27Skin+dino27Floor},
+    starter:dino27DemoJump+'\nbutton.onclick = () => {\n  // TODO\n};',
+    solution:dino27DemoJump+'\nbutton.onclick = () => {\n  if (dino.getAnimations().length > 0) return;\n  leap();\n};',
+    context:L("The three poses in leap() already describe ground → air → ground. A click still does nothing. Give the jump a trigger and keep a second click from stacking a second jump.","leap() 안에는 이미 땅 → 공중 → 땅 세 자세가 있어요. 그런데 Jump를 눌러도 잠잠하죠. 점프를 시작할 신호와 공중 연타를 막을 규칙을 연결해 봐요.","leap() には地面 → 空中 → 地面の三つの姿勢があります。まだ Jump を押しても動きません。開始の合図をつなぎ、空中での二重ジャンプを防ぎましょう。","leap() 里已经有地面 → 空中 → 地面三种姿势，但按 Jump 还没反应。给它接上触发动作，再防止连续点击叠加跳跃。"),
+    task:L("In `button.onclick`, first write `if (dino.getAnimations().length > 0) return;` then put `leap();` on the next line. Run, tap Jump twice quickly, wait for landing, then tap again.","`button.onclick` 안에 먼저 `if (dino.getAnimations().length > 0) return;`을 써요. 바로 아랫줄에 `leap();`를 넣어요. 실행해서 Jump를 빠르게 두 번 누르고, 착지한 뒤 한 번 더 눌러 보세요.","`button.onclick` の中にまず `if (dino.getAnimations().length > 0) return;` を書き、次の行に `leap();` を追加します。実行して Jump を連打し、着地してからもう一度押しましょう。","先在 `button.onclick` 里写 `if (dino.getAnimations().length > 0) return;`，下一行写 `leap();`。运行，快速按两次 Jump；落地后再按一次。"),
+    hint:L("getAnimations().length is 0 on the ground and 1 during this jump. Put the early return before leap() so a second click cannot start another animation.","땅에서는 애니메이션 개수가 0, 뛰는 중에는 1이에요. leap()보다 먼저 확인하고, 이미 뛰고 있으면 return으로 클릭 처리를 끝내요.","地上ではアニメーション数が 0、ジャンプ中は 1 です。leap() より先に調べ、跳んでいれば return でクリック処理を終えます。","在地上动画数是 0，跳跃中是 1。先判断，再调用 leap()；已经在跳时用 return 结束本次点击。"),
+    success:L("Two quick clicks start one jump. A click after landing starts a fresh one. You can now control when a movement begins.","빠르게 두 번 눌러도 점프는 한 번이에요. 착지하면 다음 클릭으로 다시 뛸 수 있어요.","素早く二度押してもジャンプは一回。着地すると次のクリックでまた跳べます。","快速点击两次也只跳一次。落地后，再次点击就能发起新的跳跃。"),
+    check:async function(){
+      const d=document.querySelector('#dino'),b=document.querySelector('#jump');
+      d.getAnimations().forEach(a=>a.cancel());
+      b.click();b.click();
+      const plays=d.getAnimations();const ok=plays.length===1&&plays[0].effect.getKeyframes().some(f=>/-/.test(f.transform||''));
+      plays.forEach(a=>a.cancel());return ok;
+    }
+  },
+  {
+    field:'js',base:{html:dino27Track()+dino27JumpButton+' <output id="count">0</output>',
+      css:dino27Skin+dino27Floor},
+    starter:dino27Key,
+    solution:dino27Key.replace('// TODO','if (event.code !== "ArrowUp" && event.code !== "Space") return;\n  if (event.repeat) return;\n  event.preventDefault();\n  button.click();'),
+    context:L("Tapping Jump already works. You want the same jump on a keyboard. Can one key press the working button for you?","Jump 버튼을 누르면 이미 뛸 수 있어요. 키보드로도 똑같이 뛰려면, 누른 키가 이 버튼을 대신 누르게 하면 어떨까요?","Jump をタップすれば跳べます。キーボードからも同じ動きを使うため、キーにこのボタンを押してもらいましょう。","点 Jump 已经能跳了。要让键盘也能用同一个跳跃，可以让按键代替玩家按下这个按钮。"),
+    task:L('Inside the `keydown` handler, keep ArrowUp or Space with `if (event.code !== "ArrowUp" && event.code !== "Space") return;`. Skip repeats with `if (event.repeat) return;`. Then write `event.preventDefault();` and `button.click();`. Click the track to focus it and try ↑, a held Space, and A.','`keydown` 안에 `if (event.code !== "ArrowUp" && event.code !== "Space") return;`을 써서 두 키만 남겨요. `if (event.repeat) return;`으로 꾹 누를 때의 반복도 걸러요. 이어서 `event.preventDefault();`와 `button.click();`을 써요. 경기장을 클릭한 뒤 ↑, 스페이스 길게, A를 차례로 시험하세요.','`keydown` 内に `if (event.code !== "ArrowUp" && event.code !== "Space") return;` と書き、二つのキーだけを残します。`if (event.repeat) return;` で長押しを除き、`event.preventDefault();` と `button.click();` を続けます。コースをクリックして ↑、Space の長押し、A を試しましょう。','在 `keydown` 里写 `if (event.code !== "ArrowUp" && event.code !== "Space") return;`，只留下两个键。再写 `if (event.repeat) return;` 排除长按重复，接着写 `event.preventDefault();` 和 `button.click();`。点一下跑道，再试 ↑、长按空格以及 A。'),
+    hint:L("event.code identifies the physical key. button.click() reuses the counter and jump you can already test by tapping. Put the two filters before the click.","event.code에는 누른 키 이름이 들어와요. button.click()은 버튼에 이미 달린 점프와 카운터를 그대로 실행해요. 두 가지 거르기 규칙을 click() 위에 두세요.","event.code には押したキーの名前が入ります。button.click() で既存のジャンプとカウンターを使います。二つの条件は click() の上に置きましょう。","event.code 是按键名。button.click() 会复用按钮现成的跳跃和计数。两个筛选条件都要写在 click() 前面。"),
+    success:L("↑ and Space trigger Jump. A and held-key repeat events leave the count alone. Touch and keyboard now share one control.","↑와 스페이스는 Jump로 연결됐어요. A와 길게 누를 때의 반복 입력은 횟수를 늘리지 않아요. 터치와 키보드가 하나의 점프를 함께 써요.","↑ と Space でジャンプし、A と長押しの繰り返しでは回数が増えません。タッチとキーで一つの動きを共有できました。","↑ 和空格能触发 Jump；A 和长按的重复输入不会增加次数。触屏与键盘现在能共用同一个动作。"),
+    check:async function(){
+      const out=document.querySelector('#count'),jump=document.querySelector('#jump'),d=document.querySelector('#dino');
+      const start=Number(out.textContent);
+      function press(code,repeat=false){jump.blur();document.dispatchEvent(new KeyboardEvent('keydown',{code,repeat,bubbles:true,cancelable:true}));}
+      press('KeyA');press('ArrowUp',true);if(Number(out.textContent)!==start)return false;
+      press('ArrowUp');if(Number(out.textContent)!==start+1)return false;
+      press('Space');const ok=Number(out.textContent)===start+2;
+      out.textContent=String(start);d.getAnimations().forEach(a=>a.cancel());return ok;
+    }
+  },
+  {
+    field:'js',base:{html:dino27Track()+'<div id="tray">↓ '+dino27Plant+'</div>',css:dino27Skin+dino27Floor+'#tray{display:inline-flex;align-items:center;gap:6px;padding:6px;margin-top:6px;border:1px dashed #888}'},
+    starter:'const track = document.querySelector("#track");\nconst cactus = document.querySelector("#cactus");\n// TODO',
+    solution:'const track = document.querySelector("#track");\nconst cactus = document.querySelector("#cactus");\ntrack.append(cactus);',
+    context:L("The cactus sits in the supply tray below the track. Its ground rule applies to plants inside the track. Move the existing plant where that rule can reach it.","선인장이 경기장 아래 점선 상자에 있어요. 바닥에 세우는 규칙은 경기장 안에 있는 선인장에만 적용돼요. 이 선인장을 경기장으로 옮겨 볼까요?","サボテンはコース下の点線の箱にあります。地面に立たせるルールはコースの中で働きます。今あるサボテンを移しましょう。","仙人掌在跑道下面的虚线框里。让它贴地的样式只对跑道里的仙人掌生效。试着把这株仙人掌搬进去。"),
+    task:L('The first two lines find the track and the cactus. At `// TODO`, use `container.append(item)` to move the plant. Which variable goes before the dot? Run and check that the tray is empty and one cactus stands at the right end.','첫 두 줄은 경기장과 선인장을 찾아요. `// TODO` 자리에 `상자.append(넣을물건)` 모양으로 코드를 써요. 점 앞에는 어느 변수가 와야 할까요? 실행한 뒤 점선 상자는 비고 오른쪽 바닥에 선인장 한 개가 있는지 보세요.','最初の二行でコースとサボテンを見つけています。`// TODO` に `入れ物.append(入れる物)` の形で書きます。点の前はどちらでしょう？ 実行して、箱が空になり右の地面に一本あるか確かめましょう。','前两行已经找到了跑道与仙人掌。在 `// TODO` 处按 `容器.append(物品)` 的形式写一行。点号前该放哪个变量？运行后检查虚线框是否空了，跑道右端是否有一株仙人掌。'),
+    hint:L("The container is track and the item is cactus, so try track.append(cactus). The browser moves the very same element; you do not need a second drawing.","받는 쪽은 track, 옮길 물건은 cactus예요. track.append(cactus)를 써 보세요. 이미 있던 그림이 옮겨가므로 두 번째 선인장을 그릴 필요가 없어요.","入れ物は track、入れる物は cactus です。track.append(cactus) を試しましょう。今ある絵が移るので二本目を描く必要はありません。","容器是 track，物品是 cactus，可以试试 track.append(cactus)。移动的是已有元素，不用再画第二株。"),
+    success:L("One plant changed homes. The same cactus now belongs to the track and lines up with its ground.","선인장 하나가 이사했어요. 같은 선인장인데 경기장 안에 들어가니 바닥에도 딱 맞아요.","一本のサボテンが引っ越しました。同じ絵がコースの一部になり、地面にもそろいました。","一株仙人掌搬了家。它成为跑道的一部分，也因此对齐了地面。"),
+    check:async function(){
+      return document.querySelectorAll('#cactus').length===1&&Boolean(document.querySelector('#track #cactus'))&&!document.querySelector('#tray #cactus');
+    }
+  },
+  {
+    field:'css',
+    base:{html:'<style>'+dino27Skin+dino27Floor+'</style>'+dino27Track(true)+'<button onclick="document.querySelector(\'#track\').classList.add(\'running\')">Start</button><button onclick="document.querySelector(\'#track\').classList.remove(\'running\')">Stop</button>'},
+    starter:'@keyframes cross {\n  from { left: 100%; }\n  to   { left: -22px; }\n}\n.running #cactus {\n  /* TODO */\n}',
+    solution:'@keyframes cross {\n  from { left: 100%; }\n  to   { left: -22px; }\n}\n.running #cactus {\n  animation: cross 2s linear infinite;\n}',
+    context:L("Cross already maps the plant’s route from right to left. A map sitting on a shelf cannot move a plant. Give the cactus this route only while the track is running.","cross에는 오른쪽에서 왼쪽으로 가는 경로가 그려져 있어요. 경로만 적어 두면 선인장은 가만히 있어요. 출발한 경기장의 선인장에게만 이 경로를 연결해 봐요.","cross には右から左へ進む道順があります。道順だけでは動きません。スタートしたコースのサボテンにだけ、この道順を渡しましょう。","cross 已经写好了从右向左的路线。只有路线，仙人掌还是不会自己走。让已经启动的跑道把路线交给仙人掌。"),
+    task:L("Inside `.running #cactus` write `animation: cross 2s linear infinite;`. Run it. Before Start the plant should wait. Press Start and watch two crossings; press Stop to park it again.","`.running #cactus`의 중괄호에 `animation: cross 2s linear infinite;`를 써요. 실행 직후에는 선인장이 기다려야 해요. Start를 눌러 두 번 건너오는지 보고, Stop을 눌러 다시 세우세요.","`.running #cactus` に `animation: cross 2s linear infinite;` を書きます。実行直後は待機。Start で二周するのを見て、Stop で止めましょう。","在 `.running #cactus` 的大括号里写 `animation: cross 2s linear infinite;`。运行后先观察它等在原地，再按 Start，看它横穿两次，然后按 Stop 让它停下。"),
+    hint:L("cross chooses the map; 2s sets one trip; linear keeps the speed steady; infinite repeats. Putting the rule on #cactus alone would start it before Start.","cross는 경로, 2s는 한 바퀴 시간, linear는 일정한 속도, infinite는 반복이에요. #cactus에만 규칙을 달면 Start를 누르기도 전에 출발해요.","cross は道順、2s は一周の時間、linear は一定の速さ、infinite は繰り返しです。#cactus だけに付けると Start を押す前から動きます。","cross 选路线，2s 规定一趟时间，linear 表示匀速，infinite 负责循环。只把规则加在 #cactus 上会让它不等 Start 就出发。"),
+    success:L("You connected a start signal to a repeating route. Press Stop halfway through a trip and see where the plant waits for the next start.","출발 신호가 반복 경로에 연결됐어요. 선인장이 중간에 있을 때 Stop을 눌러 다음 출발을 어디서 기다리는지 보세요.","スタートの合図と周回ルートがつながりました。途中で Stop を押し、次の出発をどこで待つか見ましょう。","启动信号与循环路线接通了。试试中途按 Stop，看看仙人掌会在哪里等下一次出发。"),
+    check:async function(){
+      const plant=document.querySelector('#cactus'),track=document.querySelector('#track');
+      track.classList.remove('running');if(plant.getAnimations().length)return false;
+      try{
+        track.classList.add('running');
+        const trip=plant.getAnimations().find(a=>a.effect.getTiming().iterations===Infinity);
+        if(!trip)return false;
+        const duration=Number(trip.effect.getComputedTiming().duration);
+        trip.pause();trip.currentTime=duration*0.1;
+        const start=plant.getBoundingClientRect().left;
+        trip.currentTime=duration*0.8;return plant.getBoundingClientRect().left<start-5;
+      }finally{track.classList.remove('running')}
+    }
+  },
+  {
+    field:'js',base:{html:dino27Track(true)+dino27SceneButtons+'<br><button id="probe">Check hit</button> <output id="message">—</output>',css:dino27Skin+dino27Floor+dino27SceneStyle},
+    starter:dino27Compare,
+    solution:dino27Compare.replace('d.left < c.right;','d.left < c.right &&\n         d.bottom > c.top && d.top < c.bottom;'),
+    context:L('Choose Above, then Check hit. The feet clear the cactus but the answer says Hit. Our code only asks “Do the boxes overlap left to right?” What else must be true?','Above를 누르고 Check hit를 눌러 보세요. 공룡 발은 선인장보다 높은데 Hit가 떠요. 지금 코드는 가로로 겹치는지만 물어요. 충돌이라고 하려면 또 어디가 겹쳐야 할까요?','Above を選んで Check hit を押すと、足はサボテンより高いのに Hit と出ます。今のコードは横の重なりしか見ていません。ほかにどこが重なる必要があるでしょう？','选 Above，再点 Check hit。脚明明高过了仙人掌，却显示 Hit。目前只检查了左右是否重叠。真正的碰撞还要求哪里重叠？'),
+    task:L("Find the return line. Keep the two left/right comparisons. Before its semicolon, add `&& d.bottom > c.top && d.top < c.bottom`. Run it and use Check hit in all three poses. Which one should say Hit?","return 줄에서 가로 비교 두 개는 두고 세미콜론 바로 앞에 `&& d.bottom > c.top && d.top < c.bottom`을 더해요. 실행한 뒤 Apart, Overlap, Above마다 Check hit를 눌러요. 어느 자세에서만 Hit여야 할까요?","return 行の左右の比較を残し、セミコロンの直前に `&& d.bottom > c.top && d.top < c.bottom` を加えます。実行後、三つの姿勢で Check hit を試し、Hit となる姿勢を特定しましょう。","保留 return 行中左右的两个比较，在分号前加上 `&& d.bottom > c.top && d.top < c.bottom`。运行，在三种姿势下分别点 Check hit。哪一种才应该显示 Hit？"),
+    hint:L("On a screen, larger Y is farther down. In Above, the feet might be at 42 and the plant top at 60. Is 42 > 60? false, so the whole chain of && must be false.","화면에서는 아래로 갈수록 Y가 커요. 공룡 발이 42, 선인장 꼭대기가 60이면 42 > 60은 거짓이죠. &&로 묶은 조건은 하나만 거짓이어도 Clear예요.","画面の Y は下ほど大きくなります。足が 42、サボテンの先が 60 なら 42 > 60 は偽。&& の条件は一つでも偽なら Clear です。","屏幕坐标向下增大。假如脚底是 42，仙人掌顶部是 60，42 > 60 为假。用 && 连接的条件只要有一个为假，就应显示 Clear。"),
+    success:L("Only Overlap reports Hit. You fixed a real game bug: a jump can now clear the cactus even when both objects share an X position.","Overlap에서만 Hit가 떠요. 가로 위치가 같아도 머리 위로 넘으면 안전하도록 실제 충돌 버그를 고쳤어요.","Hit は Overlap のときだけ。横の位置が同じでも、上を飛べばセーフになるよう当たり判定を直しました。","只有 Overlap 显示 Hit。即使横坐标相同，从上面越过也能安全通过；碰撞判断修好了。"),
+    check:async function(){
+      const track=document.querySelector('#track'),out=document.querySelector('#message'),button=document.querySelector('#probe');
+      const original=track.dataset.scene,oldText=out.textContent;
+      try{
+        for(const [scene,expected] of [['above','clear'],['apart','clear'],['cross','hit']]){
+          track.dataset.scene=scene;button.click();
+          if(out.textContent.trim().toLowerCase()!==expected)return false;
+        }
+        return true;
+      }finally{if(original)track.dataset.scene=original;else delete track.dataset.scene;out.textContent=oldText;}
+    }
+  },
+  {
+    field:'js',base:{html:dino27Track(true)+'<button id="move" onclick="document.querySelector(\'#track\').dataset.scene=\'cross\'">Move cactus</button> <output id="message">Run!</output>',css:dino27Skin+dino27Floor+dino27SceneStyle},
+    starter:dino27Watch,solution:dino27Watch.replace('// TODO','requestAnimationFrame(watch);'),
+    context:L("Run, then press Move cactus. The two sprites now overlap, yet the sign still says Run! The first check happened when they were apart. Who will look again?","실행한 뒤 Move cactus를 눌러요. 두 그림이 겹쳤는데도 Run! 그대로죠. 첫 확인은 두 그림이 떨어져 있을 때 이미 끝났어요. 다음 화면은 누가 확인할까요?","実行して Move cactus を押しても、重なったのに Run! のまま。最初の確認は離れているときに終わりました。次の画面は誰が調べるでしょう？","运行，再点 Move cactus。图案叠在一起了，可提示仍是 Run!。第一次检查发生时它们还分开着。下一帧由谁来检查？"),
+    task:L("Put `requestAnimationFrame(watch);` at `// TODO`, below the collision branch, inside `watch()`. Run and wait a moment before pressing Move cactus. The sign should change to Game over without a Check hit button.","`watch()` 안에서 충돌 조건이 끝난 뒤의 `// TODO` 자리에 `requestAnimationFrame(watch);`를 써요. 실행하고 잠깐 기다린 뒤 Move cactus를 누르세요. 따로 판정 버튼을 누르지 않아도 Game over로 바뀌어야 해요.","`watch()` 内、衝突条件の下の `// TODO` に `requestAnimationFrame(watch);` と書きます。実行して少し待ち、Move cactus を押します。判定ボタンなしで Game over になるか見ましょう。","在 `watch()` 中的碰撞分支下面，把 `// TODO` 换成 `requestAnimationFrame(watch);`。运行并稍等，再按 Move cactus，应当自动变成 Game over，无须再按检测按钮。"),
+    hint:L("Pass watch without parentheses. It gives the browser a job for its next frame. watch() would call again immediately. When a hit happens, return ends the chain before another frame is requested.","괄호 없이 watch를 넘기면 브라우저가 다음 화면에서 불러요. watch()는 당장 다시 불러 버려요. 충돌 때는 먼저 return을 만나므로 다음 확인을 예약하지 않아요.","括弧なしの watch を渡すと次の描画で呼ばれます。watch() は今すぐ呼ぶ書き方です。衝突時は return が先に働き、次の確認は予約されません。","传入不带括号的 watch，浏览器才会在下一帧调用。watch() 表示立刻调用。发生碰撞时先遇到 return，就不会再安排下一帧。"),
+    success:L("A collision that happened after the first frame was detected automatically. The return stops further checks once the round is over.","첫 화면이 지나고 나서 생긴 충돌도 자동으로 찾아냈어요. 새 판정을 예약하기 전에 return을 만나 한 판이 끝나요.","最初の描画よりあとに起きた衝突も自動で検出できました。終了時は return で次の予約を止めます。","第一次检查之后发生的碰撞也被自动发现了。回合结束时，return 会阻止安排下一次检查。"),
+    check:async function(){
+      const out=document.querySelector('#message'),track=document.querySelector('#track'),move=document.querySelector('#move');
+      if(!out||!move)return false;
+      if(track.dataset.scene==='cross'&&out.textContent.trim().toLowerCase()==='game over')return true;
+      if(out.textContent.trim().toLowerCase()!=='run!')return false;
+      await new Promise(r=>setTimeout(r,45));move.click();
+      for(let n=0;n<20;n++){if(out.textContent.trim().toLowerCase()==='game over')return true;await new Promise(r=>setTimeout(r,20))}
+      return false;
+    }
+  },
+  {
+    field:'js',base:{html:dino27Track(true)+'<button id="start" onclick="document.querySelector(\'#track\').classList.add(\'running\')">Start</button> Score: <output id="points">0</output>',css:dino27Skin+dino27Floor+'@keyframes lap{from{left:100%}to{left:-22px}}.running #cactus{animation:lap 1.4s linear infinite}'},
+    starter:dino27Score,solution:dino27Score.replace('// TODO','score += 1;\n  points.textContent = score;'),
+    context:L("The cactus already circles, but your scoreboard stays at 0. Add one point at the end of a crossing. Counting animation frames would give you dozens of points per cactus!","선인장은 벌써 한 바퀴씩 도는데 점수판은 0이에요. 한 바퀴가 끝나는 순간에만 점수를 줘야 해요. 매 화면마다 올리면 선인장 하나에 수십 점이 쌓여요.","サボテンは周回しているのに得点板は 0 のまま。一周の終わりに一点を加えましょう。各フレームで数えると一本で何十点にもなります。","仙人掌已经能一圈圈跑，记分牌却停在 0。应该在每一圈结束时加一分；如果每一帧都算，一株仙人掌就能得几十分。"),
+    task:L("The `animationiteration` handler already runs on each new lap. Replace `// TODO` with two lines. First add 1 to score using `+=`. Then copy the new score into `points.textContent`. Run, press Start, and count two crossings aloud.","`animationiteration` 안은 다음 바퀴가 시작될 때 한 번씩 실행돼요. `// TODO` 대신 두 줄을 써요. `+=`로 score에 1을 더하고, 새 score를 `points.textContent`에 넣어요. 실행하고 Start를 눌러 두 바퀴를 세어 보세요.","`animationiteration` 内は次の周の始まりに一度動きます。`// TODO` に二行を書きます。`+=` で score に 1 を加え、新しい score を `points.textContent` に入れます。実行して Start を押し、二周数えましょう。","`animationiteration` 在下一圈开始时触发一次。把 `// TODO` 换成两行，先用 `+=` 给 score 加 1，再把新的 score 写进 `points.textContent`。运行并按 Start，数两圈试试。"),
+    hint:L("score += 1; updates the number in memory. points.textContent = score; paints that number on the sign. Write them in that order so the sign does not trail by one lap.","score += 1;은 메모리 속 숫자를 바꿔요. points.textContent = score;는 그 숫자를 화면에 써요. 순서를 뒤집으면 점수판이 한 바퀴씩 늦어요.","score += 1; は記憶中の数を増やし、points.textContent = score; はそれを表示します。順序を逆にすると表示が一周遅れます。","score += 1; 更新内存里的数；points.textContent = score; 把它写到屏幕上。颠倒顺序会让显示落后一圈。"),
+    success:L("The first completed crossing gives 1, the next gives 2. The scoreboard updates at the same moment as the counter.","첫 바퀴 끝에 1, 두 번째 바퀴 끝에 2예요. 메모리의 숫자와 눈에 보이는 점수가 함께 올라갔어요.","最初の周の終わりに 1、次の終わりに 2。内部の数と表示が同時に更新されました。","第一圈完成得 1 分，第二圈得 2 分。计数变量与屏幕上的分数同时更新了。"),
+    check:async function(){
+      const cactus=document.querySelector('#cactus'),out=document.querySelector('#points'),start=Number(out.textContent);
+      cactus.dispatchEvent(new Event('animationstart'));
+      if(Number(out.textContent)!==start)return false;
+      for(let n=1;n<=2;n++){
+        cactus.dispatchEvent(new Event('animationiteration'));
+        if(Number(out.textContent)!==start+n)return false;
+      }
+      return true;
+    }
+  },
+  {
+    field:'js',base:{html:'<div id="track" class="running over">'+dino27Hero+dino27Plant+'</div>Score: <output id="points">3</output><br><button id="restart">Restart</button><button id="lap">+1 lap</button>',css:dino27Skin+dino27Floor+'#track.over{background:#efdde4}#track.over #cactus{left:30px;right:auto}'},
+    starter:dino27Reset,solution:dino27Reset.replace('// TODO','track.classList.remove("running", "over");\n  score = 0;\n  points.textContent = score;'),
+    context:L("You join a round that ended with 3 points. Painting a 0 on the scoreboard sounds enough. But if the hidden score is still 3, what will the next point show?","3점에서 끝난 판을 받았어요. 화면에 0만 쓰면 새 판 같아 보이죠. 그런데 변수 속 점수가 아직 3이면 다음 한 바퀴에서 몇 점이 나올까요?","3 点で終わったところから始めます。表示だけを 0 にすれば新しく見えますが、変数が 3 のままなら次の一点で何点になるでしょう？","现在是一局刚结束的游戏，得了 3 分。只把屏幕改成 0 看起来像重开了，可如果变量仍是 3，下一分会显示多少？"),
+    task:L('Inside Restart, remove the old classes with `track.classList.remove("running", "over");`. Set score to 0, then show it in `points.textContent`. Run. Click Restart and +1 lap; the plant should return to the right and the sign should read 1.','Restart 안에서 `track.classList.remove("running", "over");`로 지난 판의 이름표를 떼요. score를 0으로 만들고 `points.textContent`에도 새 숫자를 써요. 실행한 뒤 Restart, +1 lap을 차례로 눌러요. 선인장은 오른쪽으로, 점수는 1로 바뀌어야 해요.','Restart の中で `track.classList.remove("running", "over");` を使い、前の状態を外します。score を 0 にし、`points.textContent` にも書きます。実行して Restart、+1 lap の順に押し、サボテンが右に戻り 1 点になるか見ましょう。','在 Restart 里写 `track.classList.remove("running", "over");` 清除上一局的状态。把 score 设为 0，再把新分数写进 `points.textContent`。运行后依次按 Restart 和 +1 lap；仙人掌应回到右边，分数应为 1。'),
+    hint:L('If the score stays 0 after +1 lap, over may still be on the track. If it jumps to 4, only the visible sign was reset. Clear the state, change score, then update the sign.','+1 lap을 눌러도 0이면 over가 아직 남았을 수 있어요. 바로 4가 되면 화면만 고친 거예요. 상태를 떼고, 변수를 고치고, 마지막에 화면을 맞춰요.','+1 lap で 0 のままなら over が残っているかも。4 になるなら表示だけを直した状態です。状態を消し、変数を直し、最後に表示をそろえます。','按 +1 lap 还是 0，可能是 over 没清掉；跳到 4，说明只重置了显示。先清状态，再改变量，最后同步显示。'),
+    success:L("A new round now really starts at 0. The first lap gives 1 and a second restart can start fresh again. Try this same sequence in your full game.","새 판이 정말 0부터 시작해요. 첫 바퀴에 1점이 되고 다시 Restart를 눌러도 새로 시작해요. 내 완성 게임에서도 똑같은 순서로 시험해 보세요.","新しい回が本当に 0 から始まりました。一周目は 1 点で、もう一度 Restart してもやり直せます。完成作品でも同じ順に試しましょう。","新一局真的从 0 开始了。第一圈得 1 分，再次 Restart 也能重新开始。到完整游戏里按同样的顺序测一遍吧。"),
+    check:async function(){
+      const track=document.querySelector('#track'),points=document.querySelector('#points'),restart=document.querySelector('#restart'),lap=document.querySelector('#lap');
+      restart.click();
+      if(track.classList.contains('running')||track.classList.contains('over')||points.textContent.trim()!=='0')return false;
+      lap.click();if(points.textContent.trim()!=='1')return false;
+      restart.click();return points.textContent.trim()==='0';
+    }
+  }
+];
+
+function applyWeekOne(webPaths) {
+  Object.assign(webPaths.profile.weeks[0], {
+    title: L(
+      "Make your studio’s front page",
+      "내 작업실의 첫 소개 페이지 만들기",
+      "自分の工房の入口を作る",
+      "制作工作室的介绍首页"
+    ),
+    concept: L(
+      "HTML · a page title, an introduction and a list of project ideas",
+      "HTML · 페이지 제목, 소개 문단, 작품 아이디어 목록",
+      "HTML · ページ名、自己紹介、作品のアイデア一覧",
+      "HTML · 页面标题、介绍段落和作品构想清单"
+    ),
+    why: L(
+      "Can a visitor tell who made this page and what they might see next? A heading names your studio, a paragraph introduces it, and a list lets visitors scan two ideas before they read the project cards you’ll add next week.",
+      "처음 온 친구가 누구의 작업실인지, 곧 어떤 작품이 생길지 알 수 있을까요? 제목은 작업실 이름을, 문단은 내가 만드는 것을 알려 줘요. 작품 후보 두 개는 목록으로 빼면 다음 주에 작품 카드를 만들기 전에도 한눈에 보여요.",
+      "初めて来た人に、だれの工房で何を作るか伝わるでしょうか。見出しで名前、段落で作りたいものを紹介します。二つの案をリストにすれば、来週作品カードを作る前からひと目で読めます。",
+      "第一次来的人能看懂这是谁的工作室、接下来会有哪些作品吗？标题写工作室名称，段落介绍你做什么。将两个构想列成清单，即使下周的作品卡还没做好，访客也能一眼看到计划。"
+    ),
+    build: L(
+      "1. Inside <header> write <h1>Comet Studio</h1> and a <p>…</p> about what you make. Choose a fictional studio name.\n2. After </header> open a <section>. Give it a small heading, for example <h2>On my drawing board</h2>.\n3. Inside that section open <ul>. Write two <li>…</li> lines, one for each project you want to make. Finish with </ul> and </section>.",
+      "1. <header> 안에 <h1>별빛 작업실</h1>과 <p>…</p>를 써서 가상의 작업실 이름과 무엇을 만드는지 소개해요.\n2. </header> 다음에 <section>을 열고 <h2>만들고 싶은 작품</h2>처럼 이 영역에 작은 제목을 달아요.\n3. 그 안에 <ul>을 열어요. 내가 만들고 싶은 작품 두 가지를 각각 <li>…</li>로 한 줄씩 쓰고 </ul>, </section> 순으로 닫아요.",
+      "1. <header> に <h1>ほしぞら工房</h1> と <p>…</p> を書き、架空の工房名と作るものを紹介します。\n2. </header> の後に <section> を開き、<h2>作ってみたいもの</h2> などの見出しを付けます。\n3. その中で <ul> を開き、考えた二つの作品を一つずつ <li>…</li> に入れます。最後に </ul>、</section> の順で閉じましょう。",
+      "1. 在 <header> 里写 <h1>星光工作室</h1> 和 <p>…</p>，介绍虚构的工作室名以及你想做什么。\n2. 在 </header> 后打开 <section>，用 <h2>我想做的作品</h2> 给这个区域起个小标题。\n3. 在里面打开 <ul>。用两行 <li>…</li> 分别写想做的两件作品，再依次用 </ul>、</section> 结束。"
+    ),
+    test: L(
+      "Run it and ask a partner to find the studio name, the introduction and both ideas without reading the code. Swap the two li lines and run again. Only the order of the two ideas should change.",
+      "실행한 뒤 친구에게 코드 없이 작업실 이름, 소개, 작품 후보 두 가지를 찾아 달라고 해 보세요. li 두 줄의 자리를 바꾸고 다시 실행하면 목록의 순서만 달라져야 해요.",
+      "実行したら、コードを見ないで工房名、紹介、二つの案を探してもらいましょう。li の二行を入れ替えて再実行し、案の順番だけが変わるか確かめます。",
+      "运行后，请同伴不看代码就找出工作室名、介绍和两个作品构想。交换两行 li 后再次运行，只有两个构想的顺序应当改变。"
+    ),
+    bug: L(
+      "One bullet with two titles? Put each idea inside its own <li>…</li>. If an older draft already has a title and intro, keep them and add just the new section after </header>.",
+      "점 하나 옆에 작품 두 개가 붙었나요? 작품마다 <li>와 </li> 한 쌍이 필요해요. 예전에 제목과 소개를 이미 썼다면 그대로 두고 </header> 뒤에 새 section만 추가하세요.",
+      "一つの点に二つの名前が出たら、案ごとに <li>…</li> を一組ずつ使います。以前の下書きに見出しと紹介があれば残し、</header> の後に新しい section を足しましょう。",
+      "两个标题挤在同一个圆点后面？每个构想要各有一对 <li>…</li>。旧草稿如果已经有标题和介绍，就保留它们，只在 </header> 后面补上新的 section。"
+    ),
+    changes: {html: `<header>
+  <h1>Comet Studio</h1>
+  <p>I draw imaginary places and turn them into little websites.</p>
+</header>
+<section>
+  <h2>On my drawing board</h2>
+  <ul>
+    <li>A glow-in-the-dark moon map</li>
+    <li>A postcard from a pixel garden</li>
+  </ul>
+</section>`}
+  });
+  webPredictions.profile[0] = {
+    question: L(
+      "Move the second li above the first. Will the studio title move too? How many bullets will you see?",
+      "둘째 li를 첫째 li 위로 옮기면 작업실 제목도 따라갈까요? 점은 몇 개 보일까요?",
+      "二つ目の li を一つ目の上に移すと、工房名も動くでしょうか。丸印はいくつ出ますか？",
+      "把第二个 li 移到第一个前面，工作室标题也会动吗？圆点的数量会变吗？"
+    ),
+    answer: L(
+      "The studio title stays put. The ul still holds two items, so you get two bullets, with the second idea listed first.",
+      "작업실 제목은 그대로예요. ul 안의 항목은 여전히 두 개여서 점 두 개가 보이고, 둘째 아이디어가 먼저 나와요.",
+      "工房名はそのままです。ul の項目は二つなので丸印も二つで、元の二つ目の案が先に出ます。",
+      "工作室标题不动。ul 里仍有两项，所以还是两个圆点，只是原来的第二个构想排在前面。"
+    )
+  };
+  Object.assign(webPaths.pomodoro.weeks[0], {
+    title: L(
+      "Design the first page of your focus desk",
+      "집중 책상의 첫 화면과 사용 순서 만들기",
+      "集中デスクの案内と使い方を作る",
+      "制作专注桌首页与使用步骤"
+    ),
+    concept: L(
+      "HTML · a purpose, a section heading and numbered instructions",
+      "HTML · 책상의 목적, 안내 제목, 번호 있는 순서",
+      "HTML · 目的、説明の見出し、番号付きの手順",
+      "HTML · 用途、使用说明标题和有序步骤"
+    ),
+    why: L(
+      "Imagine opening a timer that says only “25:00”. What should you do before starting it, and what counts as finished? Write a guide for your future self. A numbered list keeps the first and second actions in order. Next week you’ll put actual tasks in a separate checklist.",
+      "25:00만 보이는 타이머를 처음 열었어요. 시작하기 전에 뭘 하고, 끝나면 뭘 남겨야 할까요? 다음에 사용할 나에게 짧은 안내를 써요. 번호 목록은 먼저 할 일과 그다음 할 일을 구분해 줘요. 다음 주에는 실제 할 일을 체크하는 목록을 따로 붙여요.",
+      "25:00 とだけ出るタイマーを開きました。開始前に何を決め、終了時に何を残しますか？ 未来の自分に説明を書きましょう。番号付きリストなら手順の順番が伝わります。来週は別に課題用のチェック欄を作ります。",
+      "打开只写着 25:00 的计时器，你会先做什么，结束时要留下什么？给下次使用的自己写个指南。编号清单能表达先后顺序。下周再添加单独的待办勾选清单。"
+    ),
+    build: L(
+      "1. Inside <header> give your desk a name with <h1> and write one <p> saying what a good session produces. Close </header>.\n2. After it, create a <section> with <h2>How I use this desk</h2>.\n3. Open <ol> there. Put one action before a session and one after it in separate <li>…</li> lines. Close </ol> and </section>. The browser writes the numbers.",
+      "1. <header> 안에 <h1>으로 책상 이름을 짓고, <p>로 이번 집중이 끝나면 무엇이 남을지 한 문장을 써요. </header>로 닫아요.\n2. 그 뒤에 <section>을 열고 <h2>이 책상을 쓰는 법</h2>을 넣어요.\n3. 그 안에 <ol>을 열어요. 시작 전 할 행동 하나와 끝나고 할 행동 하나를 각각 <li>…</li>에 써요. </ol>, </section>으로 닫으세요. 번호는 브라우저가 붙여 줘요.",
+      "1. <header> の中で <h1> に机の名前、<p> に集中後に何が残るかを一文で書き、</header> で閉じます。\n2. 続いて <section> を開き、<h2>この机の使い方</h2> を入れます。\n3. 中に <ol> を置き、開始前の行動と終了後の行動を別々の <li>…</li> に書きます。</ol> と </section> を閉じましょう。番号はブラウザーが振ります。",
+      "1. 在 <header> 中用 <h1> 给书桌起名，用 <p> 写一句话说明专注结束后要完成什么。用 </header> 结束。\n2. 在后面打开 <section>，加入 <h2>怎样使用这张书桌</h2>。\n3. 在里面打开 <ol>。用两行 <li>…</li> 分别写开始前和结束后要做的动作。用 </ol> 和 </section> 结束。浏览器会自动编号。"
+    ),
+    test: L(
+      "Can a classmate tell you what to do first and what to do last? Add a third <li> immediately before </ol>, run, and check that a 3 appears even though you never typed it.",
+      "친구가 첫 행동과 마지막 행동을 순서대로 말할 수 있나요? </ol> 바로 앞에 셋째 <li>를 추가해 실행하세요. 내 코드에 숫자 3을 쓰지 않아도 3번이 나타나는지 보세요.",
+      "友だちは最初と最後の行動を順に言えますか？ </ol> の直前に三つ目の <li> を足して実行します。自分で 3 と書かなくても 3 番が現れるか見ましょう。",
+      "同伴能按顺序说出第一步和最后一步吗？在 </ol> 前面添加第三个 <li> 再运行。即使代码里没写数字 3，第三项也应自动出现 3。"
+    ),
+    bug: L(
+      "Bullets instead of numbers? The surrounding pair must be <ol>…</ol>. If your old desk already has a name and purpose, add the new section below </header>; those opening lines can stay.",
+      "번호 대신 점이 보이면 목록을 감싸는 태그가 <ol>과 </ol>인지 확인하세요. 전에 쓴 책상 이름과 목적은 그대로 두고 </header> 아래에 새 section만 붙이면 돼요.",
+      "数字の代わりに丸印なら、リストを囲むタグが <ol>…</ol> か見直します。以前の下書きの机の名前と目的は残し、</header> の後に新しい section を足しましょう。",
+      "看到圆点而不是数字？包住列表的应是一对 <ol>…</ol>。旧草稿已经写好的书桌名和用途可以保留，只要在 </header> 后补上新 section。"
+    ),
+    changes: {html: `<header>
+  <h1>Cloud Desk</h1>
+  <p>One session turns a rough idea into a first sketch.</p>
+</header>
+<section>
+  <h2>How I use this desk</h2>
+  <ol>
+    <li>Before I start, choose one thing I can finish.</li>
+    <li>When I finish, write down what I made.</li>
+  </ol>
+</section>`}
+  });
+  webPredictions.pomodoro[0] = {
+    question: L(
+      "Put a new li between the two existing steps. Which number will the old final step show?",
+      "두 단계 사이에 새 li를 끼우면 원래 마지막 단계에는 몇 번이 붙을까요?",
+      "二つの手順の間に li を加えると、元の最後の手順は何番になりますか？",
+      "在原有两步之间加入新的 li，原来的最后一步会显示什么编号？"
+    ),
+    answer: L(
+      "It becomes step 3. ol assigns numbers by position whenever the list is rendered; you only write what the step says.",
+      "3번이 돼요. ol은 화면을 그릴 때 현재 순서대로 번호를 붙여요. 우리는 행동을 설명하는 글만 쓰면 돼요.",
+      "3 番です。ol は表示するとき、今の並びに沿って番号を振ります。自分で書くのは各手順の文だけです。",
+      "它会变成第 3 步。浏览器渲染 ol 时按当前顺序编号，你只需要写每步的文字。"
+    )
+  };
+}
+
+const webLineNotes = {
+  profile: [
+    [
+      {find: "<header>", note: L(
+        "This opening tag starts the introduction. It does not print the word “header”. The matching </header> after the paragraph ends the group.",
+        "여기서 소개 묶음이 시작돼요. 화면에는 header라는 글자가 찍히지 않아요. 문단 뒤의 </header>에서 이 묶음이 끝나요.",
+        "ここから紹介のまとまりです。画面には header という文字は出ません。段落の後の </header> でまとまりが終わります。",
+        "这一行开始网页的介绍区域，屏幕上不会显示 header 这个词。段落后的 </header> 才结束整个区域。"
+      )},
+      {find: "<h1>Comet", note: L(
+        "<h1> begins the main heading. Only Comet appears in large type. The slash in </h1> ends the heading before the next line.",
+        "<h1>이 큰 제목을 열어요. 화면에는 Comet만 크게 보여요. </h1>의 / 덕분에 다음 줄에 닿기 전에 제목이 끝나요.",
+        "<h1> で大見出しが始まり、Comet だけが大きく出ます。</h1> の / が次の行の前で見出しを閉じます。",
+        "<h1> 开始主标题，只有 Comet 会以大字显示。</h1> 中的 / 表示标题在下一行之前已经结束。"
+      )},
+      {find: "<p>I draw", note: L(
+        "<p> puts the hobby in its own paragraph. Editing the words between <p> and </p> changes the description while Comet stays above.",
+        "<p>는 취미를 별도 문단에 넣어요. <p>와 </p> 사이를 고치면 위의 Comet은 남고 소개만 달라져요.",
+        "<p> が趣味を別の段落にします。<p> と </p> の間を書き換えると、上の Comet はそのままで紹介だけ変わります。",
+        "<p> 把爱好放进单独一段。改动 <p> 与 </p> 之间的文字，上面的 Comet 会原样保留。"
+      )}
+    ],
+    [
+      {find: "<article data-featured>", note: L(
+        "This opening tag attaches a featured marker to Moon map and its description together. The marker itself adds no visible star or colour.",
+        "여는 태그에서 Moon map과 그 설명을 한 작품으로 묶고 추천 표시를 달아요. 표시를 달아도 화면에 별이나 색이 저절로 생기지는 않아요.",
+        "この開始タグが Moon map とその説明をまとめ、おすすめの目印を付けます。目印を付けただけでは星や色は表示されません。",
+        "这个开始标签把 Moon map 和说明绑成一件作品，并加上推荐标记。标记本身不会在屏幕上画出星号或颜色。"
+      )},
+      {find: "<h3>Pixel garden", note: L(
+        "Projects is the heading for the whole collection. This h3 names only the second article. A visitor can distinguish the two projects before reading their descriptions.",
+        "Projects는 모음 전체의 제목이고, 이 h3는 둘째 작품만의 제목이에요. 설명을 읽기 전에도 방문자는 서로 다른 두 작품을 구별할 수 있어요.",
+        "Projects は一覧全体の見出しで、この h3 は二つ目の作品の見出しです。説明を読む前に二つの作品を区別できます。",
+        "Projects 是整个作品区的标题；这里的 h3 只给第二件作品命名。访客还没读说明就能分清两件作品。"
+      )}
+    ],
+    [
+      {find: "href=\"#projects\"", note: L(
+        "My projects is what the visitor reads. The value #projects is the address the browser follows. Changing the label to Portfolio keeps the same destination.",
+        "방문자가 읽는 말은 My projects이고 이동할 주소는 #projects예요. 보이는 말을 Portfolio로 바꿔도 도착하는 곳은 같아요.",
+        "目に見える文字は My projects、移動先は #projects です。文字を Portfolio に変えても行き先は同じです。",
+        "My projects 是访客看得见的文字，#projects 是要找的地址。只把文字换成 Portfolio，目的地仍相同。"
+      )},
+      {find: "<section id=\"projects\">", note: L(
+        "This is the destination. Its id is projects with no #. If you rename the id to gallery, the link above must say #gallery too.",
+        "도착지의 이름표예요. id 값은 # 없이 projects예요. 이 값을 gallery로 고치면 위의 주소도 #gallery로 맞춰야 해요.",
+        "ここが行き先です。id は # を付けずに projects。gallery に改名したら、上のリンクも #gallery にそろえます。",
+        "这是目的地。id 写 projects，前面没有 #。若将它改名为 gallery，上方链接也要改为 #gallery。"
+      )}
+    ],
+    [
+      {find: "<summary>Making notes", note: L(
+        "This label remains visible even while details is closed. Clicking the label opens the fold; the browser supplies that action without JavaScript.",
+        "details가 접혀도 Making notes는 보여요. 이 글을 누르면 펼쳐지는 동작은 자바스크립트를 쓰기 전부터 브라우저에 들어 있어요.",
+        "details が閉じていても Making notes は残ります。ここを押すと開く動作はブラウザーが持っているので、JS は要りません。",
+        "details 收起时仍显示 Making notes。点击这个标签即可展开，浏览器已经提供了这一动作。"
+      )},
+      {find: "<p>First I sketched", note: L(
+        "This paragraph is inside details but outside summary. Close the fold: the crater story disappears while the label stays.",
+        "이 문단은 details 안이지만 summary 밖에 있어요. 접으면 크레이터 이야기가 사라지고 제목만 남아요.",
+        "この段落は details の中、summary の外です。閉じるとクレーターの話が消え、見出しだけ残ります。",
+        "这一段在 details 内、summary 外。收起时陨石坑的故事隐藏，只留下标题。"
+      )}
+    ],
+    [
+      {find: "border: 2px", note: L(
+        "Read the three values in order: 2px thick, a solid line, and a purple colour. The article selector above draws that line around both works.",
+        "값 세 개는 차례로 두께 2px, 끊기지 않는 선, 보라색이에요. 위의 article이 두 작품 모두를 고르므로 각각에 선이 생겨요.",
+        "三つの値は順に太さ 2px、実線、紫色です。上の article が両作品を選ぶので、それぞれを線で囲みます。",
+        "三个值依次是 2px 粗、实线、紫色。上面的 article 选择两件作品，所以每件作品都有自己的边框。"
+      )},
+      {find: "padding: 12px", note: L(
+        "Try deleting just this line. Both borders remain, but the words shift towards their edges. That missing 12px was inside each box.",
+        "이 줄만 지우면 테두리는 둘 다 남고 글자만 테두리 쪽으로 붙어요. 사라진 12px은 각 박스 안쪽에 있던 공간이에요.",
+        "この行だけ消すと枠は二つとも残り、文字が枠に近づきます。なくなった 12px は各箱の内側の空間です。",
+        "只删这行，两道边框仍在，文字却更贴近边缘。消失的 12px 原本在每个框的里面。"
+      )}
+    ],
+    [
+      {find: "flex-wrap: wrap", note: L(
+        "The menu is only 10rem wide. When two links do not fit, this rule lets the whole second link drop to the next line.",
+        "메뉴 폭은 10rem뿐이에요. 두 링크가 들어갈 자리가 모자랄 때 이 줄이 둘째 링크를 통째로 다음 줄에 놓도록 해요.",
+        "幅はわずか 10rem。二つ入らないとき、この行が二つ目のリンクを丸ごと次の行に送れるようにします。",
+        "菜单只有 10rem 宽，容不下两个链接时，这条规则允许整个第二个链接移到下一行。"
+      )},
+      {find: "gap: 8px", note: L(
+        "This empty 8px belongs between links. A click in that gap selects neither one. Padding below belongs to each link and is clickable.",
+        "이 8px은 링크와 링크 사이 빈자리라 여기를 눌러도 어느 링크도 선택되지 않아요. 아래의 padding은 각 링크에 속해서 누를 수 있어요.",
+        "この 8px はリンクの間の空きで、押してもどちらも開きません。下の padding はリンク自体に含まれるので押せます。",
+        "这 8px 的空隙在两个链接之间，点击空隙不会选中任何一个。下面的 padding 属于链接本身，可以点击。"
+      )}
+    ],
+    [
+      {find: "article:not([data-featured])", note: L(
+        "[data-featured] means “has the featured marker”. :not(...) reverses that match. Here regular holds the Pixel garden element and leaves Moon map untouched.",
+        "[data-featured]는 추천 표시가 붙었다는 뜻이고 :not(...)이 조건을 뒤집어요. regular에는 Pixel garden 요소가 들어가고 Moon map은 그대로예요.",
+        "[data-featured] は目印がある作品です。:not(...) で条件を逆にすると、regular は Pixel garden を指し Moon map には触れません。",
+        "[data-featured] 匹配带推荐标记的作品，:not(...) 反转这个条件。这里 regular 指向 Pixel garden，Moon map 不受影响。"
+      )},
+      {find: "regular.hidden =", note: L(
+        "After you tick, the right side is true. That is copied into hidden, so the regular card disappears. Unticking sends false along the same line.",
+        "체크한 순간 오른쪽은 true예요. 그 값이 hidden에 들어가 일반 작품이 사라져요. 체크를 풀면 같은 줄에서 false가 전달돼요.",
+        "選ぶと右側は true。それが hidden に写り普通の作品が消えます。外すと同じ行で false が伝わります。",
+        "勾选后右边是 true，赋给 hidden 后普通作品消失。取消勾选时，同一行会传递 false。"
+      )}
+    ],
+    [
+      {find: "article:not([hidden])", note: L(
+        "Hidden cards still exist in HTML. This query leaves them out, so visible holds two elements before filtering and one after.",
+        "숨은 작품도 HTML에는 남아 있어요. 이 줄은 숨은 작품을 빼고 찾아서 visible에 체크 전에는 두 개, 체크 후에는 하나만 담아요.",
+        "隠した作品も HTML には残っています。この検索では除くので visible に入るのは選択前は二個、選択後は一個です。",
+        "隐藏的作品仍在 HTML 中。这次查找把它们排除，因此 visible 在筛选前有两个元素，筛选后只有一个。"
+      )},
+      {find: "label.textContent", note: L(
+        "length reads the number of entries. Setting textContent to 1 replaces the question mark inside output; it does not remove another project from the page.",
+        "length가 항목 개수를 읽어요. textContent에 1을 쓰면 output 안의 ?가 1로 바뀌어요. 이 줄에서 작품을 하나 더 숨기지는 않아요.",
+        "length は件数を読みます。textContent に 1 を書くと output の ? が 1 に変わります。作品をもう一つ消す操作ではありません。",
+        "length 读取项数。把 1 写入 textContent 会把 output 中的问号替换成 1；这一步不会再隐藏一件作品。"
+      )}
+    ],
+    [
+      {find: "classList.toggle", note: L(
+        "On the first click body gains the class night and on becomes true. On the next click the class is removed and on is false. CSS supplies both palettes.",
+        "첫 클릭에는 body에 night가 붙고 on은 true가 돼요. 다음 클릭에는 night가 떨어지고 on은 false예요. 두 색 조합은 CSS가 맡아요.",
+        "初回は body に night が付き、on は true。次は外れて false。どの色を使うかは CSS に書いてあります。",
+        "第一次点击给 body 加上 night，on 为 true。下次点击移除类，on 为 false。两组颜色都由 CSS 提供。"
+      )},
+      {find: "button.setAttribute", note: L(
+        "String(true) gives the text \"true\". aria-pressed stores that text on the button, so assistive technology can report its state even without seeing the colours.",
+        "String(true)는 글자 \"true\"를 만들어요. 이 글을 버튼의 aria-pressed에 써서 색을 보지 않아도 보조 기술이 켜짐을 읽어 줄 수 있어요.",
+        "String(true) は文字の \"true\"。それをボタンの aria-pressed に入れるので、色を見なくても支援技術が押下状態を伝えられます。",
+        "String(true) 得到文本 \"true\"。按钮的 aria-pressed 记录这个值，辅助技术即使不看颜色也能报出开关状态。"
+      )}
+    ],
+    [
+      {find: "box.checked = false", note: L(
+        "When Reset view runs, false removes the tick. The ordinary card is still hidden at that instant; changing this property does not automatically fire the change event.",
+        "Reset view를 누르면 false가 체크 표시부터 지워요. 이 순간 일반 작품은 아직 숨은 상태예요. 속성값을 바꿔도 change가 저절로 발생하지 않아요.",
+        "Reset view で false を入れるとチェックだけ外れます。その瞬間、普通の作品はまだ非表示です。値を書き換えても change は自動では起きません。",
+        "按 Reset view 后，false 会先取消勾选。此时普通作品仍隐藏，因为改这个属性不会自动触发 change。"
+      )},
+      {find: "count.textContent =", note: L(
+        "When recount runs after showProjects, it sees two visible articles and writes 2. Swap the calls at the bottom and recount would still see just one.",
+        "showProjects 뒤에 recount가 실행되면 보이는 article 두 개를 찾아 2를 써요. 맨 아래 두 호출을 바꾸면 숨김을 풀기 전에 세서 1이 나와요.",
+        "showProjects の後なら recount は表示中の article を二つ見つけ、2 と書きます。末尾の呼び出しを逆にするとまだ一個しか数えられません。",
+        "recount 在 showProjects 之后运行时能看见两件作品，于是写出 2。若交换末尾两个调用，计数时就仍只有 1 件。"
+      )}
+    ]
+  ],
+  pomodoro: [
+    [
+      {find: "<header>", note: L(
+        "The header groups the name and directions together. It is an invisible wrapper; the words you put inside it are what students will read.",
+        "header는 책상 이름과 안내를 한 묶음에 담아요. 포장 자체에 글씨는 없고, 안에 적은 내용이 화면에 보여요.",
+        "header は机の名前と案内を一組にします。この箱自体に文字はなく、中に書いた内容が画面に出ます。",
+        "header 将书桌名称和指南包成一组。这个容器本身不会显示文字，学生读到的是你放进去的内容。"
+      )},
+      {find: "<h1>Focus station", note: L(
+        "<h1> opens the main heading. The slash in </h1> closes it right after Focus station, so only the desk name receives the big heading style.",
+        "<h1>이 큰 제목을 열고 Focus station 뒤에서 </h1>의 /가 닫아요. 그래서 책상 이름에만 큰 제목 모양이 적용돼요.",
+        "<h1> で大見出しが始まり、Focus station の直後で </h1> の / が閉じます。机の名前だけが大きく出ます。",
+        "<h1> 开始主标题，Focus station 后的 </h1> 用 / 结束标题，所以只有书桌名会以大标题显示。"
+      )},
+      {find: "<p>Pick one", note: L(
+        "The instructions start a paragraph under the heading. Changing “Pick one task” here changes the directions; it does not start a timer.",
+        "이 줄은 제목 아래에 사용법을 문단으로 놓아요. Pick one task를 고치면 안내 문구가 달라져요. 이 글을 쓰는 것만으로 타이머가 작동하진 않아요.",
+        "この行は見出しの下に説明の段落を置きます。Pick one task を変えると案内文が変わります。文を書く段階では時計はまだ動きません。",
+        "这一行将说明放在标题下的独立段落里。更改 Pick one task 会改变说明文字，计时器不会因为这句话就开始运转。"
+      )}
+    ],
+    [
+      {find: "<ul id=\"tasks\">", note: L(
+        "ul holds a list. Its id, tasks, is a name the code can look up later. The browser displays the items inside; it does not print “tasks” as a title.",
+        "ul이 목록을 담고 tasks는 뒤에 코드로 찾을 때 쓰는 이름표예요. 화면에는 안쪽 항목이 보이고 tasks라는 제목이 저절로 붙지는 않아요.",
+        "ul は一覧を囲み、tasks はあとでコードから探すための名前です。画面に出るのは中の項目で、tasks という見出しは付きません。",
+        "ul 装着列表，tasks 是以后代码查找它时用的名字。浏览器显示里面的项目，并不会将 tasks 作为标题打印出来。"
+      )},
+      {find: "<label><input", note: L(
+        "The input draws the little square. Because Read a page and the input share one label, pressing the words toggles that same square.",
+        "input이 작은 칸을 그려요. Read a page와 input을 같은 label이 감싸서 글자를 눌러도 그 칸이 체크돼요.",
+        "小さな四角を描くのは input。Read a page と input が同じ label に入るので、文字を押してもその四角が切り替わります。",
+        "input 画出小方框。因为 Read a page 和输入框同属一个 label，点文字也能勾选同一个方框。"
+      )}
+    ],
+    [
+      {find: "id=\"clock\"", note: L(
+        "25:00 is the initial clock face. Later the script can find this output by the name clock and replace just those digits.",
+        "25:00은 처음 보일 숫자예요. 나중에 코드가 clock이라는 이름으로 이 output을 찾아 숫자만 바꿀 수 있어요.",
+        "25:00 が初めに見える表示です。あとでコードが clock という名前でこの output を探し、数字だけを書き換えます。",
+        "25:00 是初始读数。之后脚本可以用 clock 这个名字找到这个 output，只替换其中的数字。"
+      )},
+      {find: "id=\"timer-status\"", note: L(
+        "Ready is a separate paragraph. Time and status can change independently, so a future countdown can leave Ready or Running in its own spot.",
+        "Ready는 숫자 밖의 별도 문단이에요. 숫자와 상태를 따로 바꿀 수 있어서 나중에 숫자가 줄어도 상태 문구는 자기 자리에 남아요.",
+        "Ready は数字と別の段落です。残り時間と状態を別々に変えられるので、あとで秒数が減っても状態の文字はその場所に残ります。",
+        "Ready 在单独的段落里。时间和状态可以分别更新，以后秒数变动时状态文字仍留在自己的位置。"
+      )}
+    ],
+    [
+      {find: "#clock {", note: L(
+        "The # selects the element with id=\"clock\". Ready has a different id, so this rule leaves its size alone.",
+        "여기서 #은 id가 clock인 요소를 골라요. Ready는 이름표가 달라서 이 규칙을 써도 글자 크기가 그대로예요.",
+        "# は id が clock の要素を選びます。Ready は別の id なので、この規則で文字の大きさは変わりません。",
+        "# 选择 id=\"clock\" 的元素。Ready 的 id 不同，所以这条规则不会改变其字号。"
+      )},
+      {find: "font-size: 2rem", note: L(
+        "2rem means twice the root font size. With a 16px root, the timer is 32px tall in font size, while the status uses its normal size.",
+        "2rem은 문서 기본 글자 크기의 두 배예요. 기본값이 16px이면 타이머 글자 크기는 32px이고 상태 글자는 원래 크기예요.",
+        "2rem は文書の基準文字サイズの二倍です。基準が 16px なら時計は 32px、状態表示は元のサイズです。",
+        "2rem 表示根元素字号的两倍。如果根字号为 16px，时钟字号就是 32px，状态文字仍为原来的大小。"
+      )}
+    ],
+    [
+      {find: "Number(duration.value)", note: L(
+        "A menu option returns text such as \"65\". Number turns it into the numeric 65 so the timer can treat it as seconds.",
+        "메뉴가 돌려준 \"65\"에는 따옴표가 있어 글자예요. Number를 거치면 숫자 65가 돼서 타이머가 초 단위로 계산할 수 있어요.",
+        "メニューから読む \"65\" は文字です。Number で数の 65 にすると、時計が秒として計算できます。",
+        "菜单选项给的是字符串 \"65\"。Number 将它转换成数值 65，时钟才能按秒来计算。"
+      )},
+      {find: "paintTime();", note: L(
+        "After the value changes, paintTime takes 65 seconds and draws 1:05. Leave this line out and memory changes while the old digits stay on screen.",
+        "값이 바뀐 뒤 paintTime은 65초를 1:05로 그려요. 이 줄이 빠지면 기억한 숫자는 바뀌어도 화면 숫자는 이전 값에 멈춰요.",
+        "値が変わったあと、paintTime が 65 秒を 1:05 と表示します。この行がないと記憶した数だけ変わり、表示は古いままです。",
+        "值改变后，paintTime 把 65 秒画成 1:05。删掉这行，内存中的值会变，屏幕上的数字却还是旧的。"
+      )}
+    ],
+    [
+      {find: "seconds -= 1", note: L(
+        "One call turns 5 into 4. The function can be called by the clock or by the +1 s test button; either route subtracts exactly once.",
+        "한 번 실행하면 5가 4가 돼요. 시계의 신호나 +1 s 실험 버튼이 이 함수를 불러도 한 번에 딱 1씩 줄어요.",
+        "一回通ると 5 は 4 になります。時計からでも +1 s の実験ボタンからでも、一回の呼び出しで 1 減ります。",
+        "调用一次就把 5 变成 4。无论是时钟调用还是按 +1 s 测试按钮调用，一次都只减 1。"
+      )},
+      {find: "if (seconds === 0)", note: L(
+        "This is a question about the new value. At 1 second the block is skipped. When 1 becomes 0 the block stops the timer, preventing a new tick at −1.",
+        "방금 줄인 값에 묻는 질문이에요. 남은 값이 1이면 건너뛰고 1에서 0이 된 순간에만 시계를 멈춰 다음에 −1이 되는 걸 막아요.",
+        "減らした直後の値を調べます。1 なら飛ばし、1 が 0 になった回で停止するため、次に −1 になりません。",
+        "这一句检查刚减完的新值。还剩 1 秒时跳过；从 1 变到 0 时才停止时钟，下一次就不会减成 −1。"
+      )}
+    ],
+    [
+      {find: "timer === null", note: L(
+        "Here null means that no interval is waiting to tick. Press Pause before Start and return ends the handler immediately; Ready stays on screen.",
+        "null은 다음 초를 셀 예약이 없다는 표시예요. Start 전에 Pause를 눌러도 return에서 끝나서 Ready가 그대로 보여요.",
+        "null は次の刻みが予約されていない印です。Start の前に Pause を押すと return で終了し、Ready のままです。",
+        "null 表示没有正在等待下一拍的定时器。开始前按暂停，return 会立刻退出，状态仍是 Ready。"
+      )},
+      {find: "stopClock();", note: L(
+        "If you pause at 0:04, stopClock cancels future ticks and leaves seconds at 4. Start can then continue from that same 4.",
+        "0:04에서 멈추면 stopClock이 다음 신호를 취소해요. seconds는 4라서 Start를 누르면 바로 그 4초부터 이어져요.",
+        "0:04 で止めると stopClock が次の刻みを取り消し、seconds は 4 のままです。Start で同じ 4 秒から再開できます。",
+        "在 0:04 暂停时，stopClock 取消后续计时，seconds 保留为 4。再按 Start 可以从同一个 4 开始。"
+      )}
+    ],
+    [
+      {find: "stopClock();", note: L(
+        "Reset first cancels the old interval. Otherwise an already scheduled tick could immediately knock one second off the fresh clock.",
+        "Reset은 먼저 이전 시계 예약을 지워요. 그대로 두면 새로 맞춘 직후에도 이전 예약이 1초를 빼 갈 수 있어요.",
+        "Reset はまず以前の予約を取り消します。残すと、新しい表示に戻した直後に前の時計が 1 秒引いてしまいます。",
+        "Reset 先取消旧定时器。否则，刚恢复好的时钟可能立刻被旧计时任务减去一秒。"
+      )},
+      {find: "chooseLength();", note: L(
+        "If 8 s is selected, this helper reads that choice and draws 0:08, even if you reset at 0:03. It reads the selector, leaving your task checkbox alone.",
+        "8 s를 골랐다면 0:03에서 눌러도 이 함수가 선택값을 읽고 0:08을 그려요. 시간 메뉴를 읽을 뿐이라 할 일의 체크는 남아요.",
+        "8 s を選んでいれば 0:03 で押しても、この関数が選択値を読み 0:08 に戻します。時間のメニューを読むだけなので課題のチェックは残ります。",
+        "如果选中了 8 s，即使在 0:03 重置，这个函数也会读取选项并显示 0:08。它读取的是时长菜单，不会改变任务勾选状态。"
+      )}
+    ],
+    [
+      {find: "cloneNode(true)", note: L(
+        "true copies the existing row together with its child input and span. Without a copy, renaming the row would erase the original “Read a page” task.",
+        "true는 행 안의 input과 span까지 함께 복사해요. 사본을 만들지 않고 이름을 바꾸면 원래 있던 Read a page가 사라져요.",
+        "true は行の中の input と span までコピーします。コピーせず名前を書き換えると元の Read a page が消えてしまいます。",
+        "true 将这一行连同里面的 input 和 span 一起复制。不先复制就改名，原有的 Read a page 任务会消失。"
+      )},
+      {find: "tasks.append(item)", note: L(
+        "The copy exists in memory until this line puts it after the other items. Now there are two rows, and ticking the new one does not tick the first.",
+        "사본은 이 줄 전까지 메모리에만 있어요. 기존 항목 뒤에 붙이면 두 행이 보이고 새 행의 체크는 첫 행과 따로 움직여요.",
+        "コピーはこの行まで画面にはありません。既存項目の後ろに置いて初めて二行になり、新しい行を独立に選べます。",
+        "副本在这行之前只存在于内存。将它放到其他项目后面后，就有了两行，而且新行可以独立勾选。"
+      )}
+    ],
+    [
+      {find: "seconds = 5 * 60", note: L(
+        "The clock stores seconds. Five minutes is 5 × 60 = 300 seconds; storing just 5 would make a five-second break.",
+        "시계는 초를 기억해요. 5분은 5 × 60 = 300초예요. 여기에 5만 넣으면 쉬는 시간이 겨우 5초가 돼요.",
+        "時計が持つ単位は秒。5 分は 5 × 60 = 300 秒です。ここに 5 だけを入れると休憩は 5 秒になります。",
+        "时钟存的是秒。五分钟等于 5 × 60 = 300 秒；若只存 5，休息就只有五秒。"
+      )},
+      {find: "startClock();", note: L(
+        "The preceding paintTime draws 5:00. startClock schedules future ticks, so one second later it becomes 4:59. Without this line you would see a fixed 5:00.",
+        "바로 위 paintTime이 5:00을 그려요. startClock이 다음 초를 예약해서 1초 뒤 4:59가 돼요. 이 줄이 없으면 5:00에 멈춰 있어요.",
+        "上の paintTime が 5:00 を描きます。startClock で次の刻みを予約するため 1 秒後に 4:59。この行がないと 5:00 のままです。",
+        "上一行 paintTime 画出 5:00。startClock 安排之后的计时，所以一秒后会显示 4:59；删掉这行就会一直停在 5:00。"
+      )}
+    ]
+  ]
+};
+
+const dinoLineNotes=[
+  [
+    {find:'<h1>',note:L('Read it as three parts: <h1>, the game name, and </h1>. The browser shows only the middle part as the big heading. Try naming yours Moon Run.','<h1>, 게임 이름, </h1> 세 조각으로 읽어요. 화면에 큰 제목으로 뜨는 건 가운데 글자예요. 여기에 ‘달빛 달리기’를 써 보세요.','<h1>、ゲーム名、</h1> の三つに分けて読みます。大きな見出しになるのは真ん中の文字です。「月夜のラン」に変えてみましょう。','把这一行拆成 <h1>、游戏名、</h1> 三部分。只有中间的文字会显示成大标题。试试改成“月光跑道”。')},
+    {find:'<div id="track">',note:L('This opens the area named track. Find </div> below it. Anything you put between those two tags belongs to the track.','여기서 track이라는 공간이 열려요. 아래의 </div>가 닫는 문이에요. 두 줄 사이에 넣은 물건은 경기장 안에 속해요.','ここで track という場所が始まります。下の </div> が終わりです。その二つの間に置いたものがコースの中身になります。','这里打开了名叫 track 的区域，下面的 </div> 负责关闭。放在两个标签之间的东西都属于跑道。')},
+    {find:'<span id="dino"',note:L('The two span tags enclose no words. You still see a dinosaur because the supplied style draws the picture on the element whose id is dino.','span 사이에는 글자가 하나도 없어요. 그래도 공룡이 보여요. 준비된 스타일이 id가 dino인 요소에 그림을 그려 주기 때문이에요.','span の中には文字がありません。それでも絵が出るのは、用意したスタイルが id の値が dino の要素に恐竜を描くからです。','两个 span 标签之间没有文字，但仍能看到恐龙。预设样式会在 id 为 dino 的元素上绘出图案。')}
+  ],
+  [
+    {find:'position: relative',note:L('relative makes the track the measuring frame. If the track is moved 30 pixels down the page, the dinosaur that uses its coordinates goes with it.','relative를 붙인 경기장은 공룡 좌표를 재는 기준이 돼요. 경기장 전체를 아래로 30픽셀 옮기면 그 안의 공룡도 함께 내려가요.','relative を付けたコースが座標の基準になります。コース全体を 30 ピクセル下げると、その座標を使う恐竜も一緒に下がります。','relative 让跑道成为量坐标的基准。整条跑道向下移动 30 像素，使用它作为基准的恐龙也跟着下移。')},
+    {find:'left: 24px;',note:L('Start at the track’s left edge and move right 24 pixels. That is where the dinosaur’s box begins. Changing left moves the box sideways.','경기장 왼쪽 끝에서 오른쪽으로 24픽셀 간 곳에 공룡 상자의 왼쪽 모서리가 와요. left를 바꾸면 높이는 그대로이고 좌우 위치만 달라져요.','コースの左端から右へ 24 ピクセルの位置が、恐竜の箱の左端です。left を変えると高さをそのままに左右へ動きます。','从跑道左边缘向右量 24 像素，就是恐龙框的左边。改变 left 只会左右移动，不会改变高度。')},
+    {find:'bottom: 0;',note:L('Read zero as “zero gap below the dinosaur.” A bottom of 12px would leave a 12-pixel gap between its box and the ground.','0은 공룡 아래에 남길 틈이 0이라는 뜻이에요. bottom을 12px로 바꾸면 공룡 상자와 땅 사이가 12픽셀 벌어져요.','0 は恐竜の下に空ける隙間がゼロという意味です。12px にすると、箱と地面の間に 12 ピクセルの隙間ができます。','0 指的是恐龙框下方的空隙为零。若改成 12px，恐龙框和地面之间就会空出 12 像素。')}
+  ],
+  [
+    {find:'translateY(-42px)',note:L('The minus sign moves the middle pose 42 pixels up from the starting position. The last pose has 0, so the feet come back to the same ground.','가운데 자세의 −42는 처음 위치보다 위로 42픽셀이에요. 마지막 자세는 0이어서 발이 처음 있던 바닥으로 돌아와요.','真ん中の −42 は最初の位置から上へ 42 ピクセルです。最後の姿勢は 0 なので足が元の地面に戻ります。','中间姿势的 −42 表示从起点向上 42 像素。最后的姿势是 0，所以脚会回到起跳时的地面。')},
+    {find:'dino.getAnimations().length',note:L('Before takeoff the count is 0, so 0 > 0 is false and the next line runs. In midair it is 1; return ends this click immediately.','땅에서 처음 누르면 개수는 0이에요. 0 > 0은 거짓이라 다음 줄로 가요. 공중에서 또 누르면 개수가 1이라 return으로 이번 클릭을 끝내요.','最初に押したとき個数は 0。0 > 0 は偽なので次の行に進みます。空中でもう一度押すと 1 になっていて、return がそのクリックを終了します。','第一次按是在地上，数量为 0；0 > 0 为假，继续下一行。空中再按时数量是 1，return 会结束这次点击。')}
+  ],
+  [
+    {find:'event.code !== "ArrowUp"',note:L('Press A and event.code is "KeyA". Both “different from” tests are true, so this key is ignored. Press ↑ and the first test is false; the jump can continue.','A를 누르면 event.code는 "KeyA"예요. 두 키와 모두 다르니까 여기서 끝나요. ↑라면 첫 번째 ‘다르다’가 거짓이라 아래 줄로 가요.','A を押すと event.code は "KeyA"。二つの「違う」が両方真なのでここで終わります。↑ なら最初の条件が偽で次の行に進めます。','按 A 时 event.code 是 "KeyA"，两次“不等于”都为真，因此停在这里。按 ↑ 时第一个判断为假，就能继续往下走。')},
+    {find:'if (event.repeat)',note:L('On the first keydown, repeat is false. Holding the key produces later events with repeat set to true. Only the first reaches the jump button.','키를 처음 누른 순간 repeat은 false예요. 길게 누르고 있으면 true인 입력들이 이어져요. 그래서 첫 입력 한 번만 아래의 점프 버튼까지 도착해요.','最初の keydown では repeat は false。押し続けたときに届く次の入力は true です。下のボタンに届くのは最初の一回だけです。','首次按下时 repeat 为 false。按住不放，之后的重复事件中它会变成 true。只有最初的一次能走到跳跃按钮。')},
+    {find:'button.click();',note:L('This runs the same button action as a tap. If the counter reads 2, pressing ↑ once makes it 3 and replays the same jump animation.','이 줄은 손으로 버튼을 눌렀을 때와 같은 일을 시켜요. 카운터가 2일 때 ↑를 한 번 누르면 3이 되고, 같은 점프가 한 번 나와요.','タップと同じボタンの動作を実行します。カウンターが 2 のとき ↑ を一度押すと 3 になり、同じジャンプが一回再生されます。','它会调用与点按相同的按钮动作。计数为 2 时按一次 ↑，数字变成 3，同一个跳跃动画也会播放一次。')}
+  ],
+  [
+    {find:'querySelector("#cactus")',note:L('The # means “look for this id.” The cactus variable holds the plant already sitting in the tray. Looking it up has not moved it yet.','#은 이 id를 찾으라는 표시예요. cactus에는 점선 상자에 있던 바로 그 선인장이 들어가요. 찾기만 했으니 아직 자리는 그대로예요.','# は「この id を探す」という印です。cactus は点線の箱にある一本を指します。この行は探しただけなので、場所はまだ変わりません。','# 表示“查找这个 id”。变量 cactus 指向虚线框里已有的那株仙人掌。仅仅找到它，还不会让它移动。')},
+    {find:'track.append(cactus)',note:L('Read from outside in: track receives cactus. Before this line the tray has 1 plant and the track has 0. Afterwards the counts are 0 and 1.','점 앞의 track이 받는 쪽이고 괄호 속 cactus가 옮겨갈 물건이에요. 실행 전에는 상자 1개·경기장 0개, 실행 후에는 상자 0개·경기장 1개예요.','点の前の track が受け手、括弧の cactus が移す物です。実行前は箱に一本、コースにゼロ本。実行後は箱がゼロ本、コースに一本です。','点号前的 track 是接收方，括号里的 cactus 是被移动的元素。运行前框里 1 株、跑道 0 株，运行后则是框里 0 株、跑道 1 株。')}
+  ],
+  [
+    {find:'from { left: 100%; }',note:L('If the track is 240 pixels wide, 100% puts the cactus’s left edge at 240. Its body starts just outside the right boundary.','경기장 너비가 240픽셀이면 100%는 왼쪽에서 240픽셀 지점이에요. 선인장의 왼쪽 모서리가 거기 있으니 몸은 오른쪽 경계 바로 밖에서 출발해요.','コース幅が 240 ピクセルなら 100% は左から 240 ピクセル。そこがサボテンの左端なので、体は右の境界のすぐ外からスタートします。','假设跑道宽 240 像素，100% 就是距左边 240 像素。仙人掌的左边缘在那里，整个身体会从右边界外起步。')},
+    {find:'to   { left: -22px; }',note:L('The cactus is 20 pixels wide. At left = −22 its right edge is −2, so the whole plant has left the screen before the new lap.','선인장 폭은 20픽셀이에요. 왼쪽 끝이 −22이면 오른쪽 끝도 −2죠. 다음 바퀴 전에 몸 전체가 왼쪽 경계 밖으로 나가요.','サボテンの幅は 20 ピクセル。左端が −22 なら右端も −2 です。次の周の前に全身が左の境界を越えます。','仙人掌宽 20 像素，左边缘在 −22 时，右边缘也只有 −2。开始下一圈前，它的全身都已越过左边界。')},
+    {find:'animation: cross',note:L('Read the four values in order: use the cross route, take 2 seconds, keep a steady speed, and repeat. After 4 seconds the cactus has made two trips.','왼쪽부터 ‘cross 경로로, 2초 동안, 고른 속도로, 계속 반복’이에요. 4초가 지나면 두 번 건넌 셈이에요.','左から「cross の道順、2 秒間、一定の速さ、繰り返し」です。4 秒たつと二周したことになります。','从左到右读作“使用 cross 路线、耗时 2 秒、速度均匀、不断重复”。经过 4 秒就走完两趟。')}
+  ],
+  [
+    {find:'const d = document.querySelector',note:L('d holds a snapshot of the dinosaur’s box in screen pixels. A width of 38 and a left edge at 32 give a right edge at 70. The next line measures the plant the same way.','d에는 지금 화면에서 잰 공룡 상자 좌표가 들어가요. 왼쪽이 32, 폭이 38이면 오른쪽은 70이에요. 다음 줄에서는 선인장도 똑같이 재요.','d には今の恐竜の箱を測った座標が入ります。左端 32、幅 38 なら右端は 70。次の行はサボテンを同じように測ります。','d 保存恐龙方框此刻的屏幕坐标。左边缘为 32、宽为 38，右边缘就是 70。下一行同样测量仙人掌。')},
+    {find:'return d.right > c.left',note:L('Suppose the dinosaur’s right edge is 70. A cactus starting at 80 is still 10 pixels away. A cactus starting at 68 overlaps by 2 pixels, so now also check height.','공룡 오른쪽 끝이 70일 때 선인장이 80부터라면 10픽셀 떨어져 있어요. 68부터라면 가로로 2픽셀 겹쳐요. 이제 높이도 봐야 해요.','恐竜の右端が 70 で、サボテンの左端が 80 なら 10 ピクセル離れています。68 なら横に 2 ピクセル重なるので、次は高さを見ます。','假设恐龙的右边缘在 70。仙人掌从 80 开始，还相隔 10 像素；从 68 开始，则横向叠了 2 像素，接着就要检查高度。')},
+    {find:'d.bottom > c.top',note:L('If the feet are at Y = 42 and the cactus tip at 60, 42 > 60 is false. A smaller Y is higher on the screen. The dinosaur passes overhead and Check hit reports Clear.','공룡 발의 Y가 42, 선인장 꼭대기가 60이면 42 > 60은 거짓이에요. Y가 작을수록 화면 위쪽이라 발이 꼭대기를 넘었어요. Check hit를 누르면 Clear예요.','足の Y が 42、先端が 60 なら 42 > 60 は偽です。Y が小さいほど画面では上にいます。恐竜は頭上を通り、判定は Clear になります。','脚底 Y 为 42，仙人掌顶部为 60 时，42 > 60 为假。Y 越小在屏幕上越高；恐龙从上方越过，判定会显示 Clear。')}
+  ],
+  [
+    {find:'if (d.right > c.left',note:L('This small scene keeps both sprites on the ground. When a 38-pixel dinosaur occupies X = 24 to 62 and the plant moves to 30, their horizontal boxes overlap.','이 실험에서는 둘 다 땅에 고정돼 있어요. 공룡이 가로 24~62를 차지하고 선인장이 30으로 오면 가로 상자가 겹쳐요.','この実験では二つとも地面に固定されています。恐竜が横の 24〜62 を占め、サボテンが 30 に来ると横の箱が重なります。','这个小场景中，两者都固定在地面上。恐龙横向占据 24 到 62，仙人掌移到 30 时，两个框就会重叠。')},
+    {find:'requestAnimationFrame(watch);',note:L('When they are apart, leave a note for the browser: “call watch again on the next frame.” If the user moves the plant after the first check, a later frame sees its new position.','떨어져 있으면 브라우저에 ‘다음 화면에서 watch를 또 불러 줘’ 하고 맡겨요. 첫 확인이 끝나고 선인장을 옮겨도 다음 확인에서 바뀐 좌표를 볼 수 있어요.','離れていればブラウザーに「次の描画でまた watch を呼んで」と頼みます。最初の確認のあとに動かしても、次の確認は新しい位置を見ます。','还没碰到时，请浏览器“下一帧再调用 watch”。即使在第一次检查之后才移动仙人掌，后面的检查也能看到新位置。')},
+    {find:'return;',note:L('A hit shows Game over and reaches return. That exits watch before the next-frame request below, so the collision is handled once.','부딪히면 Game over를 쓰고 여기서 watch를 끝내요. 아래쪽의 ‘다음 화면 예약’까지 내려가지 않으니 같은 충돌을 한 번만 처리해요.','ぶつかると Game over を表示してここで watch を終えます。下の「次の描画を予約する」ところまで行かないので、同じ衝突を扱うのは一度だけです。','撞上后写出 Game over，并在此结束 watch，不会走到下方预约下一帧的位置，同一次碰撞只处理一次。')}
+  ],
+  [
+    {find:'addEventListener("animationiteration"',note:L('Starting a run is not a point. The browser sends animationiteration as one trip finishes and the next begins. That is the moment this block runs.','출발 버튼을 누른 순간에는 점수가 없어요. 한 바퀴가 끝나 다음 바퀴로 넘어갈 때 브라우저가 animationiteration 신호를 보내고, 그때 이 안의 코드가 돌아요.','スタートした瞬間には点は入りません。一周が終わって次が始まる境目に animationiteration が届き、この中身が動きます。','按下开始时不会立即得分。一圈结束、下一圈开始的交界处，浏览器发出 animationiteration，然后才运行这里的代码。')},
+    {find:'score += 1;',note:L('If score currently holds 1, this reads the 1, adds 1, and stores 2 back into score. The page still needs the following line to show the 2.','지금 score가 1이라면 그 1을 읽고, 1을 더해, 2를 같은 변수에 다시 넣어요. 화면에도 2가 보이려면 다음 줄이 필요해요.','score が 1 なら、その 1 を読み、1 を足して同じ変数に 2 を書き戻します。画面にも 2 を出すのが次の行です。','若 score 当前是 1，这一行读出 1，加 1，再把 2 存回同一变量。要让屏幕上也出现 2，还需要下一行。')},
+    {find:'points.textContent = score;',note:L('With score at 2, the output element’s text becomes "2". Move this above the addition and the board would still display the previous number, "1".','score가 2이면 점수판 글자가 "2"로 바뀌어요. 이 줄을 더하기 위에 두면 바꾸기 전 숫자인 "1"이 화면에 남아요.','score が 2 のとき、得点板の文字が "2" になります。加算より前にこの行を置くと、一つ前の "1" が表示されます。','score 为 2 时，记分牌的文字就变成 "2"。若把这行放在加法之前，它显示的仍是旧数字 "1"。')}
+  ],
+  [
+    {find:'track.classList.remove',note:L('At the start of this exercise the track carries running and over. Remove both labels. The overlap styling disappears and the +1 lap button can count again.','실습 시작 때 경기장에는 running과 over라는 이름표가 둘 다 붙어 있어요. 둘 다 떼면 충돌 장면이 풀리고 +1 lap 버튼이 다시 점수를 셀 수 있어요.','実験の開始時、コースには running と over の両方が付いています。両方外すと衝突時の見た目が消え、+1 lap ボタンが再び数えられます。','本练习开始时跑道带有 running 与 over 两个标记。清掉两者，碰撞外观便会消失，+1 lap 按钮也能再次计分。')},
+    {find:'score = 0;',note:L('The previous round kept 3 in memory. Set that number to 0 before the next lap adds 1. Updating only the sign would make the next lap jump from the displayed 0 straight to 4.','지난 판 점수 3이 변수에 남아 있어요. 다음 바퀴에서 1을 더하기 전에 변수를 0으로 되돌려요. 점수판만 0으로 쓰면 다음에 3 + 1이 돼서 갑자기 4가 떠요.','前の回の 3 が変数に残っています。次の一周で 1 を足す前に 0 に戻します。表示だけ 0 にすると、次は 3 + 1 で急に 4 と出ます。','上一局的 3 还留在变量里。下一圈加 1 之前，先把变量归零。若只把显示写成 0，下一圈仍会计算 3 + 1，直接跳到 4。')}
+  ]
+];
+
+const extensions={
+    profile:[
+      L("Add a second paragraph about a project you would like to build. Put <strong> around only its name. Which words become bold?","만들고 싶은 작품을 두 번째 문단에 소개하세요. 작품 이름만 <strong>과 </strong>로 감싸 보세요. 어느 글자만 굵어졌나요?","作りたい作品を二つ目の段落で紹介し、作品名だけを <strong> と </strong> で囲みましょう。太くなったのはどこ？","另起一段介绍想做的作品。只给作品名加上 <strong> 和 </strong>。哪些字变粗了？"),
+      L("Add a third article between the first two. Can a visitor still tell which paragraph belongs to which title?","두 작품 사이에 세 번째 article을 넣어 보세요. 각 제목 밑에 그 작품의 설명이 붙어 있나요?","二つの作品の間に三つ目の article を置き、各見出しの下に正しい説明が付くか確かめよう。","在两张作品卡之间插入第三张 article。每个标题下方还是相应的介绍吗？"),
+      L("Give your intro an id and add a link back to it. After clicking it, read the #… at the end of the preview URL or check which section is in view.","소개 영역에 id를 붙이고 거기로 돌아가는 링크를 만들어 보세요. 미리보기 높이를 줄여 링크가 어디로 이동시키는지 확인해요.","自己紹介に id を付け、そこへ戻るリンクを作りましょう。どの場所に移るか確かめます。","给介绍区域设置 id，并创建返回链接。观察点击后页面移到了哪里。"),
+      L("Make separate notes for your second project. Open both, then close only the first.","두 번째 작품의 제작 노트도 만드세요. 둘을 모두 연 뒤 첫 번째만 접을 수 있나요?","二つ目の作品のノートも作り、両方を開いてから最初のものだけ閉じましょう。","为第二个作品添加独立笔记，同时展开两份，再只收起第一份。"),
+      L("Remove padding from one card and leave the border. Explain what moved and what stayed still.","카드 하나만 padding을 0으로 바꾸고 테두리는 남겨 보세요. 글자와 테두리 중 무엇이 움직였나요?","一枚だけ padding を 0 にし、枠を残します。文字と枠のどちらが動いた？","仅将一张卡的 padding 设为 0，保留边框。文字和边框哪个移动了？"),
+      L("Add a third long link. Narrow the preview, then press Tab through the links. Can you see the current link on each row?","긴 링크를 하나 더 놓고 창 폭을 줄이세요. Tab을 눌러 줄이 바뀐 뒤에도 어느 링크를 선택했는지 확인해요.","長いリンクをもう一つ置き、幅を狭めて Tab で移動しましょう。折り返し後も位置が分かる？","再放一个较长的链接，缩窄窗口，用 Tab 移动，换行后焦点还清楚吗？"),
+      L("Give a different card data-featured. Predict the visible title before switching the filter on.","추천 표시 data-featured를 다른 카드로 옮기세요. 필터를 켜기 전에 어떤 제목이 남을지 말해 보세요.","data-featured を別のカードに移し、絞り込む前に残る題名を予想しましょう。","把 data-featured 移到另一张卡上，开启筛选前先猜留下哪个标题。"),
+      L("Create two featured cards and one ordinary card. Check the count before and after filtering.","추천 카드 두 장과 일반 카드 한 장을 두세요. 필터를 켜고 끌 때 숫자가 어떻게 변하나요?","おすすめ二枚と通常一枚を置き、絞り込みの前後で数を確認しましょう。","放两张推荐卡和一张普通卡，检查筛选前后的数量。"),
+      L("Choose your own night colours. Check the links and body text in both themes.","밤 테마의 배경색과 글자색을 직접 골라 보세요. 두 테마에서 링크 글씨까지 읽히나요?","夜用の配色を作り、どちらのテーマでもリンクと本文が読めるか確認しましょう。","自选夜间配色，两种主题下都检查链接和正文是否清晰。"),
+      L("Turn on the filter and night mode, then open notes. Ask a partner to reset everything with one click and list the three changes.","필터와 밤 모드를 켜고 노트를 여세요. 친구에게 초기화 버튼을 한 번 누르게 하고 바뀐 세 가지를 찾아보세요.","絞り込みと夜モードをオンにしてノートを開きます。友達にリセットしてもらい、三つの変化を探しましょう。","开启筛选和夜间模式，展开笔记。请同伴点一次重置，找出三个变化。")
+    ],
+    pomodoro:[
+      L("Add an ordered list of two study steps below the introduction. Swap the two <li> lines and check who gets number 1.","소개 아래에 <ol><li>준비물 꺼내기</li><li>한 쪽 읽기</li></ol>를 써 보세요. 두 li의 자리를 바꾸면 1번은 누구 차지가 되나요?","紹介の下に ol と li で二つの勉強手順を書きましょう。li を入れ替えるとどちらが1番になる？","用 ol 和 li 在介绍下写两个学习步骤。对调两个 li，哪一步变成第一项？"),
+      L("Make a second task. Click its words rather than the square and see which task changes.","두 번째 할 일을 만들고 네모 대신 글자를 눌러 보세요. 어느 할 일에만 체크가 생기나요?","二つ目の課題を作り、四角ではなく文字を押してどちらにチェックが付くか見ましょう。","再写一个任务，点击文字而非方框，看看哪项被勾选。"),
+      L("Change only the status to a message for a friend. Can the clock still show 25:00?","상태 문구만 친구에게 줄 안내로 바꾸세요. 시계에는 여전히 25:00이 보이나요?","状態の説明だけを友達向けの文に変えましょう。時計はまだ 25:00？","只把状态提示改成给朋友看的话。时钟还显示 25:00 吗？"),
+      L("Apply the clock styles to #timer-status for one run. Undo and explain how CSS finds the clock.","한 번만 CSS의 #clock을 #timer-status로 바꿔 실행하세요. 원래대로 돌리고 CSS가 시계를 찾은 방법을 설명해 보세요.","一回だけ #clock を #timer-status に変更し、元に戻して CSS が時計を選ぶ仕組みを説明しましょう。","把 #clock 临时改成 #timer-status，试一次，再还原并解释 CSS 如何找到时钟。"),
+      L("Add a 90-second option. What should the display show before you press Start?","90초 선택지를 추가해 보세요. 시작을 누르기 전 시계가 1:30으로 바뀌는지 확인해요.","90秒の選択肢を加え、開始前の時計が 1:30 になるか確認しましょう。","增加一个 90 秒选项，确认开始前能否显示 1:30。"),
+      L("Select five seconds and click Start twice quickly. Time it: does five seconds still take five seconds?","5초 데모에서 시작을 빠르게 두 번 누르세요. 실제로 5초가 걸리는지 재 보세요.","5秒を選び、開始をすばやく二度押します。実際に5秒かかる？","选择 5 秒，快速点两次开始。计时是否仍需五秒？"),
+      L("Pause at 0:03 and wait two seconds. Predict the next number after resuming.","0:03에서 멈추고 2초 기다리세요. 다시 시작할 때 다음에 뜰 숫자를 미리 말해 보세요.","0:03 で一時停止して2秒待ち、再開後の次の数字を予想しましょう。","在 0:03 暂停并等两秒，预测恢复后下一个数字。"),
+      L("Reset while running and again while paused. Both routes should return to the selected duration.","달리는 중 한 번, 멈춘 상태에서 한 번 초기화하세요. 둘 다 선택했던 길이로 돌아오나요?","実行中と一時停止中の両方でリセットし、選んだ長さに戻るか確認しましょう。","分别在运行和暂停时重置，两种情况下都应回到设定时长。"),
+      L("Tick the first task before adding a new one. Check that the new task starts unticked.","첫 번째 할 일을 체크한 뒤 새 할 일을 추가하세요. 새 칸은 체크하지 않은 상태로 시작하나요?","最初の課題にチェックしてから新しい課題を追加します。新しい方のチェックは空？","先勾选第一项，再添加新任务。新任务是否为未勾选状态？"),
+      L("Run a five-second session, start a break, then reset. Ask a partner to identify each state from your text.","5초 집중, 휴식 시작, 초기화 순서로 실행하세요. 친구가 상태 문구만 보고 세 상황을 구분할 수 있나요?","5秒の集中、休憩、リセットを順に試し、友達が表示だけで各状態を分かるか確かめましょう。","依次完成 5 秒专注、休息和重置，请同伴仅根据状态文字区分三个阶段。")
+    ],
+    dino:[
+      L("Make one eye a different colour, then remove only the eye and run again. Which piece draws the body?","눈을 그리는 circle의 색을 바꿔 보세요. 그다음 circle만 잠깐 빼고 실행하면 몸통은 어떻게 될까요?","目を描く circle の色を変え、次は目だけを外して実行しましょう。体を描くのはどの部品？","改变画眼睛的 circle 的颜色，再只删掉眼睛运行。身体由哪个部分绘制？"),
+      L("Raise the dinosaur’s feet by 12px while keeping the ground line still. Restore it after testing.","바닥선은 그대로 두고 공룡의 발만 12px 띄운 다음 원래대로 돌리세요.","地面の線は固定したまま恐竜の足だけを12px浮かせ、元に戻しましょう。","保持地线不动，只让恐龙脚底升高 12px，然后还原。"),
+      L("Make the dinosaur land back on the ground after a higher jump. Which of the three positions should stay at zero?","점프 높이를 키워도 땅으로 정확히 돌아오게 해 보세요. 세 위치 중 어떤 두 곳이 0이어야 할까요?","ジャンプを高くしても地面に戻れるようにしましょう。三つの位置のうち二つの 0 はどこ？","提高跳跃高度但仍要准确落地。三个位置中哪些必须为 0？"),
+      L("Let W trigger the same jump too. Confirm that a random letter still does nothing.","W 키로도 같은 점프를 하게 해 보세요. 다른 아무 글자를 눌렀을 때는 공룡이 가만히 있나요?","W でも同じジャンプができるようにし、関係ない文字では動かないか確認しましょう。","让 W 键也能触发同一个跳跃，确认其他无关字母不起作用。"),
+      L("Place the cactus halfway across the track for a test. Does it keep its feet on the ground?","시험 삼아 선인장을 경기장 절반 위치에 두세요. 위치가 바뀌어도 밑동이 바닥에 닿나요?","試しにサボテンをコースの半分の位置へ。根元は地面に付いたまま？","试着把仙人掌放在跑道中间。移位后底部仍贴着地面吗？"),
+      L("Make the cactus cross slowly enough for a partner to count to four. Does a second crossing start?","친구가 넷을 셀 동안 선인장이 한 번 지나가게 해 보세요. 두 번째 바퀴가 저절로 시작하나요?","友達が四つ数える間に一周する速さにし、二周目も始まるか確かめましょう。","调整为同伴数到四时跑完一圈，第二圈会自动开始吗？"),
+      L("Predict three cases: apart, touching on the ground, and directly above. Which ones should report a hit?","멀리 있을 때, 땅에서 겹칠 때, 같은 위치에서 위로 뛴 때를 예측하고 시험하세요. 언제 Hit가 떠야 하나요?","離れている、地上で重なる、真上に跳ぶ、の三つを予想して当ててみましょう。","预测并测试三种情况：相隔、地面重叠、从正上方跃过。何时应算碰撞？"),
+      L("After a hit, try the keyboard and Jump button. Explain which line prevents a new jump.","충돌 후 키보드와 Jump 버튼을 각각 눌러 보세요. 어느 줄이 새 점프를 막나요?","衝突後、キーとジャンプボタンを試し、新たなジャンプを止める行を探しましょう。","碰撞后分别试按键盘和跳跃按钮，找出阻止再次跳跃的代码。"),
+      L("Jump twice before one cactus leaves. Should the score rise twice? Check where your score event comes from.","선인장 하나가 지나가기 전에 두 번 뛰어 보세요. 점수가 두 번 오를까요? 점수 이벤트가 어디서 오는지 찾아보세요.","サボテン一周の間に二度跳んでみましょう。得点は二度増える？ イベントの発生元を確認します。","一株仙人掌跑完前跳两次。会加两分吗？找找计分事件来自哪里。"),
+      L("Play, score, collide, restart, and do it again. Does the second round count points at the same rate as the first?","점프해서 득점하고 충돌한 뒤 재시작하세요. 두 번째 판에서도 선인장 하나에 정확히 1점씩 오르나요?","得点し、衝突し、再開して二回目も遊びましょう。次の回も一周でちょうど1点？","通关得分、碰撞、重新开始，再玩一局。第二局仍是每圈一分吗？")
+    ]
+  };
+
+const stageNames=[
+    L("Read & run","예제 읽고 실행","見本を動かす","读例子并运行"),
+    L("Try the code","짧게 연습","小さく練習","动手练习"),
+    L("Build my project","내 작품에 적용","作品に組み込む","加入我的作品"),
+    L("Test & explain","테스트와 설명","テストと説明","测试并解释")
+  ];
+  const guideLabels={
+    trace:L("Read the code by line","한 줄씩 읽기","一行ずつ読む","逐行读代码"),
+    line:L("Line","줄","行","行"),
+    see:L("What changes on screen?","화면에서 무엇이 달라질까요?","画面のどこが変わる？","画面上有什么变化？"),
+    with:L("Working example","작동하는 예시","動く見本","可运行示例"),
+    without:L("Before the change","바꾸기 전","変更前","修改前"),
+    code:L("Example code","예제 코드","見本のコード","示例代码"),
+    result:L("Browser output","브라우저 실행 결과","ブラウザーの結果","浏览器运行结果"),
+    compare:L("Switch between the two versions. The marked lines change with the preview.","두 버전을 번갈아 눌러 보세요. 표시된 줄과 옆의 실행 결과가 함께 바뀌어요.","二つの版を切り替えると、印の付いた行と実行結果が一緒に変わります。","切换两个版本，观察标记的代码行和运行结果怎样一起改变。"),
+    task:L("Your turn","직접 해보기","やってみよう","轮到你了"),
+    run:L("Run & check","실행하고 확인","実行して確認","运行并检查"),
+    myResult:L("Your result","내 실행 결과","自分の実行結果","我的运行结果"),
+    exampleHint:L("Show one working solution","작동하는 풀이 보기","動く書き方を一つ見る","查看一种可行写法"),
+    help:L("Give me a hint","막혔을 때 힌트","ヒントを見る","给我一个提示"),
+    pending:L("Checking the result…","실행 결과를 확인하고 있어요…","結果を確認中…","正在检查结果…"),
+    err:L("The browser reported an error.","브라우저에서 오류가 발생했어요.","ブラウザーでエラーが出ました。","浏览器遇到了错误。"),
+    waited:L("The check took too long. Run it again with this tab visible.","확인 시간이 길어졌어요. 이 탭을 열어 둔 채 다시 실행해 보세요.","確認に時間がかかっています。このタブを開いたまま、もう一度実行してください。","检查超时了。请保持此页可见，再运行一次。"),
+    changed:L("Edited · run again to see the change","수정했어요 · 다시 실행해서 확인하세요","編集済み · もう一度実行","已编辑 · 再次运行查看变化"),
+    tryAgain:L("Try this next","다음으로 확인할 부분","次に確かめること","下一步检查这里"),
+    passed:L("It works","작동해요","できました","成功了"),
+    challenge:L("One more experiment","한 걸음 더 해보기","もう一つの実験","再做一个实验"),
+    weekCode:L("Code to add this week","이번 주에 추가할 코드","今週付け足すコード","本周要加入的代码"),
+    projectCheck:L("Check my project","내 작품 검사하기","作品をテスト","检查我的作品"),
+    projectPass:L("Your code produced this week’s result. Try the experiment in your preview.","내 코드에서 이번 주 동작을 확인했어요. 미리보기에서 직접 한 번 더 시험해 보세요.","今週の動作を確認しました。自分でもプレビューで試してみましょう。","你的代码实现了本周效果。也可以在预览中亲自试一遍。"),
+    asset:L("Copy the drawing","그림 조각만 복사","絵だけコピー","仅复制图形"),
+    drawTip:L("Use the drawing as a stamp. You write the surrounding HTML.","그림은 도장처럼 복사해도 돼요. 그림을 놓을 HTML은 직접 써 보세요.","絵はスタンプとしてコピーできます。周りの HTML は自分で書きましょう。","图形可以当作图章复制，包住它的 HTML 请自己写。"),
+    picked:L("Drawing copied","그림을 복사했어요","絵をコピーしました","图形已复制"),
+    manual:L("Select and copy the drawing code below.","아래에서 선택된 그림 코드를 복사하세요.","下で選択された絵のコードをコピーしてください。","请复制下面选中的图形代码。"),
+    empty:L("This version has no code in this file yet.","이 버전에는 아직 이 파일에 코드가 없어요.","この版にはまだこのファイルのコードがありません。","此版本的这个文件中尚无代码。"),
+    reference:L("Code for the whole project so far","이번 주까지의 전체 코드","今週までの全コード","到本周为止的完整代码"),
+    title:L("This week","이번 주","今週","本周"),
+    next:L("Next","다음","次へ","下一步"),
+    codeFile:L("Edit this file","여기에 작성","ここに書く","在这里编写"),
+    myRepo:L("Work on the project below. Your edits carry into the next week.","아래 작품 편집기에 이어서 작성하세요. 여기서 만든 코드는 다음 주로 이어져요.","下の作品エディターに続けて書きます。ここで書いたコードは翌週に引き継がれます。","在下方作品编辑器中接着写。这里的修改将延续到下一周。"),
+    jumpToEditor:L("Go to my editor","내 작품에 쓰기","自分の編集欄へ","前往作品编辑器"),
+    worked:L("View the target","목표 화면 보기","目標を見る","查看目标效果"),
+    returnEdit:L("Back to my code","내 코드로 돌아가기","自分のコードに戻る","回到我的代码"),
+    prior:L("See last week","지난주 모습 보기","前週の結果","查看上周效果"),
+    lineGap:L("Lines in this version","이 버전의 코드","この版のコード","此版本代码")
+  };
+
+async function verifyWeekly(id,week){
+  const q=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),filled=n=>!!n?.textContent.trim();
+  const rect=e=>e.getBoundingClientRect(),style=e=>getComputedStyle(e),delay=n=>new Promise(resolve=>setTimeout(resolve,n));
+  const visible=e=>!!e?.getClientRects().length&&style(e).visibility!=="hidden";
+  if(week===0&&id!=="dino"){
+    const h=q("header h1"),p=q("header p");
+    const listType=id==="profile"?"ul":"ol";
+    const planned=all("section").some(section=>{
+      const title=section.querySelector("h2"),list=section.querySelector(listType);
+      return filled(title)&&!!list&&!title.contains(list)&&!!(title.compareDocumentPosition(list)&Node.DOCUMENT_POSITION_FOLLOWING)&&
+        Array.from(list.children).filter(item=>item.localName==="li"&&filled(item)).length>=2;
+    });
+    return planned&&filled(h)&&filled(p)&&!h.contains(p)&&!!(h.compareDocumentPosition(p)&Node.DOCUMENT_POSITION_FOLLOWING);
+  }
+  if(id==="profile"){
+    const cards=()=>all("#projects article"),visibleCards=()=>cards().filter(visible),filter=q("#featured-only"),count=q("#project-count"),theme=q("#theme-switch");
+    switch(week){
+      case 1:return filled(q("#projects h2"))&&cards().length>=2&&cards().every(e=>filled(e.querySelector("h3"))&&filled(e.querySelector("p")));
+      case 2:return all("nav a[href]").some(e=>e.getAttribute("href").startsWith("#")&&!!document.getElementById(e.hash.slice(1))&&filled(e))&&all("nav a").some(e=>/^https?:\/\//i.test(e.getAttribute("href")||"")&&filled(e));
+      case 3:{const d=q("details");if(!d||!filled(d.querySelector("summary"))||d.querySelectorAll("ol li").length<2)return false;const old=d.open;d.querySelector("summary").click();return d.open!==old}
+      case 4:{const card=cards()[0];if(!card)return false;const s=style(card);return style(document.body).maxWidth!=="none"&&parseFloat(s.paddingLeft)>0&&parseFloat(s.borderTopWidth)>0}
+      case 5:{const n=q("nav"),a=q("nav a");if(!n||!a)return false;const s=style(n);return /flex/.test(s.display)&&s.flexWrap==="wrap"&&parseFloat(s.columnGap)>0&&parseFloat(style(a).paddingLeft)>0}
+      case 6:{if(!filter)return false;const before=visibleCards().length;filter.click();const filtered=visibleCards();filter.click();return filtered.length>0&&filtered.length<before&&visibleCards().length===before}
+      case 7:{if(!filter||!filled(count))return false;const before=visibleCards().length;if(parseInt(count.textContent)!==before)return false;filter.click();return visibleCards().length<before&&parseInt(count.textContent)===visibleCards().length}
+      case 8:{if(!theme)return false;const before=style(document.body).backgroundColor;theme.click();const changed=style(document.body).backgroundColor!==before;theme.click();return changed&&style(document.body).backgroundColor===before}
+      case 9:{const d=q("details"),reset=q("#reset-view");if(!filter||!theme||!d||!reset)return false;const n=visibleCards().length,bg=style(document.body).backgroundColor;theme.click();filter.click();d.open=true;reset.click();return !d.open&&!filter.checked&&visibleCards().length===n&&parseInt(count?.textContent)===n&&style(document.body).backgroundColor===bg}
+    }
+  }
+  if(id==="pomodoro"){
+    const clock=q("#clock"),length=q("#duration"),start=q("#start"),tasks=q("#tasks");
+    function shortest(){const opt=Array.from(length.options).filter(o=>Number(o.value)>0).sort((a,b)=>Number(a.value)-Number(b.value))[0];length.value=opt.value;length.dispatchEvent(new Event("change",{bubbles:true}));return Number(opt.value)}
+    function seconds(){const m=clock.textContent.trim().match(/^(\d+):([0-5]\d)$/);return m?60*Number(m[1])+Number(m[2]):NaN}
+    switch(week){
+      case 1:{const el=q("li input[type=checkbox]"),label=el?.labels?.[0];if(!filled(label))return false;const before=el.checked;label.click();return el.checked!==before}
+      case 2:return !!clock&&seconds()===1500&&filled(q("#timer-status"));
+      case 3:return !!clock&&parseFloat(style(clock).fontSize)>parseFloat(style(document.body).fontSize)&&parseFloat(style(clock).paddingLeft)>0&&style(clock).backgroundColor!=="rgba(0, 0, 0, 0)";
+      case 4:{if(!length||length.options.length<2)return false;const initial=seconds(),target=shortest();return initial!==target&&seconds()===target}
+      case 5:{if(!start||!length)return false;const s=shortest();start.click();start.click();await delay(1200);return seconds()===s-1}
+      case 6:{const pause=q("#pause");if(!pause||!start)return false;const s=shortest();start.click();await delay(1130);pause.click();const at=seconds();await delay(1130);if(seconds()!==at||at>=s)return false;start.click();await delay(1130);return seconds()===at-1}
+      case 7:{const reset=q("#reset");if(!reset||!start)return false;const total=shortest();start.click();await delay(1130);if(seconds()===total)return false;reset.click();await delay(1130);return seconds()===total&&!length.disabled}
+      case 8:{const form=q("#add-task"),input=q("#task-name");if(!form||!input||!tasks)return false;const n=tasks.children.length;input.value="Draw a moon";form.requestSubmit();const last=tasks.lastElementChild;return tasks.children.length===n+1&&last.textContent.includes("Draw a moon")&&!!last.querySelector("input[type=checkbox]")&&!last.querySelector("input").checked}
+      case 9:{const br=q("#break");if(!br||!length)return false;shortest();br.click();if(seconds()!==300)return false;await delay(1140);return seconds()===299}
+    }
+  }
+  if(id==="dino"){
+    const d=q("#track #dino"),track=q("#track"),jump=q("#jump"),c=q("#cactus"),start=q("#start"),probe=q("#probe"),message=q("#message");
+    if(!d||!track)return false;
+    const ground=()=>Math.abs(rect(d).bottom-(rect(track).top+track.clientTop+track.clientHeight))<4;
+    const jumpTest=async launch=>{
+      const y=rect(d).bottom;launch();
+      const movement=d.getAnimations().find(a=>a.effect?.getKeyframes().some(k=>"transform" in k));
+      if(movement){
+        const timing=movement.effect.getComputedTiming(),duration=Number(timing.duration);
+        if(Number.isFinite(duration)&&duration>0){movement.pause();movement.currentTime=timing.delay+duration/2;if(rect(d).bottom<y-3)return true;movement.play()}
+      }
+      const end=performance.now()+1200;
+      do{if(rect(d).bottom<y-3)return true;await delay(30)}while(performance.now()<end);
+      return false;
+    };
+    switch(week){
+      case 0:return filled(q("h1"))&&visible(d)&&(d.localName!=="svg"||!!d.querySelector("path,rect,circle,ellipse,line,polygon,polyline,use,image,text"));
+      case 1:return parseFloat(style(track).borderBottomWidth)>0&&ground();
+      case 2:return !!jump&&await jumpTest(()=>jump.click());
+      case 3:return await jumpTest(()=>document.body.dispatchEvent(new KeyboardEvent("keydown",{bubbles:true,cancelable:true,key:"ArrowUp",code:"ArrowUp"})));
+      case 4:return !!c&&track.contains(c)&&visible(c)&&rect(c).left>rect(d).right&&Math.abs(rect(c).bottom-rect(d).bottom)<4;
+      case 5:{if(!start||!c)return false;start.click();await delay(90);const x=rect(c).left;await delay(200);return rect(c).left<x-2}
+      case 6:{if(!probe||!c||!message)return false;probe.click();const clear=message.textContent;const left=rect(d).left-rect(track).left-track.clientLeft+track.scrollLeft;c.style.setProperty("left",left+"px","important");c.style.setProperty("bottom","0","important");probe.click();const hit=message.textContent;d.style.transform="translateY(-70px)";probe.click();return clear!==hit&&message.textContent===clear}
+      case 8:{const points=q("#points");if(!points||!c||!start)return false;const initial=Number(points.textContent);start.click();c.dispatchEvent(new Event("animationiteration"));return Number(points.textContent)===initial+1}
+      case 7:case 9:{
+        if(!start||!c||!jump||!message)return false;
+        start.click();const until=performance.now()+4500;
+        while(!jump.disabled&&performance.now()<until)await delay(65);
+        if(!jump.disabled)return false;
+        const x=rect(c).left;await delay(140);
+        if(Math.abs(rect(c).left-x)>1)return false;
+        if(week===7)return true;
+        const reset=q("#restart");if(!visible(reset))return false;reset.click();
+        return !jump.disabled&&!start.disabled&&Number(q("#points")?.textContent)===0&&ground()&&rect(c).left>rect(d).right;
+      }
+    }
+  }
+  return false;
+}
+
+const labPaths={profile:profileLabs,pomodoro:focusLabs,dino:dinoLabs};
+  function labDocument(parts,title,locale,preamble="",after=""){
+    const script=source=>"<script>"+source+"</"+"script>";
+    return pack({html:parts.html||"",css:parts.css||"",js:parts.js||""},title,locale)
+      .replace("<head>",()=>'<head><meta http-equiv="Content-Security-Policy" content="form-action \'none\'">'+(preamble?script(preamble):""))
+      .replace(/<\/body>\s*<\/html>\s*$/i,()=>(after?script(after):"")+"\n</body>\n</html>");
+  }
+  function drawMini(frameHost,parts,title,locale){
+    const frame=document.createElement("iframe");
+    frame.title=title;frame.sandbox="allow-scripts allow-forms";
+    frame.srcdoc=labDocument(parts,title,locale);
+    frameHost.replaceChildren(frame);
+  }
+  // Run behavior checks on a separate copy so button presses and timer checks don't change the student's preview.
+  function checkInFrame(host,parts,title,locale,checker,onResult){
+    const frame=document.createElement("iframe");
+    frame.className="lab-probe";frame.title=title;frame.tabIndex=-1;frame.setAttribute("aria-hidden","true");
+    frame.sandbox="allow-scripts allow-forms";
+    const tag="blocklab-workshop-check";
+    const token=crypto.getRandomValues(new Uint32Array(2)).join(".");
+    const publish=`(data)=>parent.postMessage({kind:${JSON.stringify(tag)},token:${JSON.stringify(token)},...data},"*")`;
+    const onError=`addEventListener("error",e=>{if(e.message)(${publish})({error:e.message})});addEventListener("unhandledrejection",e=>(${publish})({error:String(e.reason)}));`;
+    const check=`addEventListener("load",async()=>{try{
+      await new Promise(resolve=>setTimeout(resolve,75));
+      for(let attempt=0;attempt<15&&!document.body.getClientRects().length;attempt++)await new Promise(resolve=>setTimeout(resolve,50));
+      const ok=await (${checker})();(${publish})({ok:ok===true});
+    }catch(e){(${publish})({ok:false})}},{once:true});`;
+    let timer;
+    function clear(){clearTimeout(timer);window.removeEventListener("message",receive);frame.remove()}
+    function finish(result){clear();if(host.isConnected)onResult(result)}
+    function receive(event){
+      if(event.source!==frame.contentWindow||event.data?.kind!==tag||event.data.token!==token)return;
+      finish(event.data);
+    }
+    window.addEventListener("message",receive);
+    timer=setTimeout(()=>finish({timeout:true}),8500);
+    frame.srcdoc=labDocument(parts,title,locale,onError,check);
+    const bounds=host.getBoundingClientRect();
+    frame.style.width=Math.max(120,bounds.width)+"px";frame.style.height=Math.max(140,Math.min(380,bounds.height))+"px";
+    host.append(frame);
+    return clear;
+  }
+  function exerciseCode(source,other,field,emptyHint){
+    if(!source.trim())return `<p class="lab-empty">${esc(emptyHint)}</p>`;
+    const a=source.split("\n"),b=other.split("\n");
+    // Walk the two small snippets in order. Repeated closing tags can then keep the right line numbers.
+    const common=Array.from({length:a.length+1},()=>new Uint16Array(b.length+1));
+    for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)
+      common[i][j]=a[i]===b[j]?1+common[i+1][j+1]:Math.max(common[i+1][j],common[i][j+1]);
+    const same=new Set();
+    for(let i=0,j=0;i<a.length&&j<b.length;){
+      if(a[i]===b[j]){same.add(i);i++;j++}
+      else if(common[i+1][j]>=common[i][j+1])i++;else j++;
+    }
+    return `<pre class="lab-listing club-code-dark" tabindex="0" dir="ltr"><code>${a.map((line,n)=>`<span class="lab-line${same.has(n)?"":" is-changed"}"><i aria-hidden="true">${n+1}</i><span>${highlightClubCode(line||" ",field)}</span></span>`).join("\n")}</code></pre>`;
+  }
+  function lessonProse(value){
+    return esc(value).replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/\n/g,"<br>");
+  }
+  function exampleLesson(panel,lab,notes,loc,guide){
+    const g=guide;
+    panel.innerHTML=`<p class="lab-context">${lessonProse(lab.context[loc])}</p>
+      <div class="lab-view-switch" role="group" aria-label="${g("see")}"><button type="button" data-version="solution">${g("with")}</button><button type="button" data-version="starter">${g("without")}</button></div>
+      <div class="lab-pair"><section class="lab-pane lab-source"><h3>${g("code")} <span>${filenames[lab.field]}</span></h3><div class="lab-code-sample"></div></section><section class="lab-pane"><h3>${g("result")}</h3><div class="lab-output"></div></section></div>
+      <div class="lab-notes"></div>`;
+    function show(version){
+      const source=lab[version],other=lab[version==="solution"?"starter":"solution"];
+      panel.querySelectorAll("[data-version]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.version===version)));
+      panel.querySelector(".lab-code-sample").innerHTML=exerciseCode(source,other,lab.field,g("empty"));
+      drawMini(panel.querySelector(".lab-output"),{...lab.base,[lab.field]:source},g("result"),loc);
+      const shelf=panel.querySelector(".lab-notes");
+      if(version==="starter"){shelf.innerHTML=`<p class="lab-instruction">${g("compare")}</p>`;return}
+      const lines=source.split("\n"),listing=panel.querySelector(".lab-listing"),rows=listing?.querySelectorAll(".lab-line");
+      shelf.innerHTML=`<div class="lab-notes-nav"><strong>${g("trace")}</strong> ${notes.map((entry,n)=>`<button type="button" data-line-note="${n}">${g("line")} ${lines.findIndex(line=>line.includes(entry.find))+1}</button>`).join("")}</div><p class="lab-explainer" aria-live="polite"></p>`;
+      function select(n,scroll){
+        const pos=lines.findIndex(line=>line.includes(notes[n].find));
+        rows?.forEach((row,i)=>row.classList.toggle("lab-active-line",i===pos));
+        if(scroll&&listing&&rows[pos])listing.scrollTop=Math.max(0,listing.scrollTop+rows[pos].getBoundingClientRect().top-listing.getBoundingClientRect().top-listing.clientHeight/2);
+        shelf.querySelectorAll("[data-line-note]").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===n)));
+        shelf.querySelector(".lab-explainer").innerHTML=lessonProse(notes[n].note[loc]);
+      }
+      shelf.querySelectorAll("[data-line-note]").forEach(b=>b.onclick=()=>select(Number(b.dataset.lineNote),true));
+      select(0,true);
+    }
+    panel.querySelectorAll("[data-version]").forEach(b=>b.onclick=()=>show(b.dataset.version));
+    show("solution");
+  }
+  function feedback(el,result,g,success,hint){
+    el.dataset.state=result.ok?"ok":"retry";
+    const heading=document.createElement("strong"),detail=document.createElement("span");
+    heading.textContent=g(result.timeout?"waited":result.error?"err":result.ok?"passed":"tryAgain");
+    detail.textContent=result.ok?success:result.timeout?"":(result.error?String(result.error).slice(0,220)+" · ":"")+hint;
+    el.replaceChildren(heading,detail);
+  }
+  function practiceLesson(panel,lab,loc,key,g,filename){
+    panel.innerHTML=`<h3 class="lab-heading">${g("task")}</h3><p class="lab-task">${lessonProse(lab.task[loc])}</p>
+      <div class="lab-pair"><section class="lab-pane lab-source"><h3><label for="labEditor">${g("codeFile")}</label><span>${filename}</span></h3>
+      <div class="club-editor lab-edit"><pre class="club-ink" aria-hidden="true"></pre><textarea id="labEditor" dir="ltr" wrap="off" autocapitalize="off" spellcheck="false"></textarea></div></section>
+      <section class="lab-pane"><h3>${g("myResult")}</h3><div class="lab-output"></div></section></div>
+      <div class="lab-controls"><button type="button" class="lab-primary" data-lab-run>${mark("play")} ${g("run")}</button><output class="lab-feedback" aria-live="polite"></output></div>
+      <details class="lab-fold"><summary>${g("help")}</summary><p>${lessonProse(lab.hint[loc])}</p></details>
+      <details class="lab-fold"><summary>${g("exampleHint")}</summary><pre class="desk-snippet club-code-dark"><code>${highlightClubCode(lab.solution,lab.field)}</code></pre></details>`;
+    const editor=panel.querySelector("#labEditor"),out=panel.querySelector(".lab-feedback"),view=panel.querySelector(".lab-output");
+    const slot=key+".practice27";
+    const prior=read(slot);editor.value=prior==null?lab.starter:prior;
+    const paint=attachClubEditor(editor,editor.previousElementSibling,lab.field);
+    const parts=()=>({...lab.base,[lab.field]:editor.value});
+    let cancel=()=>{};
+    function run(){
+      cancel();
+      drawMini(view,parts(),g("myResult"),loc);
+      out.dataset.state="wait";out.textContent=g("pending");
+      cancel=checkInFrame(view,parts(),g("myResult"),loc,lab.check.toString(),r=>{
+        feedback(out,r,g,lab.success[loc],lab.hint[loc]);
+      });
+    }
+    panel.querySelector("[data-lab-run]").onclick=run;
+    editor.oninput=()=>{cancel();paint();write(slot,editor.value);out.dataset.state="edited";out.textContent=g("changed")};
+    editor.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();run()}};
+    drawMini(view,parts(),g("myResult"),loc);
+    return ()=>cancel();
+  }
+  applyWeekOne(webPaths);
 
   const paths={...webPaths,dino:dinoPath};
   const predictions={...webPredictions,dino:dinoPredictions};
   const fields=["html","css","js"];
   const filenames={html:"HTML",css:"CSS",js:"JavaScript"};
-  const stages=[
-    L("Learn","오늘 배울 것","学ぶ","本周目标"),
-    L("Compare","전후 비교","見比べる","比较前后"),
-    L("Build","직접 만들기","作る","动手写"),
-    L("Test","테스트","確かめる","测试")
-  ];
   const words={
     target:L("What you’ll make in week 10","10주 뒤 내가 만들 작품","第10週に完成する作品","第10周的作品"),
     previously:L("Already built","지난주까지 만든 것","ここまでの作品","已有的作品"),
@@ -8785,6 +10612,7 @@ const dinoPrompts = [
   });
   const reportErrors=`<script>for(const type of ["error","unhandledrejection"])addEventListener(type,event=>parent.postMessage({type:"blocklab-growing-error",message:String(event.message||event.reason)},"*"));</`+"script>";
   window.mountSimpleStudio=function(track,locale,state){
+    window.leaveGrowingStudio?.();
     const list=clubProjects(track,locale), cursor="grow1.cursor."+track;
     if(!state.initialized){
       try{
@@ -8810,9 +10638,11 @@ const dinoPrompts = [
     $("#projectHeader").innerHTML=`<div><div class="eyebrow"><span class="pixel-square"></span>${track==="games"?"GAME DEV":"WEB DEV"}</div><h1>${track==="games"?esc(project.title):t(track+"Title")}</h1></div>${clubExternalButton(locale)}`;
     $("#projectPicks").innerHTML=list.map(p=>`<button data-project="${p.id}" aria-pressed="${p.id===id}">${esc(p.title)}</button>`).join("")+(track==="web"?`<a class="html-entry" href="#html">${teachWord("htmlFirst",locale)}</a>`:"");
     $("#projectPicks").querySelectorAll("button").forEach(b=>b.onclick=()=>navigate(b.dataset.project,0));
+    let roadExpanded=false;
     function roadmap(){
-      $("#projectRoad").innerHTML=`<section class="desk-road"><div class="desk-road-head"><h2>${mark("map")} ${t("roadmap")}</h2><span>${path.weeks.filter((_,n)=>isDone(n)).length} / 10</span></div><div class="desk-week-grid">${project.lessons.map((item,n)=>`<button data-feature="${n}" ${i===n?'aria-current="step"':""}><small>${wk(n)}${isDone(n)?" ✓":""}</small><strong>${esc(item.title)}</strong></button>`).join("")}</div></section>`;
-      $("#projectRoad").querySelectorAll("button").forEach(b=>b.onclick=()=>navigate(id,Number(b.dataset.feature)));
+      $("#projectRoad").innerHTML=`<section class="desk-road" data-expanded="${roadExpanded}"><button type="button" class="lab-road-toggle" aria-controls="weeklyStops" aria-expanded="${roadExpanded}">${mark("map")} ${t("roadmap")} <span>${wk(i)} ▾</span></button><div class="desk-road-head"><h2>${mark("map")} ${t("roadmap")}</h2><span>${path.weeks.filter((_,n)=>isDone(n)).length} / 10</span></div><div class="desk-week-grid" id="weeklyStops">${project.lessons.map((item,n)=>`<button data-feature="${n}" ${i===n?'aria-current="step"':""}><small>${wk(n)}${isDone(n)?" ✓":""}</small><strong>${esc(item.title)}</strong></button>`).join("")}</div></section>`;
+      $("#projectRoad .lab-road-toggle").onclick=e=>{roadExpanded=!roadExpanded;e.currentTarget.setAttribute("aria-expanded",String(roadExpanded));$("#projectRoad .desk-road").dataset.expanded=String(roadExpanded)};
+      $("#projectRoad").querySelectorAll("[data-feature]").forEach(b=>b.onclick=()=>navigate(id,Number(b.dataset.feature)));
       const rail=$("#projectRoad .desk-week-grid"),active=rail.querySelector("[aria-current]");
       if(rail.scrollWidth>rail.clientWidth)rail.scrollLeft+=active.getBoundingClientRect().left-rail.getBoundingClientRect().left-(rail.clientWidth-active.offsetWidth)/2;
     }
@@ -8820,28 +10650,37 @@ const dinoPrompts = [
     $("#projectPage .project-select").hidden=list.length===1;
     root.innerHTML=`<section class="desk-class grow-class">
       <div class="desk-lesson-top"><div><small>${esc(project.title)} · ${wk(i)} / 10</small><h2>${s("title")}</h2></div></div>
-      <div class="grow-target"><strong>${w("target")}</strong> ${esc(text(path.outcome))}</div>
-      <div class="desk-steps grow-stages" role="group" aria-label="${t("mission")}">${stages.map((label,n)=>`<button data-stage="${n}">${esc(text(label))} <small>${[5,5,15,5][n]} ${w("minutes")}</small></button>`).join("")}</div>
+      <div class="grow-target">${s("concept")}</div>
+      <div class="desk-steps grow-stages" role="group" aria-label="${t("mission")}">${stageNames.map((label,n)=>`<button data-stage="${n}"><b>${n+1}</b> ${esc(text(label))} <small>${[5,8,12,5][n]} ${w("minutes")}</small></button>`).join("")}</div>
       <div id="deskLesson"></div></section>
       <div class="desk-work"><section class="desk-edit"><div class="desk-bar"><h2>${mark("code")} ${w("editor")}</h2><button class="grow-run" id="deskRun">${mark("play")} ${t("run")}</button></div>
       <div class="desk-files">${fields.map(f=>`<button data-file="${f}">${filenames[f]}</button>`).join("")}</div>
       <label class="grow-base" for="codeEditor" id="deskFilename"></label><div class="club-editor desk-code"><pre class="club-ink" aria-hidden="true"></pre><textarea id="codeEditor" rows="12" wrap="off" spellcheck="false" autocapitalize="off" dir="ltr"></textarea></div>
       <small id="deskStatus" role="status"></small><div class="desk-actions"><button id="studioCopy">${w("copy")}</button><button id="studioDownload">${w("download")}</button></div></section>
       <section class="desk-preview"><div class="desk-bar"><h2>${mark("play")} ${t("preview")}</h2><span id="deskVersion"></span></div>
-      <div class="grow-preview-choices" role="group" aria-label="${t("preview")}"><button data-preview="mine">${w("mine")}</button><button data-preview="before">${baseForComparison}</button><button data-preview="example">${w("example")}</button></div>
-      <p id="deskObserve"></p><iframe id="studioPreview" sandbox="allow-scripts allow-forms" title="${esc(project.title)}"></iframe><div id="studioError" role="alert" hidden></div></section></div>
-      <section class="desk-end"><button id="studioComplete"></button>${i<9?`<button id="studioNext">${wk(i+1)} · ${w("next")} ›</button>`:`<button id="finishDownload">${w("download")}</button>`}</section>${clubCourses(track,locale)}`;
+      <div class="grow-preview-choices" role="group" aria-label="${t("preview")}"><button data-preview="mine">${w("mine")}</button><button data-preview="before">${baseForComparison}</button><button data-preview="example">${w("example")}</button><button data-preview="code" type="button">${guideLabels.weekCode[locale]}</button></div>
+      <div class="lab-side-source" hidden></div><p id="deskObserve"></p><iframe id="studioPreview" sandbox="allow-scripts allow-forms" title="${esc(project.title)}"></iframe><div id="studioError" role="alert" hidden></div></section></div>
+      <div id="labAfter"></div><section class="desk-end"><button id="studioComplete"></button>${i<9?`<button id="studioNext">${wk(i+1)} · ${w("next")} ›</button>`:`<button id="finishDownload">${w("download")}</button>`}</section>${clubCourses(track,locale)}`;
     const ed=q("#codeEditor"),panel=q("#deskLesson");
     const paint=attachClubEditor(ed,ed.previousElementSibling,()=>field);
     function editFile(next,end=false){
       field=next;ed.value=draft[field];paint();
       const title=filenames[field]+" · "+w("mine");q("#deskFilename").textContent=title;
       root.querySelectorAll("[data-file]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.file===field)));
+      if(!q(".lab-side-source").hidden)run("code");
       if(end){ed.focus();ed.setSelectionRange(ed.value.length,ed.value.length);ed.scrollTop=ed.scrollHeight}
     }
     const status=key=>q("#deskStatus").textContent=w(key);
     function storeDraft(){const persisted=write(key+".draft",JSON.stringify(draft));return persisted}
     function run(view){
+      const sample=q(".lab-side-source"),reference=view==="code";
+      sample.hidden=!reference;q("#studioPreview").hidden=reference;q("#deskObserve").hidden=reference;
+      if(reference){
+        q("#studioError").hidden=true;q("#deskVersion").textContent=filenames[field];
+        const chunk=lesson.changes[field];
+        sample.innerHTML=chunk?`<pre class="desk-snippet club-code-dark" tabindex="0"><code>${highlightClubCode(chunk,field)}</code></pre>`:`<p>${guideLabels.empty[locale]}</p>`;
+        root.querySelectorAll("[data-preview]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.preview===view)));return;
+      }
       const pieces=view==="example"?current:view==="before"?prev:draft;
       const frame=document.createElement("iframe");frame.id="studioPreview";frame.title=project.title+" · "+(view==="before"?baseForComparison:w(view));
       frame.setAttribute("sandbox","allow-scripts allow-forms");
@@ -8852,7 +10691,7 @@ const dinoPrompts = [
       q("#deskObserve").textContent=pieces.html.trim()?view==="before"?(i?text(path.weeks[i-1].test):w("blank")):text(lesson.test):w("emptyHint");
       root.querySelectorAll("[data-preview]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.preview===view)));
     }
-    ed.oninput=()=>{draft[field]=ed.value;const persisted=storeDraft();paint();status(persisted?"unsent":"session")};
+    ed.oninput=()=>{const report=q("[data-project-feedback]");if(report){release();report.dataset.state="edited";report.textContent=guideLabels.changed[locale]}draft[field]=ed.value;const persisted=storeDraft();paint();status(persisted?"unsent":"session")};
     ed.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();run("mine");status("ran")}};
     root.querySelectorAll("[data-file]").forEach(b=>b.onclick=()=>editFile(b.dataset.file));
     root.querySelectorAll("[data-preview]").forEach(b=>b.onclick=()=>run(b.dataset.preview));
@@ -8873,55 +10712,76 @@ const dinoPrompts = [
     function codeBlock(f,source){
       return `<section class="grow-snippet"><strong>${filenames[f]}</strong><pre class="desk-snippet club-code-dark" tabindex="0"><code>${highlightClubCode(source,f)}</code></pre><button data-write="${f}">${w("jump")} · ${filenames[f]}</button></section>`;
     }
-    function drawStage(n,focus=false){
-      stage=n;state.stage=n;
-      root.querySelectorAll("[data-stage]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.stage===n)));
-      if(n===0){
-        const prediction=predictions[id][i];
-        panel.innerHTML=`<div class="grow-trail"><section><h3>${w("previously")}</h3><p>${i?esc(project.lessons[i-1].title):w("blank")}</p></section><section><h3>${w("fileHelp")}</h3><p>${s("concept")}</p></section></div>
-          <h3>${w("learn")}</h3><p>${s("why")}</p>
-          ${id==="dino"?dinoLineExample(i,locale):""}
-          <p class="grow-observe"><strong>${w("test")}</strong> ${s("test")}</p>
-          <h3>${w("predict")}</h3><p>${esc(text(prediction.question))}</p><details class="grow-fold"><summary>${w("explain")}</summary><p>${esc(text(prediction.answer))}</p></details>`;
-      }
-      if(n===1){
-        panel.innerHTML=`<h3>${w("comparison")}</h3><div class="grow-trail"><section><h3>${baseForComparison}</h3><p>${i?esc(text(path.weeks[i-1].test)):w("fromBlank")}</p><button data-show="before">${baseForComparison} ▸</button></section><section><h3>${w("example")}</h3><p>${s("test")}</p><button data-show="example">${w("example")} ▸</button></section></div>`;
-      }
-      if(n===2){
-        panel.innerHTML=`<h3>${w("action")}</h3><p>${s("build")}</p><p class="grow-filehint"><strong>${w("fileHelp")}</strong> ${filesForWeek.map(f=>filenames[f]).join(" + ")}</p>
-          <p class="grow-muted">${i?w("append"):id==="dino"?dinoLabels.firstFile[locale]:w("skeleton")}</p>
-          ${id==="dino"?dinoPractice(i,locale):""}
-          <details class="grow-fold" ${id==="dino"?"open":""}><summary>${w("viewChanges")}</summary>${filesForWeek.map(f=>codeBlock(f,lesson.changes[f])).join("")}</details>
-          <div class="grow-footnote"><span>${esc(baseMessage)}</span><button data-restart>${i?w("reset"):w("resetFirst")}</button></div>`;
-      }
-      if(n===3){
-        panel.innerHTML=`<h3>${w("test")}</h3><p>${s("test")}</p>
-          ${i===0?`<div class="grow-check"><button id="growCheck">${w("inspect")}</button> <output aria-live="polite"></output></div>`:""}
-          <details class="grow-fold"><summary>${w("hint")}</summary><p>${s("bug")}</p></details>
-          <label class="grow-note">${w("notes")}<textarea id="growNote" rows="2" placeholder="${esc(w("noteHint"))}"></textarea></label>
-          <details class="grow-fold" ${id==="dino"?"open":""}><summary>${w("reference")}</summary><pre class="desk-snippet club-code-dark" tabindex="0"><code>${highlightClubCode(pack(current,project.title,locale),"html")}</code></pre></details>`;
-        q("#growNote").value=read(key+".note")||"";q("#growNote").oninput=e=>write(key+".note",e.target.value);
-        if(i===0)q("#growCheck").onclick=()=>{
-          const sample=document.createElement("template");sample.innerHTML=draft.html;
-          const header=sample.content.querySelector("header");
-          if(id==="dino"){q(".grow-check output").textContent=dinoFirstCheck(sample.content,locale);return}
-          const heading=header?.querySelector("h1"),paragraph=header?.querySelector("p");
-          const inOrder=heading&&paragraph&&!heading.contains(paragraph)&&(heading.compareDocumentPosition(paragraph)&Node.DOCUMENT_POSITION_FOLLOWING);
-          const result=!header?"headerHint":!heading?.textContent.trim()?"headingHint":!paragraph?.textContent.trim()||!inOrder?"paragraphHint":"headingPass";
-          q(".grow-check output").textContent=w(result);
-        };
-      }
-      if(id==="dino"&&n===2)connectDinoPractice(panel,i,locale,read,write,key);
-      if(n<3)panel.insertAdjacentHTML("beforeend",`<div class="desk-stage-move"><button data-forward>${esc(text(stages[n+1]))} ›</button></div>`);
-      panel.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>{run(b.dataset.show);q(".desk-preview").scrollIntoView({block:"nearest"})});
-      panel.querySelectorAll("[data-write]").forEach(b=>b.onclick=()=>editFile(b.dataset.write,true));
-      if(q("[data-restart]"))q("[data-restart]").onclick=()=>{
-        if(!confirm(w("confirm")))return;
-        draft={...prev};storeDraft();baseMessage=i?w("before"):w("fromBlank");editFile(filesForWeek[0]);drawStage(2);q("#deskStatus").textContent=baseMessage;
+const lab=labPaths[id][i],g=name=>guideLabels[name][locale],next=n=>`<button type="button" data-forward="${n}" class="lab-primary">${esc(text(stageNames[n]))} ${mark("chevron")}</button>`;
+    const after=q("#labAfter"),work=q(".desk-work"),end=q(".desk-end"),panelTitle=q(".desk-lesson-top");
+    let release=()=>{};
+    window.leaveGrowingStudio=()=>release();
+    function showMarkupAsset(){
+      const source=lesson.changes.html?.match(/<svg\b[\s\S]*?<\/svg>/)?.[0];
+      if(id!=="dino"||!source)return;
+      const row=document.createElement("div");row.className="lab-asset";
+      row.innerHTML=`<p>${g("drawTip")}</p><button type="button">${g("asset")}</button><output role="status"></output>`;
+      panel.querySelector(".lab-project-intro").append(row);
+      row.querySelector("button").onclick=async()=>{
+        try{await navigator.clipboard.writeText(source);row.querySelector("output").textContent=g("picked")}
+        catch{
+          let input=row.querySelector("textarea");if(!input){input=document.createElement("textarea");input.readOnly=true;input.setAttribute("aria-label",g("asset"));row.append(input)}
+          input.value=source;input.focus();input.select();row.querySelector("output").textContent=g("manual");
+        }
       };
-      if(q("[data-forward]"))q("[data-forward]").onclick=()=>drawStage(n+1,true);
-      if(focus)q(`[data-stage="${n}"]`).focus({preventScroll:true});
-      run(n===1?"before":"mine");
+    }
+    function projectHint(){
+      if(i!==0)return text(lesson.bug);
+      const doc=new DOMParser().parseFromString(draft.html,"text/html");
+      if(id==="dino")return dinoFirstCheck(doc,locale);
+      const header=doc.querySelector("header"),h=header?.querySelector("h1"),p=header?.querySelector("p");
+      if(!header)return w("headerHint");
+      if(!h?.textContent.trim())return w("headingHint");
+      if(!p?.textContent.trim()||h.contains(p)||!(h.compareDocumentPosition(p)&Node.DOCUMENT_POSITION_FOLLOWING))return w("paragraphHint");
+      return text(lesson.build);
+    }
+    function drawStage(n,focus=false){
+      release();release=()=>{};
+      stage=n;state.stage=n;
+      root.dataset.step=String(n);
+      root.querySelectorAll("[data-stage]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.stage===n)));
+      work.hidden=n<2;end.hidden=n!==3;
+      after.replaceChildren();
+      if(n===0){
+        exampleLesson(panel,lab,(id==="dino"?dinoLineNotes:webLineNotes[id])[i],locale,g);
+        const pred=predictions[id][i];
+        panel.insertAdjacentHTML("beforeend",`<details class="lab-fold"><summary>${w("learn")}</summary><p>${s("why")}</p><p>${lessonProse(text(pred.question))}</p><details><summary>${w("explain")}</summary><p>${lessonProse(text(pred.answer))}</p></details></details><div class="lab-next">${next(1)}</div>`);
+      }else if(n===1){
+        release=practiceLesson(panel,lab,locale,key,g,filenames[lab.field]);
+        panel.insertAdjacentHTML("beforeend",`<div class="lab-next">${next(2)}</div>`);
+      }else if(n===2){
+        panel.innerHTML=`<div class="lab-project-intro"><h3 class="lab-heading">${w("action")}</h3><p>${lessonProse(text(lesson.build))}</p><p class="lab-bridge">${g("myRepo")}</p></div>`;
+        showMarkupAsset();
+        after.innerHTML=`<section class="lab-project-source"><h3>${g("weekCode")}</h3><p>${i?w("append"):w("skeleton")}</p>${filesForWeek.map(f=>codeBlock(f,lesson.changes[f])).join("")}
+          <div class="grow-footnote"><span>${esc(baseMessage)}</span><button data-restart>${i?w("reset"):w("resetFirst")}</button></div></section><div class="lab-next">${next(3)}</div>`;
+        after.querySelectorAll("[data-write]").forEach(b=>b.onclick=()=>editFile(b.dataset.write,true));
+        after.querySelector("[data-restart]").onclick=()=>{
+          if(!confirm(w("confirm")))return;
+          draft={...prev};storeDraft();baseMessage=i?w("before"):w("fromBlank");editFile(filesForWeek[0]);drawStage(2);q("#deskStatus").textContent=baseMessage;
+        };
+      }else{
+        panel.innerHTML=`<h3 class="lab-heading">${w("test")}</h3><p>${s("test")}</p>
+          <div class="lab-controls"><button type="button" data-check-project class="lab-primary">${mark("play")} ${g("projectCheck")}</button><output class="lab-feedback" data-project-feedback aria-live="polite"></output></div>
+          <details class="lab-fold"><summary>${w("hint")}</summary><p>${s("bug")}</p></details>`;
+        panel.querySelector("[data-check-project]").onclick=()=>{
+          release();run("mine");
+          const out=panel.querySelector("[data-project-feedback]");out.dataset.state="wait";out.textContent=g("pending");
+          const check=`()=>(${verifyWeekly.toString()})(${JSON.stringify(id)},${i})`;
+          release=checkInFrame(q(".desk-preview"),draft,project.title,locale,check,result=>feedback(out,result,g,g("projectPass"),projectHint()));
+        };
+        after.innerHTML=`<section class="lab-reflect"><h3>${g("challenge")}</h3><p>${lessonProse(text(extensions[id][i]))}</p><label class="grow-note">${w("notes")}<textarea id="growNote" rows="2" placeholder="${esc(w("noteHint"))}"></textarea></label></section>
+          <details class="lab-full" open><summary>${g("reference")}</summary><pre class="desk-snippet club-code-dark" tabindex="0"><code>${highlightClubCode(pack(current,project.title,locale),"html")}</code></pre></details>`;
+        const note=q("#growNote");note.value=read(key+".note")||"";note.oninput=()=>write(key+".note",note.value);
+      }
+      root.querySelectorAll("[data-forward]").forEach(b=>b.onclick=()=>drawStage(Number(b.dataset.forward),true));
+      if(n>=2){run("mine");paint()}
+      else{q("#studioPreview").removeAttribute("srcdoc");q("#studioError").hidden=true}
+      if(focus){panelTitle.scrollIntoView({block:"start"});q(`[data-stage="${n}"]`).focus({preventScroll:true})}
     }
     root.querySelectorAll("[data-stage]").forEach(b=>b.onclick=()=>drawStage(+b.dataset.stage));
     function completion(){
@@ -8973,6 +10833,7 @@ function route(){
     }
   }
   if(old==='ccc'&&page!=='ccc')window.leaveCCC();
+  if(state[old]&&!state[page]){window.leaveGrowingStudio?.();$('#projectBody').replaceChildren()}
   document.documentElement.lang=lang==='zh'?'zh-Hans':lang;
   document.title='BlockLab · '+(page==='html'?teachWord('htmlFirst',lang):t(page==='home'?'heroTitle':page+'Title'));
   $('#language').value=lang;
